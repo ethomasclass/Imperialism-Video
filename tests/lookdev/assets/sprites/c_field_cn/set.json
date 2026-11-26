@@ -1,0 +1,42 @@
+{
+ "stand": "ta1",
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "ta2",
+   true
+  ]
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3"
+ ],
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "widen": {},
+ "note": "Flow v3 sheets cut by tests/lookdev/cut_sets.py"
+}

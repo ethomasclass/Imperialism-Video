@@ -1,0 +1,5 @@
+{"stand": "r1c1",
+ "turn": [[0, "r1c1", false], [-45, "r1c2", false], [-90, "r1c3", false], [-135, "r1c4", false], [180, "r1c5", false], [135, "r1c6", false], [90, "r1c3", true], [45, "r1c2", true]],
+ "walk": ["r2c1", "r2c2", "r2c3", "r2c4", "r2c5", "r2c6"],
+ "poses": {"sill": "r3c1", "writing": "r3c2", "refusal": "r3c3", "bowed": "r3c4", "over_shoulder": "r3c5", "reading": "r3c4"},
+ "widen": {}}

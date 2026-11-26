@@ -355,7 +355,7 @@ sc.collection.objects.link(blo)
 blo.location = (LX - 0.12, LY - 0.3, TZ + 0.25)
 # moonlight through the window: a cool rectangle of light falling into the room, and a dim cool fill from the window wall
 ml = bpy.data.lights.new('moon', 'AREA')
-ml.energy, ml.size, ml.color = 60, 1.2, (0.55, 0.68, 1.0)
+ml.energy, ml.size, ml.color = 95, 1.2, (0.55, 0.68, 1.0)          # a stronger cool rim against the lamp
 mlo = bpy.data.objects.new('moon', ml)
 sc.collection.objects.link(mlo)
 mlo.location = (WX + 0.4, Y1 + 1.2, WZ1 + 0.6)
@@ -442,7 +442,7 @@ for ob in [o for o, *_ in CG['MOVERS']] + [lp, pl]:
 # ---- the finishing pass, then the camera
 LK = {'__name__': 'look'}
 exec(compile(open(os.path.join(HERE, 'look.py')).read(), os.path.join(HERE, 'look.py'), 'exec'), LK)
-LK['finish'](sc, fill_strength=0.6, shadow_fill='#4f7a76', haze=(60.0, 400.0, 0.0), rules={
+LK['finish'](sc, fill_strength=0.42, shadow_fill='#4f7a76', haze=(60.0, 400.0, 0.0), rules={   # (Nov 25) deeper darks
     WALL: (0.10, 0.7, None, 1.0), WAIN: (0.08, 0.9, None, 1.0), FLOOR: (0.10, 0.6, None, 1.0), TABLE: (0.08, 1.1, None, 1.0), LEATHER: (0.12, 1.5, None, 1.0),
     CASE: (0.08, 1.0, None, 1.0), CASE_DK: (0.08, 1.0, None, 1.0), WOOD_R: (0.06, 3.0, None, 1.0), PAPER: (0.03, 2.0, None, 1.0)})
 ee = sc.eevee

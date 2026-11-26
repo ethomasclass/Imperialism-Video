@@ -438,12 +438,12 @@ print('STACK', tuple(round(v, 2) for v in (sx_, sy_, sz_)), 'height', round(STAC
 bpy.data.objects['sun'].data.energy = 0.0
 sk = bpy.data.lights.new('skylight', 'AREA')
 sk.shape, sk.size, sk.size_y = 'RECTANGLE', SKX * 2, SKY * 2
-sk.energy, sk.color = 450, (1.0, 0.82, 0.58)
+sk.energy, sk.color = 300, (1.0, 0.8, 0.55)             # (Nov 25) lower: the walls fall into the dark
 sko = bpy.data.objects.new('skylight', sk)
 sc.collection.objects.link(sko)
 sko.location = (0, 0, ZC + 0.05)
 fp = bpy.data.lights.new('floorpool', 'SPOT')              # most of the skylight's glow lands on the floor, the walls fall away
-fp.energy, fp.color, fp.spot_size, fp.spot_blend, fp.shadow_soft_size = 7000, (1.0, 0.8, 0.55), math.radians(78), 0.7, 1.5
+fp.energy, fp.color, fp.spot_size, fp.spot_blend, fp.shadow_soft_size = 5200, (1.0, 0.8, 0.55), math.radians(62), 0.8, 1.5
 fpo = bpy.data.objects.new('floorpool', fp)
 sc.collection.objects.link(fpo)
 fpo.location = (0, 0.5, ZC - 0.4)
@@ -460,7 +460,7 @@ for i, (x, y) in enumerate([(-XF - 0.1, yy) for yy in (-5, 0, 5)] + [(XF + 0.1, 
     recolor(gb, emit(f'gasg{i}', '#ffd9a0', 2.5, shadow=False))
     cyl(f'gasarm{i}', tuple(lo.location - Vector((1 if x < -XF + 1 else (-1 if x > XF - 1 else 0), 1 if y < YS + 1 else (-1 if y > YN - 1 else 0), 0)) * 0.45), tuple(lo.location - Vector((0, 0, 0.12))), 0.02, 0.02, GOLD, n=5)
 dl = bpy.data.lights.new('desklight', 'SPOT')               # the stack's desk sits in a pool from the skylight
-dl.energy, dl.color, dl.spot_size, dl.spot_blend, dl.shadow_soft_size = 220, (1.0, 0.84, 0.62), math.radians(16), 0.8, 0.3
+dl.energy, dl.color, dl.spot_size, dl.spot_blend, dl.shadow_soft_size = 520, (1.0, 0.84, 0.62), math.radians(16), 0.7, 0.3   # the eye goes to the stack
 dlo = bpy.data.objects.new('desklight', dl)
 sc.collection.objects.link(dlo)
 dlo.location = (sx_ + 1.0, sy_ + 1.5, ZC - 0.5)
@@ -553,8 +553,9 @@ def aim(cp, turn):
 c1a = lp(-0.36, -0.06, 0.02)
 c1b = lp(-0.35, -0.02, 0.02)
 l1a, l1b = aim(c1a, 8), aim(c1b, 8)
-KEYS = [(FS['S2'][0], (1.3, YS - 1.4, 10.0), (0.0, 3.0, 8.6), 14), (FS['S2'][0] + 20, (1.22, YS - 1.38, 10.0), (0.0, 3.0, 7.6), 14),
-        (FS['S2'][1] - 1, (0.6, YS - 1.2, 9.9), (0.0, 3.0, 2.0), 14),
+# S2 (Nov 25): 21 mm, not 14: less distortion, and aimed down into the chamber so the bright skylight grid stays out of frame
+KEYS = [(FS['S2'][0], (1.3, YS - 1.4, 10.0), (0.0, 3.0, 4.2), 21), (FS['S2'][0] + 20, (1.22, YS - 1.38, 10.0), (0.0, 3.0, 3.6), 21),
+        (FS['S2'][1] - 1, (0.6, YS - 1.2, 9.9), (0.0, 3.0, 1.0), 21),
         (FS['S1'][0], tuple(c1a), tuple(l1a), 50), (FS['S1'][1] - 1, tuple(c1b), tuple(l1b), 50)]
 CUTS = {FS['S2'][1] - 1, FS['S1'][1] - 1}
 for fr, pos, look, lens in KEYS:

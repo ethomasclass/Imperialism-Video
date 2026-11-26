@@ -477,7 +477,8 @@ for ob in [o for o, *_ in CG['MOVERS']] + [us, FLAGS['us'][0], FLAGS['haw'][0]]:
 # ---- the arcade shadows: the sun lower and raking from the left, so each pier throws its shadow across the veranda
 # floor and the arches print on the back wall; the veranda's back wall a shade deeper than the front, the glass darker
 so_ = bpy.data.objects['sun']
-so_.rotation_euler = Vector((0.62, 0.6, -0.5)).normalized().to_track_quat('-Z', 'Y').to_euler()
+so_.rotation_euler = Vector((0.66, 0.62, -0.34)).normalized().to_track_quat('-Z', 'Y').to_euler()   # (Nov 25) lower, late afternoon
+so_.data.energy, so_.data.color = 5.6, (1.0, 0.83, 0.62)
 so_.data.angle = math.radians(0.4)
 so_.data.shadow_cascade_max_distance = 90
 sc.eevee.shadow_cascade_size = '4096'
@@ -493,11 +494,16 @@ for ob in bpy.data.objects:
 # ---- the finishing pass: facets, coursing, bevels, cool shadow fill, grade, haze (look.py)
 LK = {'__name__': 'look'}
 exec(compile(open(os.path.join(HERE, 'look.py')).read(), os.path.join(HERE, 'look.py'), 'exec'), LK)
-LK['finish'](sc, fill_strength=0.75, rules={
+LK['finish'](sc, fill_strength=0.45, shadow_fill='#8495ad', rules={
     STONE: (0.08, 0.3, 0.62, 0.9), STONE_LT: (0.08, 0.3, 0.62, 0.91), STONE_DK: (0.05, 0.3, None, 1.0), BASE: (0.07, 0.3, 0.45, 0.84),
     SLATE: (0.08, 0.6, 0.28, 0.85), LAWN: (0.12, 0.08, None, 1.0), '#7d8b69': (0.14, 0.02, None, 1.0), PATH: (0.08, 0.2, None, 1.0),
     '#c2b393': (0.06, 0.3, 0.62, 0.9), ROAD: (0.08, 0.2, None, 1.0), '#ead9ae': (0.04, 0.03, None, 1.0), '#3c4a30': (0.12, 0.4, None, 1.0), '#3f4b33': (0.12, 0.15, None, 1.0),
     RED: (0.04, 1.0, None, 1.0), WHITE: (0.03, 1.0, None, 1.0), BLUE: (0.04, 1.0, None, 1.0)})
+_rmp = [n for n in sc.world.node_tree.nodes if n.type == 'VALTORGB'][0]   # (Nov 25) a deep sky behind the tower, warm low down
+_rmp.color_ramp.elements[0].color = lin('#6d93ad')
+_rmp.color_ramp.elements[1].color = lin('#efdcb6')
+_rmp.color_ramp.elements[1].position = min(_rmp.color_ramp.elements[1].position, 0.55)
+sc.eevee.use_bloom, sc.eevee.bloom_threshold, sc.eevee.bloom_intensity = True, 1.0, 0.04
 
 # ================================================================ cameras
 cam, tgt = sc.camera, bpy.data.objects['target']

@@ -1,0 +1,6 @@
+{"stand": "p1",
+ "turn": [[0, "p1", false], [-45, "p2", false], [-90, "p3", false], [180, "p4", false], [45, "p2", true], [90, "p3", true], [-135, "p4", false], [135, "p4", false]],
+ "walk": ["p5"],
+ "poses": {"sill": "p4", "writing": "p6", "refusal": "p2", "bowed": "p1", "over_shoulder": "p2", "reading": "p1"},
+ "widen": {},
+ "note": "cut from the style-test strip: one walk frame only, no acting poses yet"}

@@ -1,0 +1,52 @@
+{
+ "stand": "ta1",
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "ta2",
+   true
+  ]
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3"
+ ],
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "widen": {},
+ "note": "Flow v3 sheets cut by tests/lookdev/cut_sets.py",
+ "walk_side": [
+  "ea1",
+  "ea3"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa2"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "stand": "ta1",
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   45,
+   "tb3",
+   false
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ],
+  [
+   -90,
+   "ea2",
+   false
+  ],
+  [
+   90,
+   "ea2",
+   true
+  ]
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wb1",
+  "wb2",
+  "wb3"
+ ],
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "gesture": "pa1"
+ },
+ "widen": {},
+ "note": "Flow v3 sheets cut by tests/lookdev/cut_sets.py",
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea2"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa2"
+ ]
+}

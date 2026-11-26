@@ -804,6 +804,9 @@ def sailing_ship(name, Ls, Bs, Fs, hull_col, masts, loc, rz, yards=True):
 sailing_ship('bark', 46.0, 9.0, 4.0, '#2f302d', [(0.78, 34.0, True), (0.52, 36.0, True), (0.26, 28.0, False)], (150.0, -20.0, 0.0), math.radians(180))
 sailing_ship('schooner', 32.0, 7.0, 3.0, '#e5dfcf', [(0.62, 25.0, False), (0.36, 26.0, False)], (-200.0, -21.0, 0.0), 0.0)
 sailing_ship('brig', 34.0, 8.0, 3.4, '#3a3530', [(0.7, 27.0, True), (0.38, 28.5, True)], (-300.0, -120.0, 0.0), math.radians(-20))
+# H1's near layer (card-first rules, EP1_3D_REDO_SHOTS 2.7): a schooner moored close to the wide's camera, so the lateral
+# drift has parallax (it slides out of frame left while the Boston and the town barely move)
+sailing_ship('schooner_fg', 30.0, 6.8, 2.8, '#d9d2bf', [(0.62, 24.0, False), (0.36, 25.0, False)], (21.0, -404.0, 0.0), math.radians(64))
 
 # ================================================================ the cutters, pulling for the landing
 MARINE_COAT, MARINE_LEGS, WHITE_BELT = '#1d2438', '#6f85a2', '#ece6d6'
@@ -903,7 +906,7 @@ CUT_MID = [((-33.7, -128.8), 0.0, False), ((-9.4, -99.2), 0.8, True), ((-38.6, -
 for i, ((mx, my), ph, mar) in enumerate(CUT_MID):
     dv = (LANDING - Vector((mx, my, 0))).normalized()
     hd = math.degrees(math.atan2(-dv.x, dv.y))
-    st = Vector((mx, my, 0)) - dv * BOAT_V * TQ[H2_MID]
+    st = Vector((mx, my, 0)) - dv * BOAT_V * (math.floor(H2_MID / FPS * 12) / 12)   # analytic: in sack mode H2_MID is past N
     bt = cutter(f'cut{i}', tuple(st), hd, ph, 'sailor', mar)
     if i == 0:                                                # the boat ensign at the lead cutter's stern
         cyl('bens_staff', (0, -4.5, 0.5), (0, -4.7, 2.1), 0.025, 0.02, SPAR, n=5, parent=bt)
@@ -986,9 +989,10 @@ for k, (c, x, y, hd) in enumerate((('gentleman', -63.0, -60.0, 200), ('worker', 
 
 # ================================================================ join 12: the wharf derrick and its sling of sugar sacks
 if MODE == 'sack':
-    SACK, SACK_DK, ROPE = '#cbb98c', '#b19f74', '#8a7a5c'
+    SACK, SACK_DK, ROPE = '#e0cf9f', '#cbb684', '#8a7a5c'      # (warmed: the haze turned the old burlap olive)
     CAMS = Vector((-150.0, -7.6, DZ + 1.55))                 # on the wharf, looking out over the harbor
-    D_S = 0.69                                               # 0.5 m of sack at 70% of a 35 mm frame's width
+    D_S = 1.9                                                # back far enough that the whole sling reads (at 0.69 the
+                                                             # sack front was ~0.5 m off and filled the frame flat olive)
     HERO = CAMS + Vector((0.0, -D_S, -0.05))                 # where the front sack settles
     MAST = Vector((-147.0, -13.3, DZ))
     for ob in list(bpy.data.objects):                        # clear the wharf round the camera, and the 1893 boats
@@ -1140,15 +1144,27 @@ for ob in (cam, tgt):
     ob.animation_data_clear()
 cam.data.clip_start, cam.data.clip_end = 0.2, 40000
 cam.data.lens = 45
-H1A, H1B = ((55.0, -455.0, 15.0), (22.0, 0.0, 44.0)), ((52.0, -432.0, 15.2), (20.0, 0.0, 43.0))   # H1's push, "The help came" to H2
+# H2 (card-first): low on the water ahead of the boats. The cutters come on about 30 degrees off bow-on, travelling
+# left -> right, the Boston behind them; the camera trucks right with them at 0.6 m/s
+_cm = Vector((CUT_MID[1][0][0], CUT_MID[1][0][1], 0.0))
+_dv = (LANDING - _cm).normalized()
+_ca, _sa = math.cos(math.radians(-30)), math.sin(math.radians(-30))
+_dc = Vector((_dv.x * _ca - _dv.y * _sa, _dv.x * _sa + _dv.y * _ca, 0.0))
+_c0 = _cm + _dc * 22.0 + Vector((0, 0, 0.9))
+_fw = (_cm - _c0); _fw.z = 0; _fw.normalize()
+_rt = Vector((_fw.y, -_fw.x, 0.0))
+_tr = _rt * 0.6 * (N - FB) / FPS
+H2A = (_c0 - _tr * 0.5, _c0 - _tr * 0.5 + _fw * 30 + Vector((0, 0, 1.1)))
+H2B = (_c0 + _tr * 0.5, _c0 + _tr * 0.5 + _fw * 30 + Vector((0, 0, 1.1)))
+H1A, H1B = ((36.0, -455.0, 14.0), (18.0, 0.0, 43.0)), ((60.0, -451.0, 14.2), (34.0, 0.0, 42.0))   # H1: a lateral drift left -> right, "The help came" to H2
 _u = (J16['T_B'] - T_H1) / (T_H2 - 1.0 / FPS - T_H1)
 H1S = tuple(Vector(H1A[k]).lerp(Vector(H1B[k]), _u) for k in range(2))   # where H1's push is when H0 settles into it
 if not HEAD:
     H1S = H1A
 KEYS = [(f, *J16['harbor'](T0 + f / FPS, H1S[0], H1S[1])[:2]) for f in range(FH)] + [  # frame, camera position, look-at
     (FH, H1S[0], H1S[1]), (FB - 1, H1B[0], H1B[1]),
-    (FB, (-41.0, -146.5, 1.8), (-16.5, -89.5, 4.6)), (N - 1, (-40.0, -144.0, 1.85), (-23.0, -85.0, 4.6))]
-LENS = [(f, J16['harbor'](T0 + f / FPS, H1S[0], H1S[1])[2]) for f in range(FH)] + [(FH, 45.0), (FB, 35.0)]
+    (FB, H2A[0], H2A[1]), (N - 1, H2B[0], H2B[1])]
+LENS = [(f, J16['harbor'](T0 + f / FPS, H1S[0], H1S[1])[2]) for f in range(FH)] + [(FH, 40.0), (FB, 50.0)]
 # the committee room's place in the town (join16.PANE_H): clear what stands inside it, so the window looks out
 _lo = J16['to_harbor'](Vector((4.8, 5.2, -0.3)))
 _hi = J16['to_harbor'](Vector((-4.8, -7.2, 3.9)))
@@ -1168,7 +1184,7 @@ for f, ln in LENS:
     cam.data.lens = ln
     cam.data.keyframe_insert('lens', frame=f)
 if WIPE:                                                     # join 17: sink to the waterline, truck right past the crossing cutter
-    PA, PB = (Vector((-41.0, -146.5, 1.8)), Vector((-16.5, -89.5, 4.6))), (Vector((-40.0, -144.0, 1.85)), Vector((-23.0, -85.0, 4.6)))
+    PA, PB = (Vector(H2A[0]), Vector(H2A[1])), (Vector(H2B[0]), Vector(H2B[1]))   # the new H2 path
     def _ss(x):
         x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
     off, offs = 0.0, {}

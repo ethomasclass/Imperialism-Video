@@ -65,6 +65,21 @@ box('platform', -3.0, D - 2.8, 0.6, 3.0, D - 0.2, 0.85, PEW)
 box('pulpit', -0.75, D - 2.4, 0.85, 0.75, D - 1.75, 1.8, PEW_DK)
 box('pulpit_top', -0.85, D - 2.5, 1.8, 0.85, D - 1.65, 1.9, PEW)
 box('bible', -0.3, D - 2.3, 1.9, 0.3, D - 1.95, 1.95, '#3a2a22')
+# ---- depth and texture (Nov 25 drama pass): a dark wood wainscot below the windows, the plaster warmed to old lime-wash,
+# and timber tie-beams across the roof, so the room has a dark base, a lit middle and a structure overhead
+for xs in (-1, 1):
+    xw = xs * (W / 2 - 0.2)
+    box(f'wains{xs}', min(xw, xw - xs * 0.06), 0.21, 0.67, max(xw, xw - xs * 0.06), D - 0.21, 1.6, '#4e3726')
+    box(f'wcap{xs}', min(xw, xw - xs * 0.1), 0.21, 1.6, max(xw, xw - xs * 0.1), D - 0.21, 1.68, '#3e2b1e')
+box('wains_back', -W / 2 + 0.2, D - 0.26, 0.67, W / 2 - 0.2, D - 0.2, 1.6, '#4e3726')
+for k in range(9):                                           # tie-beams and king posts
+    yb = 1.2 + k * (D - 2.4) / 8
+    box(f'tie{k}', -W / 2 + 0.2, yb - 0.12, WH - 0.55, W / 2 - 0.2, yb + 0.12, WH - 0.33, '#4a3424')
+    box(f'kp{k}', -0.1, yb - 0.1, WH - 0.33, 0.1, yb + 0.1, WH - 0.15, '#4a3424')
+box('ridge', -0.12, 0.2, WH - 0.33, 0.12, D - 0.2, WH - 0.18, '#3e2b1e')
+_nm = bpy.data.objects['nave'].active_material
+if _nm and _nm.use_nodes:
+    _nm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.69, 0.63, 0.5, 1)   # old lime-wash
 box('cross_v', -0.09, D - 0.3, 2.6, 0.09, D - 0.2, 4.6, '#7a5c35')                 # a plain wooden cross on the back wall
 box('cross_h', -0.6, D - 0.3, 3.75, 0.6, D - 0.2, 3.93, '#7a5c35')
 
@@ -124,11 +139,19 @@ stand(marm, N, pose=solve(marm, [('RightArm', (0.45, 0.55, 0.7)), ('RightForeArm
 
 # ---- light inside: a warm fill under the ceiling, sunbeams through the left windows
 fill = bpy.data.lights.new('fill', 'AREA')
-fill.energy, fill.size, fill.color = 650, 14, (1.0, 0.9, 0.75)
+fill.energy, fill.size, fill.color = 110, 14, (1.0, 0.86, 0.7)        # was 650: it flattened the room
 fo = bpy.data.objects.new('fill', fill)
 sc.collection.objects.link(fo)
 fo.location = (0, D / 2, WH - 0.3)
 sun = bpy.data.objects['sun']
+sun.rotation_euler = Vector((0.72, 0.3, -0.62)).normalized().to_track_quat('-Z', 'Y').to_euler()   # in through the left windows
+sun.data.energy, sun.data.color = 9.0, (1.0, 0.85, 0.62)
+pl = bpy.data.lights.new('pulpit', 'SPOT')                  # a warm pool on the preacher
+pl.energy, pl.spot_size, pl.spot_blend, pl.color, pl.shadow_soft_size = 260, math.radians(38), 0.6, (1.0, 0.82, 0.58), 0.4
+plo = bpy.data.objects.new('pulpit', pl)
+sc.collection.objects.link(plo)
+plo.location = (0.4, D - 5.0, WH - 0.6)
+plo.rotation_euler = (Vector((0.0, D - 1.3, 2.0)) - plo.location).to_track_quat('-Z', 'Y').to_euler()
 bpy.context.view_layer.update()
 sd = sun.matrix_world.to_3x3() @ Vector((0, 0, -1))
 beam = bpy.data.materials.new('beam')
@@ -138,7 +161,7 @@ for n_ in list(bnt.nodes):
     bnt.nodes.remove(n_)
 emi, tra, mix, bout = (bnt.nodes.new(t) for t in ('ShaderNodeEmission', 'ShaderNodeBsdfTransparent', 'ShaderNodeMixShader', 'ShaderNodeOutputMaterial'))
 emi.inputs['Color'].default_value = (1.0, 0.86, 0.6, 1)
-mix.inputs['Fac'].default_value = 0.04
+mix.inputs['Fac'].default_value = 0.2                  # visible shafts in the air
 bnt.links.new(tra.outputs[0], mix.inputs[1]); bnt.links.new(emi.outputs[0], mix.inputs[2]); bnt.links.new(mix.outputs[0], bout.inputs['Surface'])
 beam.blend_method = 'BLEND'
 beam.shadow_method = 'NONE'

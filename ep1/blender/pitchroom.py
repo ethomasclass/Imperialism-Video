@@ -17,7 +17,7 @@
 #          the camera pushes into the board (showing the docks frame) until it fills the frame: the docks take over
 #   j06    "new customers overseas" to "Technically": the docks frame frozen on the board, the camera pulls back into
 #          the room; "Anywhere": the businessman opens his hands; "The Admiral": the captain steps up and touches his cap
-#   j08    "Americans didn't want to be left out" to "Now look at the Pacific": the 1886 Imperial Federation map fills
+#   j08    "Americans didn't want to be left out" to "Now look at the Pacific": our empires-of-1890 map (tools/empire_map.py) fills
 #          the frame on the board, the camera pulls back, rises over the easel to the wall map and pushes square-on into
 #          the Pacific, ending on the handoff framing H8 (centred lon 202.0 lat 21.3, 90 degrees across)
 #   j09    "It belonged to a queen" to "Strong was a": opens on H8, creeps in on Hawaii, then on "The Preacher" pulls
@@ -380,6 +380,8 @@ T = dict(alot=_wt('a lot of powerful'), nobody=_wt('nobody ever'), so=_wt("So le
          pac=_wt('Now look at the Pacific', end=True), queen=_wt('It belonged to a queen'), pre=_wt('The Preacher'),
          minister=_wt('minister'), sci=_wt('The Scientist'), british=_wt('A British writer'),
          same0=_wt('The Preacher and the Scientist'), same=_wt('the same man'), js=_wt("Josiah Strong's own"))
+T_LAST = _wt('called them a race', end=True)                  # the chapter's last recorded word
+CLOSE_LEN = float(os.environ.get('CLOSE_LEN', 8.0))         # "These pitches came from different men ... But they all fit one place."
 DOCKS_T0 = T['farms'] - 0.6                                  # docks.py frame 0 (its own timeline)
 LECTURE_T0 = T['sci'] - 0.05                                 # lecture.py frame 0 (L1)
 TH_B = DOCKS_T0 + 52 / FPS                                   # j05: the board fills the frame (docks.py frame 52)
@@ -392,10 +394,13 @@ SEG = {  # name: (first frame's time, last frame's time, board picture)
     'pitch': (T['so'] - 0.05, T['strong'] - 0.05, os.path.join(HERE, 'assets', 'board_imperialism.png')),
     'j05': (T['every'] - 0.05, TH_B, B('board_docks_in.png')),
     'j06': (TH_N, T['tech'] - 0.05, B('board_docks_out.png')),
-    'j08': (T['amer'] - 0.05, T['pac'] + 0.15, B('board_federation.png')),
+    'j08': (T['amer'] - 0.05, T['pac'] + 0.15, B('board_empires.png')),
     'j09': (T['queen'] - 0.05, TH_P, B('board_church.png')),
     'j10': (T['sci'] - 0.45, TH_S, B('board_lecture.png')),
     'same': (T['same0'] - 0.05, T['js'] - 0.05, os.path.join(HERE, 'assets', 'board_imperialism.png')),
+    # the chunk's new closing line (CHUNKING_REVIEW.md NEW VO 1, not yet recorded): it sits in an inserted gap after the
+    # chapter's last word; CLOSE_LEN is the gap's length, and the assembler's 'post' tail follows it
+    'close': (T_LAST + 0.04, T_LAST + 0.04 + CLOSE_LEN + 1.44, B('board_empires.png')),
 }
 STILLS = {'empty': 'j04', 'full': 'pitch', 'h4': 'j04', 'h8': 'j08'}
 SEGN = STILLS.get(MODE, MODE)
@@ -408,8 +413,22 @@ NF = int(round((S_T1 - S_T0) * FPS)) + 1
 S_T0 = S_T1 - (NF - 1) / FPS                                 # the last frame lands exactly on its key
 tf = lambda f: S_T0 + f / FPS                                # narration time of a segment frame
 print('SEGMENT', SEGN, round(S_T0, 3), round(S_T1, 3), NF, 'frames; board', os.path.basename(BOARD_IMG))
+SWAP_IMG = None
+if SEGN == 'j05' and not os.environ.get('BOARD_IMG'):             # the crossing swap: the card, then the docks behind him
+    SWAP_IMG, BOARD_IMG = BOARD_IMG, os.path.join(HERE, 'assets', 'board_imperialism.png')
 BOARDM, BOARDMIX, BOARDTX = picture_mat('boardface', BOARD_IMG, 1.0)
 bf.data.materials.append(BOARDM)
+BOARDSWAP = None
+if SWAP_IMG and os.path.exists(SWAP_IMG):
+    _nt = BOARDM.node_tree
+    _tx2 = _nt.nodes.new('ShaderNodeTexImage'); _tx2.image = bpy.data.images.load(SWAP_IMG); _tx2.extension = 'EXTEND'
+    BOARDSWAP = _nt.nodes.new('ShaderNodeMixRGB'); BOARDSWAP.inputs['Fac'].default_value = 0.0
+    _outs = [l.to_socket for l in list(BOARDTX.outputs['Color'].links)]
+    for l in list(BOARDTX.outputs['Color'].links):
+        _nt.links.remove(l)
+    _nt.links.new(BOARDTX.outputs['Color'], BOARDSWAP.inputs['Color1']); _nt.links.new(_tx2.outputs['Color'], BOARDSWAP.inputs['Color2'])
+    for so in _outs:
+        _nt.links.new(BOARDSWAP.outputs['Color'], so)
 
 # ============================================================== people: a small pose engine
 BODY = None
@@ -675,12 +694,17 @@ def rodv(y0, y1, r, n=6, ox=0.0, oz=0.0):
 # places on the floor: the four homes behind the table (between the chairs), the two presenter spots by the board
 HOME = {'lecturer': (-3.05, 5.6, 182), 'minister': (-0.75, 5.65, 178), 'captain': (1.45, 5.6, 181), 'businessman': (3.0, 5.25, 192)}
 LEFT_SPOT, RIGHT_SPOT = (3.05, 3.85, 207), (5.6, 3.85, 152)
+LANE_Y = 3.72                                                # the crossing lane, just in front of the easel
+CROSS_IN, PRESENT_SPOT, CROSS_OUT = (EX - 2.3, LANE_Y, 270), (EX + 1.0, LANE_Y, 180), (EX + 3.6, LANE_Y, 270)
 WAIT_L, WAIT_R = (2.35, 4.95, 200), (5.85, 4.45, 160)
 PEOPLE = []
 if MODE != 'empty' and SEGN != 'j04':
     pos = dict(HOME)
+    if SEGN == 'j05':
+        pos['businessman'] = CROSS_IN
     if SEGN == 'j06':
-        pos['businessman'] = LEFT_SPOT
+        pos['businessman'] = PRESENT_SPOT
+        pos['captain'] = CROSS_IN
     if SEGN == 'j08':
         pos['captain'] = LEFT_SPOT
     if SEGN == 'j09':
@@ -713,16 +737,29 @@ if MODE != 'empty' and SEGN != 'j04':
     SALUTE = ca.pose([('RightArm', (0.42, 0.12, 0.9)), ('RightForeArm', (0.3, 0.78, -0.55))])
     PREACH = mi.pose([('RightArm', (0.45, 0.55, 0.7)), ('RightForeArm', (0.3, 0.95, 0.08))], {'Head': (-10, 0, 0)})
     POINT = le.pose([('RightArm', (0.45, 0.05, 0.89)), ('RightForeArm', (0.45, 0.3, 0.84))], dict(FIST('Right'), Head=(0, 22, 0)))
+    for p in (bu, ca, mi, le):                               # cards_hook: a gesture card reaches toward the board
+        p.root['point_at'] = (EX, BOARD_Y, BZ + BH * 0.5)
+    if SEGN == 'j06':
+        ca.root['gesture_cell'] = 'pa2'                      # the Admiral's salute drawing
     if SEGN == 'pitch':                                      # "four pitchers": a nod each, left to right
         for i, p in enumerate((le, mi, ca, bu)):
             p.nod(T['four'] + 0.05 + i * 0.22)
-    if SEGN == 'j05':                                        # "The Businessman": steps up to the board and presents it
-        arr = bu.walk(T['bus'] - 0.85, *LEFT_SPOT)
-        bu.gesture(arr - 0.1, TH_B - 0.7, PRESENT, ramp=0.35, ramp_out=0.4)       # his arm drops as we enter the board
+    if SEGN == 'j05':                                        # "The Businessman": crosses the board side-on (the swap), presents
+        t_walk = T['bus'] - 4.1                            # he lands on his mark just before his name
+        arr = bu.walk(t_walk, *PRESENT_SPOT[:2], PRESENT_SPOT[2])
+        bu.gesture(arr + 0.1, TH_B - 0.7, PRESENT, ramp=0.3, ramp_out=0.4)
+        if BOARDSWAP is not None:                          # the board changes the moment his card passes its centre
+            w = bu.walks[-1]
+            t_sw = w['t0'] + (w['t1'] - w['t0']) * ((EX - w['p0'][0]) / (w['p1'][0] - w['p0'][0]))
+            f_sw = int(round((t_sw - S_T0) * FPS))
+            for ff, v in ((f_sw - 1, 0.0), (f_sw, 1.0)):
+                BOARDSWAP.inputs['Fac'].default_value = v
+                BOARDSWAP.inputs['Fac'].keyframe_insert('default_value', frame=ff)
     if SEGN == 'j06':
         bu.gesture(TH_N + 0.35, T['anywhere'] - 0.15, PRESENT, ramp=0.4, ramp_out=0.3)   # (out of the board's frame at frame 0)
         bu.gesture(T['anywhere'] - 0.1, T['anywhere'] + 1.2, OPEN, ramp=0.3, ramp_out=0.5)   # "Anywhere": he opens his hands
-        arr = ca.walk(T['adm'] - 0.2, HOME['captain'][0] + 0.05, 4.98, 180)                   # "The Admiral": a step up
+        bu.walk(T['adm'] - 1.0, *CROSS_OUT[:2], CROSS_OUT[2])                              # he leaves along the lane...
+        arr = ca.walk(T['adm'] - 1.9, *PRESENT_SPOT[:2], PRESENT_SPOT[2])                  # ...as the captain crosses in
         ca.gesture(arr + 0.05, arr + 1.25, SALUTE, ramp=0.25, ramp_out=0.35)
     if SEGN == 'j08':
         ca.gesture(T['amer'] + 0.35, 99, ca.pose([('LeftArm', (0.5, -0.1, -0.86)), ('LeftForeArm', (0.62, 0.2, -0.76))], {'Head': (0, -22, 0)}), ramp=0.4)
@@ -813,16 +850,22 @@ CAM = {
             K(T['nobody'], WIDE)],
     'pitch': [K(T['so'] - 0.05, WIDE), K(T['four'] + 1.1, WIDE),
               K(T['has'] - 0.05, ((0.35, -2.4, 1.72), (2.0, 5.6, 1.5), 32.0), False), K(T['strong'] - 0.05, FILL)],
-    'j05': [K(T['every'] - 0.05, ((1.3, -2.5, 1.72), (2.2, 6.0, 1.5), 30.0), False),
-            K(T['bus'] + 0.55, ((2.1, -1.0, 1.7), (3.25, 5.5, 1.5), 31.0), False), K(TH_B, FILL)],
-    'j06': [K(TH_N, FILL), K(TH_N + 2.3, ((3.1, -0.6, 1.72), (3.1, 5.6, 1.5), 30.0), False),
-            K(T['tech'] - 0.05, ((2.2, -0.9, 1.72), (2.2, 5.6, 1.55), 31.0))],
+    # the investor's axis: square to the board from the head of the room, seated eye height (1.2-1.35 m), 40-55 mm
+    'j05': [K(T['every'] - 0.05, FILL), K(T['every'] + 1.5, ((EX + 0.35, BOARD_Y - 4.6, 1.32), (EX + 0.3, BOARD_Y, 1.42), 40.0), False),
+            K(T['bus'] + 0.6, ((EX + 0.55, BOARD_Y - 4.1, 1.33), (EX + 0.45, BOARD_Y, 1.44), 42.0), False),
+            K(TH_B - 0.75, ((EX - 0.15, BOARD_Y - 2.0, 1.45), (EX - 0.05, BOARD_Y, 1.52), 55.0), False), K(TH_B, FILL)],   # past his right shoulder; he leaves frame right
+    'j06': [K(TH_N, FILL), K(TH_N + 1.6, ((EX + 0.55, BOARD_Y - 4.1, 1.33), (EX + 0.45, BOARD_Y, 1.44), 42.0), False),
+            K(T['tech'] - 0.05, ((EX + 0.25, BOARD_Y - 4.6, 1.32), (EX + 0.2, BOARD_Y, 1.42), 40.0))],
     'j08': [K(T['amer'] - 0.05, FILL), K(T['amer'] + 1.15, ((4.05, 1.15, 1.95), (3.9, 6.0, 1.85), 33.0), False),
             K(T['amer'] + 2.2, ((3.75, 3.35, 2.85), (3.6, 8.0, 2.95), 34.0), False), K(T['pac'] + 0.15, H8)],
     'j09': [K(T['queen'] - 0.05, H8), K(T['pre'] - 0.1, map_frame(202.0, 21.0, 72.0)),
             K(T['pre'] + 1.35, ((4.1, 1.3, 1.82), (4.15, 5.6, 1.62), 32.0)), K(TH_P, FILL)],
     'j10': [K(T['sci'] - 0.45, ((4.55, 0.4, 1.68), (4.45, 5.6, 1.55), 30.0), False),
             K(T['sci'] + 0.35, ((4.45, 1.0, 1.66), (4.35, 5.6, 1.58), 32.0), False), K(TH_S, FILL)],
+    # "...nobody ever put them in one room": here they are, all four in it; then "But they all fit one place": the push
+    # into the Pacific on the board, landing on the map's centre (Hawaii) as the line ends
+    'close': [K(T_LAST + 0.04, ((-0.4, -4.2, 1.62), (-0.1, 8.0, 1.72), 32.0)), K(T_LAST + 0.04 + CLOSE_LEN * 0.62, ((0.1, -3.4, 1.62), (0.4, 8.0, 1.7), 33.0), False),
+              K(T_LAST + 0.04 + CLOSE_LEN, FILL), K(T_LAST + 0.04 + CLOSE_LEN + 1.44, square_on(EX, BOARD_C.z, BOARD_Y, BW * 0.8))],
     'same': [K(T['same0'] - 0.05, ((4.3, -0.2, 1.62), (4.3, 5.6, 1.42), 30.0), False),
              K(T['js'] - 0.05, ((4.3, 0.6, 1.6), (4.3, 5.6, 1.42), 32.0))],
 }

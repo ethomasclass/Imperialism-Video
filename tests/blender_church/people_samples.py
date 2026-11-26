@@ -370,6 +370,11 @@ def person(name, costume, loc, heading_deg, yaw_fix=0.0):
     root = empty(name, loc)
     root.scale = (K, K, K)
     root.rotation_euler = (0, 0, math.radians(heading_deg + yaw_fix) + math.pi)
+    # tags for the 2D card pass (render/cards_hook.py): which costume this is, its flat colours, whether it wears a skirt
+    root['figure'] = costume
+    for s in ('coat', 'skin', 'hair', 'legs', 'shoes'):
+        root['c_' + s] = C.get(s, '#808080')
+    root['skirt'] = any(p[0] == 'dress' for p in C['parts'])
     arm = T_ARM.copy()
     arm.animation_data_clear()
     sc.collection.objects.link(arm)

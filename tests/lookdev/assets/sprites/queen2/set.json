@@ -1,0 +1,6 @@
+{"stand": "turn1",
+ "turn": [[0, "turn1", false], [-45, "turn2", false], [-90, "turn3", false], [-135, "turn4", false], [180, "turn5", false], [45, "turn6", false], [90, "turn3", true], [135, "turn4", true]],
+ "walk": ["walk1", "walk2", "walk3", "walk4", "walk5", "walk6"],
+ "poses": {"sill": "pose1", "writing": "pose2", "refusal": "pose3", "bowed": "pose4", "over_shoulder": "pose5", "reading": "pose6"},
+ "widen": {"turn": 1.18},
+ "note": "turn* is the tall, lean first turnaround (drawn to the old template's silhouette); widened 18% as a stopgap until a stout turnaround replaces it"}

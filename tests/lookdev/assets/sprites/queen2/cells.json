@@ -1,0 +1,170 @@
+[
+ {
+  "name": "turn1",
+  "group": "turn",
+  "w": 293,
+  "h": 914,
+  "ref": 916.0
+ },
+ {
+  "name": "turn2",
+  "group": "turn",
+  "w": 304,
+  "h": 916,
+  "ref": 916.0
+ },
+ {
+  "name": "turn3",
+  "group": "turn",
+  "w": 292,
+  "h": 914,
+  "ref": 916.0
+ },
+ {
+  "name": "turn4",
+  "group": "turn",
+  "w": 304,
+  "h": 926,
+  "ref": 916.0
+ },
+ {
+  "name": "turn5",
+  "group": "turn",
+  "w": 291,
+  "h": 934,
+  "ref": 916.0
+ },
+ {
+  "name": "turn6",
+  "group": "turn",
+  "w": 303,
+  "h": 916,
+  "ref": 916.0
+ },
+ {
+  "name": "walk1",
+  "group": "walk",
+  "w": 359,
+  "h": 545,
+  "ref": 546.5
+ },
+ {
+  "name": "walk2",
+  "group": "walk",
+  "w": 338,
+  "h": 538,
+  "ref": 546.5
+ },
+ {
+  "name": "walk3",
+  "group": "walk",
+  "w": 306,
+  "h": 553,
+  "ref": 546.5
+ },
+ {
+  "name": "walk4",
+  "group": "walk",
+  "w": 296,
+  "h": 567,
+  "ref": 546.5
+ },
+ {
+  "name": "walk5",
+  "group": "walk",
+  "w": 331,
+  "h": 543,
+  "ref": 546.5
+ },
+ {
+  "name": "walk6",
+  "group": "walk",
+  "w": 337,
+  "h": 548,
+  "ref": 546.5
+ },
+ {
+  "name": "pose1",
+  "group": "pose",
+  "w": 323,
+  "h": 485,
+  "ref": 515.0
+ },
+ {
+  "name": "pose2",
+  "group": "pose",
+  "w": 395,
+  "h": 496,
+  "ref": 515.0
+ },
+ {
+  "name": "pose3",
+  "group": "pose",
+  "w": 251,
+  "h": 494,
+  "ref": 515.0
+ },
+ {
+  "name": "pose4",
+  "group": "pose",
+  "w": 224,
+  "h": 514,
+  "ref": 515.0
+ },
+ {
+  "name": "pose5",
+  "group": "pose",
+  "w": 224,
+  "h": 516,
+  "ref": 515.0
+ },
+ {
+  "name": "pose6",
+  "group": "pose",
+  "w": 253,
+  "h": 515,
+  "ref": 515.0
+ },
+ {
+  "name": "det1",
+  "group": "det",
+  "w": 556,
+  "h": 534,
+  "ref": 534.5
+ },
+ {
+  "name": "det2",
+  "group": "det",
+  "w": 446,
+  "h": 535,
+  "ref": 534.5
+ },
+ {
+  "name": "det3",
+  "group": "det",
+  "w": 504,
+  "h": 534,
+  "ref": 534.5
+ },
+ {
+  "name": "det4",
+  "group": "det",
+  "w": 660,
+  "h": 552,
+  "ref": 534.5
+ },
+ {
+  "name": "det5",
+  "group": "det",
+  "w": 661,
+  "h": 552,
+  "ref": 534.5
+ },
+ {
+  "name": "det6",
+  "group": "det",
+  "w": 464,
+  "h": 529,
+  "ref": 534.5
+ }
+]

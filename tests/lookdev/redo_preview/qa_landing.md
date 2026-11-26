@@ -1,0 +1,130 @@
+# Set QA
+
+2791 objects checked. 124 problem groups.
+
+| Kind | Object | Against | Count | Worst depth (m) | Example at |
+|---|---|---|---|---|---|
+| interpenetration | bgtrees | g_core | 1 | 10.6312 | [0.0, 117.5, 8.884] |
+| interpenetration | bgtrees | g_pav | 2 | 5.0 | [-37.5, 115.5, 9.284] |
+| interpenetration | banyancan | bld | 1 | 4.6616 | [18.6, 5.273, 10.269] |
+| interpenetration | g_core | t_shaft | 1 | 3.4 | [0.0, 110.7, 7.1] |
+| interpenetration | bgtrees | g_roof | 1 | 3.2 | [0.0, 116.25, 15.8] |
+| interpenetration | bld | monkeypodc | 3 | 2.782 | [-17.6, 57.166, 10.79] |
+| interpenetration | bld | monkeypodl | 10 | 2.6729 | [-12.527, 58.779, 9.136] |
+| interpenetration | banyancan | banyanlb | 5 | 2.5179 | [13.547, -2.638, 9.081] |
+| interpenetration | bgtrees | fr | 7 | 2.4551 | [62.652, 105.201, 14.587] |
+| interpenetration | banyancan | fr | 15 | 2.0618 | [16.06, -12.569, 12.779] |
+| interpenetration | g_core | g_pav | 2 | 2.0 | [-36.0, 117.5, 7.1] |
+| interpenetration | g_roof | t_stage | 1 | 2.0 | [0.0, 109.35, 16.4] |
+| interpenetration | banana_leaves | bld | 29 | 1.5893 | [-10.941, -21.0, 2.148] |
+| interpenetration | monkeypodc | monkeypodl | 4 | 1.2552 | [-14.7, 61.111, 10.026] |
+| interpenetration | g_roof | t_shaft | 1 | 1.2 | [0.0, 109.45, 14.8] |
+| interpenetration | banyanlb | banyantr | 8 | 0.9727 | [18.431, -3.288, 7.065] |
+| interpenetration | g_base | g_pav | 2 | 0.9 | [-37.5, 105.9, 0.45] |
+| interpenetration | g_base | t_shaft | 1 | 0.9 | [0.0, 105.9, 0.45] |
+| interpenetration | bld | monkeypodt | 3 | 0.8554 | [-14.923, 58.022, 0.15] |
+| interpenetration | g_pav | g_roof | 2 | 0.8 | [-36.5, 116.25, 14.6] |
+| interpenetration | bld | pt | 18 | 0.622 | [-12.592, -36.0, 0.15] |
+| interpenetration | Human_Mesh | statue_cloak | 1 | 0.5975 | [-0.005, 92.887, 5.629] |
+| interpenetration | banana_leaves | pt | 1 | 0.5962 | [12.827, -12.496, 2.342] |
+| interpenetration | bgtrees | pt | 4 | 0.5089 | [60.291, 104.043, 8.998] |
+| interpenetration | banyancan | pt | 3 | 0.5031 | [13.386, -12.374, 9.629] |
+| interpenetration | g_pcor | g_roof | 2 | 0.5 | [-36.35, 116.25, 15.25] |
+| interpenetration | g_roof | t_band | 1 | 0.5 | [0.0, 109.625, 15.55] |
+| interpenetration | monkeypodl | monkeypodt | 5 | 0.4565 | [-14.631, 58.105, 6.288] |
+| interpenetration | fr | pt | 142 | 0.456 | [-11.077, -35.768, 15.931] |
+| interpenetration | t_band | t_stage | 2 | 0.4 | [0.0, 107.9, 15.6] |
+| interpenetration | g_arc | g_floor | 12 | 0.35 | [-32.583, 106.1, 7.225] |
+| interpenetration | g_cor | g_ent | 2 | 0.3 | [-20.5, 107.325, 14.05] |
+| interpenetration | g_cor | g_pav | 2 | 0.3 | [-35.15, 107.15, 14.1] |
+| interpenetration | g_par | g_pcor | 2 | 0.3 | [-34.85, 106.0, 15.2] |
+| interpenetration | bld | tp | 9 | 0.2425 | [9.0, -16.0, 4.514] |
+| interpenetration | bgtrees | g_pwc | 1 | 0.22 | [-37.5, 104.91, 11.575] |
+| interpenetration | banana_leaves | bstem | 17 | 0.2171 | [-9.604, -25.246, 1.983] |
+| interpenetration | t_bal_base | t_roof | 1 | 0.2 | [0.0, 107.9, 27.9] |
+| interpenetration | t_brail | t_ped | 4 | 0.2 | [-5.325, 103.275, 28.85] |
+| interpenetration | t_brail | t_pole | 1 | 0.2 | [0.0, 107.9, 28.85] |
+| interpenetration | banyancan | banyanrt | 4 | 0.1647 | [14.557, -7.285, 8.618] |
+| interpenetration | banyanlb | banyanrt | 2 | 0.1646 | [14.534, 0.913, 7.728] |
+| interpenetration | banyanrt | walk | 1 | 0.14 | [10.463, -7.027, 0.07] |
+| interpenetration | t_ped | t_tb | 2 | 0.14 | [-5.3, 103.15, 28.375] |
+| interpenetration | t_ped | t_ts | 4 | 0.14 | [-5.45, 103.2, 28.375] |
+| interpenetration | tp | walk | 5 | 0.14 | [9.0, -46.0, 0.07] |
+| interpenetration | bld | walk | 45 | 0.12 | [-10.575, -21.0, 0.07] |
+| interpenetration | bld | tpx | 4 | 0.12 | [9.0, -46.0, 8.675] |
+| interpenetration | tp | tpx | 5 | 0.12 | [9.0, -46.0, 8.675] |
+| interpenetration | t_acol | t_arch | 6 | 0.11 | [-4.15, 103.505, 17.5] |
+| interpenetration | bed | shaft | 2 | 0.105 | [-7.566, 17.793, 0.902] |
+| interpenetration | hub | wheel | 2 | 0.1002 | [-7.833, 16.115, 0.6] |
+| interpenetration | g_cor | g_roof | 2 | 0.1 | [-20.5, 107.75, 14.25] |
+| interpenetration | g_pav | g_q | 52 | 0.1 | [-35.225, 105.05, 0.8] |
+| interpenetration | g_pcor | g_pg | 2 | 0.1 | [-34.765, 105.8, 15.075] |
+| interpenetration | t_band | t_shaft | 1 | 0.1 | [0.0, 107.9, 15.35] |
+| interpenetration | t_ped | t_roof | 4 | 0.1 | [-5.125, 103.475, 28.05] |
+| interpenetration | t_q | t_shaft | 28 | 0.1 | [-4.975, 103.45, 0.775] |
+| interpenetration | fpost | gball | 2 | 0.0943 | [-6.0, 89.95, 1.603] |
+| interpenetration | bgtrees | g_pw | 1 | 0.08 | [-37.5, 104.98, 9.9] |
+| interpenetration | curb | walk | 2 | 0.08 | [-8.39, 6.0, 0.07] |
+| interpenetration | fpost | frail | 76 | 0.08 | [-6.125, 89.95, 1.04] |
+| interpenetration | hp | hr | 8 | 0.08 | [-8.0, -18.04, 0.96] |
+| interpenetration | t_pole | t_poleball | 1 | 0.0766 | [0.0, 107.9, 38.162] |
+| interpenetration | banyanrt | bld | 2 | 0.0744 | [15.544, 3.136, 8.271] |
+| interpenetration | t_flag | t_pole | 1 | 0.07 | [0.085, 107.952, 36.95] |
+| interpenetration | fpost | lawnL | 20 | 0.06 | [-6.125, 90.1, 0.03] |
+| interpenetration | fpost | lawnR | 20 | 0.06 | [6.125, 90.1, 0.03] |
+| interpenetration | lawnL | pt | 2 | 0.06 | [-48.0, 96.0, 0.03] |
+| interpenetration | lawnR | pt | 2 | 0.06 | [50.0, 97.0, 0.03] |
+| interpenetration | t_clock | t_clockrim | 1 | 0.06 | [0.0, 103.37, 24.4] |
+| interpenetration | fbar | fpost | 76 | 0.05 | [-6.2, 89.95, 0.55] |
+| interpenetration | fbar | frail | 266 | 0.05 | [-6.2, 89.95, 1.04] |
+| interpenetration | g_par | g_pg | 116 | 0.05 | [-34.75, 105.825, 14.85] |
+| interpenetration | t_arch | t_stage | 3 | 0.05 | [-2.9, 103.625, 18.5] |
+| interpenetration | t_door | t_dsides | 1 | 0.05 | [0.0, 103.325, 0.925] |
+| interpenetration | t_door | t_shaft | 1 | 0.05 | [0.0, 103.425, 3.675] |
+| interpenetration | t_dsides | t_shaft | 1 | 0.05 | [0.0, 103.71, 0.925] |
+| interpenetration | rail | t_step | 8 | 0.045 | [-3.2, 101.92, 0.023] |
+| interpenetration | banyantr | sideland | 5 | 0.0409 | [19.342, -4.359, -0.066] |
+| interpenetration | bld | curb | 103 | 0.04 | [-8.35, -32.0, 0.16] |
+| interpenetration | bstem | walk | 21 | 0.04 | [-9.604, -25.246, 0.12] |
+| interpenetration | curb | verge | 2 | 0.04 | [-8.31, 6.0, 0.02] |
+| interpenetration | hp | verge | 8 | 0.04 | [-8.0, -18.0, 0.02] |
+| interpenetration | rail | railb | 2 | 0.04 | [-3.2, 16.0, 0.02] |
+| interpenetration | railb | t_step | 8 | 0.04 | [-3.2, 101.92, 0.02] |
+| interpenetration | verge | wheel | 1 | 0.04 | [-7.74, 16.129, 0.02] |
+| interpenetration | backland | g_core | 1 | 0.03 | [0.0, 117.5, 0.015] |
+| interpenetration | backland | g_pav | 2 | 0.03 | [-37.5, 116.5, 0.015] |
+| interpenetration | backland | t_shaft | 1 | 0.03 | [0.0, 109.7, 0.015] |
+| interpenetration | pt | square | 8 | 0.0241 | [-19.992, 86.0, 0.008] |
+| interpenetration | bld | street | 24 | 0.02 | [-10.575, -21.0, 0.01] |
+| interpenetration | bld | square | 2 | 0.02 | [-17.575, 82.025, 0.01] |
+| interpenetration | curb | street | 2 | 0.02 | [-8.35, 6.0, 0.01] |
+| interpenetration | fbar | square | 266 | 0.02 | [-6.2, 89.95, 0.01] |
+| interpenetration | fpost | square | 40 | 0.02 | [-6.0, 89.95, 0.01] |
+| interpenetration | g_base | square | 1 | 0.02 | [0.0, 105.7, 0.01] |
+| interpenetration | g_pav | g_pw | 4 | 0.02 | [-37.5, 105.01, 3.1] |
+| interpenetration | g_pav | g_pwc | 4 | 0.02 | [-37.5, 105.01, 4.775] |
+| interpenetration | g_pav | square | 2 | 0.02 | [-37.5, 105.5, 0.01] |
+| interpenetration | hp | street | 6 | 0.02 | [-8.0, -18.0, 0.01] |
+| interpenetration | lawnL | square | 1 | 0.02 | [-34.0, 95.0, 0.01] |
+| interpenetration | lawnR | square | 1 | 0.02 | [34.0, 95.0, 0.01] |
+| interpenetration | rail | square | 2 | 0.02 | [-3.2, 92.0, 0.01] |
+| interpenetration | rail | street | 2 | 0.02 | [-3.2, 6.0, 0.01] |
+| interpenetration | railb | square | 2 | 0.02 | [-3.2, 92.0, 0.01] |
+| interpenetration | railb | street | 2 | 0.02 | [-3.2, 6.0, 0.01] |
+| interpenetration | square | st_base | 1 | 0.02 | [0.0, 93.0, 0.01] |
+| interpenetration | square | t_shaft | 1 | 0.02 | [0.0, 104.7, 0.01] |
+| interpenetration | square | t_step | 6 | 0.02 | [0.0, 102.89, 0.01] |
+| interpenetration | street | tp | 1 | 0.02 | [9.0, 14.0, 0.01] |
+| interpenetration | street | verge | 2 | 0.02 | [-7.6, 6.0, 0.01] |
+| interpenetration | street | walk | 2 | 0.02 | [-9.475, 6.0, 0.01] |
+| interpenetration | street | wheel | 2 | 0.02 | [-7.74, 16.129, 0.01] |
+| interpenetration | t_doorin | t_dsides | 1 | 0.02 | [0.0, 104.01, 0.925] |
+| interpenetration | t_shaft | t_win | 2 | 0.02 | [0.0, 103.41, 9.9] |
+| interpenetration | t_ped | t_urn | 4 | 0.0159 | [-5.404, 103.2, 29.192] |
+| interpenetration | Human_Mesh | st_cap | 1 | 0.0058 | [-0.064, 92.794, 4.497] |
+| floating | banyanrt |  | 9 | 0.0 | [24.534, -1.062, 2.277] |
+| floating | bld |  | 4 | 0.0 | [-17.6, -61.0, 7.8] |
+| floating | g_col |  | 4 | 0.0 | [-35.35, 106.1, 7.4] |
+| floating | st_spear |  | 1 | 0.0 | [-0.75, 92.7, 4.6] |
+| floating | t_cw |  | 2 | 0.0 | [-3.6, 103.39, 22.7] |
+| floating | t_cwin |  | 2 | 0.0 | [-3.6, 103.75, 22.7] |

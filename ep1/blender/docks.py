@@ -1036,7 +1036,7 @@ def walker(name, costume, start, heading, t0, kind, phase, stop=None):
     bake(arm, WALK, TT, PG['RATE'], phase=phase)
     if pose:
         hold(arm, pose)
-    if kind in ('sack', 'crate'):
+    if kind in ('sack', 'crate') and not os.environ.get('CARDS'):   # with cards the sack is drawn into the dock sprite
         sc.frame_set(0)
         vf, col = load_mesh(kind, hands_raw(arm))
         PG['shell'](f'{name}_load', vf, col, arm, 'Spine2').modifiers.clear()
@@ -1118,8 +1118,25 @@ mixc.inputs[2].default_value = lin('#d9d8c6')               # the haze colour
 cam, tgt = sc.camera, bpy.data.objects['target']
 for ob in (cam, tgt):
     ob.animation_data_clear()
-KEYS = [(0, 27, (1.0, -19.5, 4.3), (0.4, 30.0, 2.9)), (FW - 1, 27, (1.3, -17.0, 4.0), (0.6, 30.0, 2.9)),
-        (FW, 26, (-7.2, 12.5, 1.9), (-1.6, 50.0, 3.4)), (N - 1, 26, (-7.2, 19.0, 1.9), (-1.2, 56.0, 3.4))]
+# The push is a card-first shot (tests/lookdev/CARD_CAMERA_RULES.md 16-22): a low lateral truck across the wharf toward
+# the ship, keeping pace with the crate carrier dkD, so the right lane's carriers walk ACROSS frame in their profile
+# walk (image-left), the hull fills the background and the goods slide past in front. The old push looked down the
+# wharf, which put every worker on a three-quarter walk toward or away from the lens.
+LAT_X, LAT_LOOK, LAT_LEAD, LAT_PACE = float(os.environ.get('LAT_X', -2.5)), 14.0, 3.4, 0.2
+def _lat_y(f):
+    # the truck runs at under half dkD's pace: he enters right of centre and crosses to left of centre, and the
+    # camera stops short of the crate stack further up the wharf
+    y_fw = 2.5 + PG['V'] * (FW / FPS - 0.2)
+    return y_fw + LAT_LEAD + LAT_PACE * PG['V'] * (f - FW) / FPS
+# The wide is a JIB: it opens at eye level among the goods (the stacks tower; the lane runs away to the ship), holds a
+# beat while the workers pass, then booms up over the stacks and tilts down to show the whole wharf buried in goods.
+# Cards are legal from above because the figures shrink as the camera rises (card rule 1).
+JX, JY = float(os.environ.get('JIB_X', 1.0)), float(os.environ.get('JIB_Y', -19.5))
+KEYS = [(0, 30, (JX, JY, 1.45), (JX - 0.2, 30.0, 2.2)),
+        (int(FW * 0.28), 30, (JX, JY + 1.0, 1.55), (JX - 0.2, 30.0, 2.2)),
+        (FW - 1, 26, (JX + 0.6, JY + 3.0, 10.5), (0.4, 24.0, 0.0)),
+        (FW, 40, (LAT_X, _lat_y(FW), 1.5), (LAT_LOOK, _lat_y(FW), 2.1)),
+        (N - 1, 40, (LAT_X, _lat_y(N - 1), 1.5), (LAT_LOOK, _lat_y(N - 1), 2.1))]
 for f, lens, pos, look in KEYS:
     cam.location = pos; cam.keyframe_insert('location', frame=f)
     tgt.location = look; tgt.keyframe_insert('location', frame=f)
@@ -1127,15 +1144,35 @@ for f, lens, pos, look in KEYS:
 for ob in (cam, tgt, cam.data):
     for fc in ob.animation_data.action.fcurves:
         for kp in fc.keyframe_points:
-            kp.interpolation = 'CONSTANT' if int(kp.co[0]) == FW - 1 else 'BEZIER'
+            kp.interpolation = 'CONSTANT' if int(kp.co[0]) == FW - 1 else ('LINEAR' if kp.co[0] >= FW else 'BEZIER')   # the truck keeps the walker's pace
             kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+# Set dressing for the truck (card-first rule 22): the goods were dressed for the old down-the-wharf view, so tall
+# pieces between the camera path and the lane hid the carriers. For the push, clear anything standing taller than a
+# man's waist in that strip; low sacks, barrels and beams stay as the sliding foreground.
+_y0, _y1 = _lat_y(FW) - 9.0, _lat_y(N - 1) + 9.0
+_cleared = []
+for ob in list(sc.objects):
+    if ob.type != 'MESH' or ob.hide_render or ob.parent is not None:
+        continue
+    bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+    xs, ys, zs = [v.x for v in bb], [v.y for v in bb], [v.z for v in bb]
+    if max(xs) - min(xs) > 8 or max(ys) - min(ys) > 8:          # the deck, sheds, the ship: not goods
+        continue
+    if max(xs) > LAT_X + 0.3 and min(xs) < 5.6 and max(ys) > _y0 and min(ys) < _y1 and max(zs) > 0.95:
+        ob.keyframe_insert('hide_render', frame=0)
+        ob.hide_render = True
+        ob.keyframe_insert('hide_render', frame=FW)
+        _cleared.append(ob.name)
+print('DOCKS push cleared', len(_cleared), _cleared[:12])
 cam.data.dof.use_dof = True
 cam.data.clip_end = 5000
 cfc = {fc.array_index: fc for fc in cam.animation_data.action.fcurves if fc.data_path == 'location'}
-SUBJ = [(0, FW, Vector((0.5, 10.0, 2.0)), 9.0), (FW, N, Vector((-4.5, 30.0, 2.0)), 5.6)]
+SUBJ = [(0, FW, Vector((0.5, 10.0, 2.0)), 9.0), (FW, N, Vector((6.3, 10.0, 1.4)), 4.0)]   # the push: focus on the lane
 for a, b, P, fs in SUBJ:
     for f in list(range(a, b, 6)) + [b - 1]:
         c = Vector([cfc[i].evaluate(f) for i in range(3)])
+        if a == FW:
+            P = Vector((P.x, c.y, P.z))                      # the lateral truck: focus on the lane abreast of the camera
         cam.data.dof.focus_distance = (P - c).length
         cam.data.dof.aperture_fstop = fs
         cam.data.dof.keyframe_insert('focus_distance', frame=f)

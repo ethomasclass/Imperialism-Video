@@ -1,0 +1,7 @@
+{"stand": "ta1",
+ "turn": [[0, "ta1", false], [-45, "ta2", false], [-90, "ta3", false], [-135, "tb1", false], [180, "tb2", false], [45, "tb3", false], [90, "ta3", true], [135, "tb1", true]],
+ "walk": ["wa1", "wa2", "wa3", "wb1", "wb2", "wb3"],
+ "walk_side": ["sa1", "sa2", "sa3", "sb1", "sb2", "sb3"],
+ "poses": {"sill": "pa1", "writing": "pa2", "refusal": "pa3", "bowed": "pb1", "over_shoulder": "pb2", "reading": "pb3"},
+ "widen": {},
+ "note": "travel-poster Queen, ten Flow images of three sprites each (Nov 24)"}

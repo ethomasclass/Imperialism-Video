@@ -713,6 +713,8 @@ for name, root, arm, kind in MEN:
         # (the trade wind from the north-east blows the colour out to the south-west, so it shows its face to the camera)
     for ob in parts:
         bone_attach(ob, arm, 'RightHand')
+        if kind == 'colour':
+            ob['keep_with_card'] = True                       # cards_hook: the colours stay 3D over the bearer's card
 # onlookers on the sidewalks and verandas: townspeople watching, standing still
 WATCH = [('gentleman', -9.2, -14.0, 80), ('holoku', -9.4, -12.5, 95), ('worker', -9.0, -6.0, 70), ('gentleman', 9.3, -4.0, 270),
          ('worker', 9.4, 3.0, 285), ('holoku', 9.2, 6.0, 260), ('gentleman', -9.1, 20.0, 95), ('worker', 9.0, 38.0, 265),
@@ -774,27 +776,60 @@ cam, tgt = sc.camera, bpy.data.objects['target']
 for ob in (cam, tgt):
     ob.animation_data_clear()
 cam.data.clip_start, cam.data.clip_end = 0.1, 40000
-cam.data.lens = 30
-KEYS = [(0, (-1.9, CAMY, 1.35), (1.6, 100.0, 7.0)), (N - 1, (-1.6, CAMY + 6.0, 1.4), (1.2, 100.0, 7.4))]
-for f, pos, look in KEYS:
+# Card-first (CARD_CAMERA_RULES 16-22, EP1_3D_REDO_SHOTS 2.8). LA1: from under the west veranda, a side-on track
+# alongside the column at 65 % of its speed, so the column slowly overtakes the camera in profile; the veranda posts
+# pass soft in the foreground. LA2 (cut on "Stepping into"): low behind the column, craning up and back as it marches
+# away toward Aliʻiōlani Hale and its flag, the men in their back walks, shrinking below 1/8 of frame.
+F_LA2 = int(round((_wt(STEM, 'Stepping into') - 0.05 - T0) * FPS))
+COL_Y0 = HEAD_Y0 - 2.4 - 8 * 1.45 - 0.9                       # the colour bearer at frame 0
+LA1_X, LA1_PACE = -9.0, 0.65
+def _la1_y(f):
+    return COL_Y0 + VM * 1.6 + LA1_PACE * VM * (TQ[f] - 1.6) - 0.6   # the colour centred about 1.6 s in
+LA1_SKEW = 2.1                                                # the look is skewed ~12 deg back down the column so the far
+KEYS = [(0, 45, (LA1_X, _la1_y(0) + LA1_SKEW, 1.42), (CX, _la1_y(0), 1.3)),   # file shows between the near file's men
+        (F_LA2 - 1, 45, (LA1_X, _la1_y(F_LA2 - 1) + LA1_SKEW, 1.42), (CX, _la1_y(F_LA2 - 1), 1.3)),
+        (F_LA2, 35, (-1.6, REAR_Y0 + VM * TQ[F_LA2] - 7.5, 1.6), (1.0, 100.0, 4.5)),
+        (N - 1, 30, (-1.2, REAR_Y0 + VM * TQ[F_LA2] - 10.0, 8.5), (1.0, 100.0, 5.5))]
+for f, lens, pos, look in KEYS:
     cam.location = pos; cam.keyframe_insert('location', frame=f)
     tgt.location = look; tgt.keyframe_insert('location', frame=f)
-for ob in (cam, tgt):
+    cam.data.lens = lens; cam.data.keyframe_insert('lens', frame=f)
+for ob in (cam, tgt, cam.data):
     for fc in ob.animation_data.action.fcurves:
         for kp in fc.keyframe_points:
-            kp.interpolation = 'BEZIER'
+            f_ = int(kp.co[0])
+            kp.interpolation = 'CONSTANT' if (f_ == F_LA2 - 1 or fc.data_path == 'lens') else ('LINEAR' if f_ < F_LA2 else 'BEZIER')
             kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
-cam.data.dof.use_dof = True                                   # focus rides on the colour
-lt_root = [m[1] for m in MEN if m[0] == 'colour'][0]
-for f in list(range(0, N, 3)) + [N - 1]:
+# (Nov 25) the veranda posts between the lens and the column came out as flat grey bars once defocused, wiping across
+# the first second: leave out anything tall and thin between the camera track and the near file during LA1
+_ys = [_la1_y(f) + LA1_SKEW for f in range(0, max(1, F_LA2))]
+_hid = []
+for ob in bpy.data.objects:
+    if ob.type != 'MESH' or ob.hide_render:
+        continue
+    _c = ob.matrix_world @ (sum((Vector(v) for v in ob.bound_box), Vector()) / 8)
+    _d = ob.dimensions
+    if max(_d.x, _d.y) < 0.5 and _d.z > 1.2 and LA1_X - 0.6 < _c.x < CX - 1.2 and min(_ys) - 4.0 < _c.y < max(_ys) + 8.0:
+        ob.hide_render = True
+        _hid.append(ob.name)
+print('LANDING foreground posts left out:', len(_hid), _hid[:12])
+cam.data.dof.use_dof = True                                   # LA1: the column sharp, the posts soft; LA2: on the colour
+col_root = [m[1] for m in MEN if m[0] == 'colour'][0]
+for f in list(range(0, N, 3)) + [F_LA2 - 1, F_LA2, N - 1]:
     sc.frame_set(f)
     c = cam.matrix_world.translation
-    cam.data.dof.focus_distance = max(2.0, (Vector((CX, lt_root.location.y, 1.8)) - c).length)
-    cam.data.dof.aperture_fstop = 4.0
+    if f < F_LA2:
+        cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = abs(CX - c.x), 2.8
+    else:
+        cam.data.dof.focus_distance = max(2.0, (Vector((CX, col_root.location.y, 1.8)) - c).length)
+        cam.data.dof.aperture_fstop = 5.6
     cam.data.dof.keyframe_insert('focus_distance', frame=f)
+    cam.data.dof.keyframe_insert('aperture_fstop', frame=f)
 for fc in cam.data.animation_data.action.fcurves:
-    for kp in fc.keyframe_points:
-        kp.interpolation = 'LINEAR'
+    if fc.data_path.startswith('dof'):
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT' if fc.data_path.endswith('fstop') else 'LINEAR'
+print('LANDING LA2 at', F_LA2)
 
 sc.render.resolution_percentage = SCALE
 os.makedirs(OUT, exist_ok=True)

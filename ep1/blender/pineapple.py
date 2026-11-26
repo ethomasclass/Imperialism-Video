@@ -55,16 +55,16 @@ def _wt(stem, phrase, end=False):
     raise KeyError(phrase)
 
 
-T0 = _wt('ch06_the_heist', 'his cousin James') - 0.3
-T_END = _wt('ch06_the_heist', 'is where the name') - 0.05
+T0 = _wt('ch06_the_heist', 'A few years later') - 0.05     # the edit's cut point (EDL anchor), so the last frame meets the desk
+T_END = _wt('ch06_the_heist', 'growing pineapples', end=True) + 0.15   # into the beat before 'Yes, Dole.' (the desk's chops)
 N = int(round((T_END - T0) * FPS))
 sc.frame_start, sc.frame_end = 0, N - 1
 TQ = [math.floor(f / FPS * 12) / 12 for f in range(N)]            # scene time, stepped at 12 fps
 print('PINEAPPLE TIMES', round(T0, 2), round(T_END, 2), N)
 
 # ---- palette (from the plate)
-EARTH, EARTH_DK, EARTH_LT = '#8a3a2a', '#6e2a1f', '#9a4a34'
-LEAF, LEAF_LT, LEAF_DK = '#7f9a86', '#9db3a0', '#647f6d'
+EARTH, EARTH_DK, EARTH_LT = '#7e3828', '#5e251b', '#93482f'
+LEAF, LEAF_LT, LEAF_DK = '#8aa68f', '#a8bfa9', '#6b8873'   # lifted (Nov 25) under the lower fill
 FRUIT, FRUIT_DK, CROWN = '#d6a240', '#b07e2c', '#4f6e48'
 MTN, MTN_FAR, GRASS = '#5f7a4c', '#7d957f', '#7a8f4e'
 WOOD, WOOD_DK = '#8a6a48', '#5e4632'
@@ -182,6 +182,7 @@ def rosette(mb, x, y, rr, n, L, fruit=False):
 
 
 FRUITS = []
+XLANE0, XLANE1 = 56.0, 60.5                                 # a cart track across the rows, breaking the pattern
 for band_, (y0, y1, n, L, step, dens) in enumerate(((-6, 40, 20, 0.88, 0.6, 1.0), (40, 110, 13, 0.88, 0.66, 1.0), (110, 230, 8, 0.92, 0.8, 1.0))):
     mb = MB()
     rr = random.Random(band_)
@@ -193,6 +194,9 @@ for band_, (y0, y1, n, L, step, dens) in enumerate(((-6, 40, 20, 0.88, 0.6, 1.0)
         y = y0 + rr.uniform(0, step)
         while y < y1:
             fruit = band_ < 2 and rr.random() < (0.06 if band_ == 0 else 0.035)
+            if XLANE0 < y < XLANE1 or rr.random() < 0.045:      # the cross lane, and the odd missing plant (Nov 25 pass)
+                y += step * rr.uniform(0.9, 1.1)
+                continue
             rosette(mb, xc + rr.uniform(-0.08, 0.08), y, rr, n, L * rr.uniform(0.85, 1.1), fruit)
             y += step * rr.uniform(0.9, 1.1)
     mb.build(f'plants{band_}')
@@ -430,72 +434,138 @@ CLOUD_M = FX['soft_mat']('cloud', '#f6efdc', '#aab4b0', lo=0.15, hi=1.25, feathe
 for ci, (cx, cyy, cz, cw) in enumerate(((-900, 3200, 800, 420), (-200, 3600, 1080, 360), (700, 3000, 680, 520), (1500, 3400, 980, 380), (300, 3800, 1480, 300))):
     FX['bank'](f'cl{ci}', (cx, cyy, cz), cw * 2.0, CLOUD_M, seed=ci + 11, n=3, height=cw * 0.42)
 
-# ---- join 19: the hero pineapple on top of the wagon's load, modelled closer than the heap's: a faceted body in
-# offset rings of diamond-shaped eyes, each with its dark point, and a crown of stiff leaves in two greens
-def hero_pineapple(base, h=0.25, r=0.085, rings=9, seg=12):
+# ---- join 19: the hero pineapple on top of the wagon's load (remodelled Nov 25), shaped like the desk's drawn pineapple
+# it dissolves into (body 0.74 as wide as tall, crown ~40% of the height): a plump golden body of raised diamond scales,
+# each with a small dark eye, warm on top and shading to amber; a full crown of broad, folded, sword-shaped leaves in
+# three teal-greens, the outer ones arching out, the inner ones standing up. It sits nestled on a few fruit of the load.
+PB_HI, PB, PB_LO, PB_SKIN, PB_EYE = '#f0bd55', '#e2a640', '#c8862a', '#b9792a', '#7a4618'
+PC_DK, PC, PC_LT = '#1d6556', '#2b8770', '#45a487'
+def hero_pineapple(base, h=0.30, r=0.111, rings=11, seg=14):
     mb_ = MB()
     rr_ = random.Random(19)
+    def rad(t):
+        return r * max(0.0, math.sin(math.pi * (0.04 + 0.92 * t))) ** 0.55
     def ring_pt(k, j):
         t = k / rings
-        z = base.z + h * t
-        rad = r * math.sin(math.pi * (0.12 + 0.82 * t)) ** 0.7 * (1.0 if 0 < k < rings else 0.55)
         a = 2 * math.pi * (j + 0.5 * (k % 2)) / seg
-        return Vector((base.x + rad * math.cos(a), base.y + rad * math.sin(a), z))
+        q = rad(t)
+        return Vector((base.x + q * math.cos(a), base.y + q * math.sin(a), base.z + h * t))
     P = [[ring_pt(k, j) for j in range(seg)] for k in range(rings + 1)]
-    for k in range(1, rings):                               # a diamond eye at every other vertex between rings
-        for j in range(seg):
-            c = P[k][j]
-            up, dn = P[k + 1][j - (1 - k % 2)] .lerp(P[k + 1][(j + (k % 2)) % seg], 0.5), P[k - 1][j - (1 - k % 2)].lerp(P[k - 1][(j + (k % 2)) % seg], 0.5)
-            lf, rt = P[k][j - 1], P[k][(j + 1) % seg]
-            out = (c - Vector((base.x, base.y, c.z))).normalized()
-            tip = c + out * 0.008
-            q = [c.lerp(up, 0.5), c.lerp(rt, 0.5), c.lerp(dn, 0.5), c.lerp(lf, 0.5)]
-            col = FRUIT if (j + k) % 3 else '#c99436'
-            for i in range(4):
-                mb_.poly([q[i], q[(i + 1) % 4], tip], [(0, 1, 2)], col if i < 2 else FRUIT_DK)
-            mb_.poly([tip - out * 0.001 + (up - c) * 0.08, tip + (rt - c) * 0.08, tip + (dn - c) * 0.08, tip + (lf - c) * 0.08], [(0, 1, 2, 3)], '#5a3f1c')
-    for k in range(rings):                                  # the skin between the eyes
+    # the skin: a closed body of rings, so no gaps show between the scales
+    for k in range(rings):
+        col = PB_SKIN if k < rings * 0.35 else PB_LO
         for j in range(seg):
             a_, b_ = P[k][j], P[k][(j + 1) % seg]
             c_ = P[k + 1][(j + (k % 2)) % seg]
-            mb_.poly([a_, b_, c_], [(0, 1, 2)], '#bb8b38')
-    top = Vector((base.x, base.y, base.z + h))
-    for k in range(22):                                     # the crown: stiff leaves fanning up and out, the inner ones taller
-        a = 2 * math.pi * k / 7.3 + rr_.uniform(-0.15, 0.15)
-        inner = k / 22
-        L = 0.11 + 0.15 * inner + rr_.uniform(-0.02, 0.02)
-        lean = 0.95 - 0.7 * inner
-        d = Vector((math.cos(a) * math.sin(lean), math.sin(a) * math.sin(lean), math.cos(lean)))
-        side = Vector((-math.sin(a), math.cos(a), 0)) * (0.012 + 0.006 * (1 - inner))
-        root = top + Vector((0, 0, -0.01 + 0.02 * inner))
-        mid = root + d * L * 0.55 + Vector((0, 0, 0.01))
-        tipp = root + d * L + Vector((0, 0, -0.02 * (1 - inner)))
-        col = CROWN if k % 2 else '#678a5a'
-        mb_.poly([root - side, root + side, mid + side * 0.6, mid - side * 0.6], [(0, 1, 2, 3)], col)
-        mb_.poly([mid - side * 0.6, mid + side * 0.6, tipp], [(0, 1, 2)], col)
-    return mb_.build('hero_pineapple')
-hero_pineapple(HP)
-HERO_C = HP + Vector((0, 0, 0.255))                         # the middle of fruit and crown together (0.51 m tall)
+            d_ = P[k + 1][(j - 1 + (k % 2)) % seg]
+            mb_.poly([a_, b_, c_], [(0, 1, 2)], col)
+            mb_.poly([a_, c_, d_], [(0, 1, 2)], col)
+    bot, topc = Vector((base.x, base.y, base.z)), Vector((base.x, base.y, base.z + h))
+    for j in range(seg):
+        mb_.poly([bot, P[0][(j + 1) % seg], P[0][j]], [(0, 1, 2)], PB_SKIN)
+        mb_.poly([topc, P[rings][j], P[rings][(j + 1) % seg]], [(0, 1, 2)], PB_LO)
+    # the scales: a raised four-sided diamond at every vertex between rings, its upper faces lit gold, lower faces amber
+    for k in range(1, rings):
+        t = k / rings
+        for j in range(seg):
+            c = P[k][j]
+            up = P[k + 1][(j - 1 + (k % 2)) % seg].lerp(P[k + 1][(j + (k % 2)) % seg], 0.5)
+            dn = P[k - 1][(j - 1 + (k % 2)) % seg].lerp(P[k - 1][(j + (k % 2)) % seg], 0.5)
+            lf, rt = P[k][j - 1], P[k][(j + 1) % seg]
+            out = (c - Vector((base.x, base.y, c.z))).normalized()
+            q = [c.lerp(v, 0.47) + out * 0.002 for v in (up, rt, dn, lf)]
+            tip = c + out * (0.011 + 0.003 * math.sin(math.pi * t)) + Vector((0, 0, -0.003))
+            warm = rr_.random() < 0.25
+            hi = PB_HI if t > 0.3 else PB
+            mb_.poly([q[0], q[1], tip], [(0, 1, 2)], hi)
+            mb_.poly([q[3], q[0], tip], [(0, 1, 2)], PB if warm else hi)
+            mb_.poly([q[1], q[2], tip], [(0, 1, 2)], PB_LO)
+            mb_.poly([q[2], q[3], tip], [(0, 1, 2)], PB)
+            e = 0.16                                        # the eye: a small dark point just under the tip
+            ec = tip + Vector((0, 0, -0.004)) + out * 0.0005
+            mb_.poly([ec + (q[0] - c) * e, ec + (q[1] - c) * e, ec + (q[2] - c) * e * 0.6, ec + (q[3] - c) * e], [(0, 1, 2, 3)], PB_EYE)
 
-# ---- the sun: from the front right, mid-afternoon, so each plant throws its shadow across the furrow
+    def leaf(root, ang, lean, L, wdt, col, curl):
+        """a broad sword-shaped leaf with a V-folded midrib, arching outward by `curl`"""
+        d0 = Vector((math.cos(ang) * math.sin(lean), math.sin(ang) * math.sin(lean), math.cos(lean)))
+        side = Vector((-math.sin(ang), math.cos(ang), 0))
+        outv = Vector((math.cos(ang), math.sin(ang), 0))
+        n = 5
+        pts = []
+        for i in range(n + 1):
+            u = i / n
+            p = root + d0 * L * u + outv * curl * L * u * u + Vector((0, 0, -curl * 0.6 * L * u ** 2.2))
+            wv = wdt * (1 - u) ** 0.8 * (0.55 + 0.45 * math.sin(math.pi * min(1, u * 1.6)))
+            pts.append((p, wv))
+        back = PC_DK if col != PC_DK else PC
+        for i in range(n):
+            (p0, w0), (p1, w1) = pts[i], pts[i + 1]
+            rib0, rib1 = p0 + outv * w0 * 0.25, p1 + outv * w1 * 0.25
+            mb_.poly([p0 - side * w0, rib0, rib1, p1 - side * w1], [(0, 1, 2, 3)], col)
+            mb_.poly([rib0, p0 + side * w0, p1 + side * w1, rib1], [(0, 1, 2, 3)], back)
+    cb = topc + Vector((0, 0, -0.012))
+    for k in range(9):                                       # the collar: small leaves splaying low
+        a = 2 * math.pi * k / 9 + rr_.uniform(-0.1, 0.1)
+        leaf(cb, a, 1.15 + rr_.uniform(-0.1, 0.1), 0.07 + rr_.uniform(0, 0.02), 0.026, PC_DK, 0.25)
+    for k in range(10):                                      # the outer ring: long leaves arching out
+        a = 2 * math.pi * (k + 0.5) / 10 + rr_.uniform(-0.12, 0.12)
+        leaf(cb + Vector((0, 0, 0.004)), a, 0.72 + rr_.uniform(-0.08, 0.08), 0.17 + rr_.uniform(-0.015, 0.02), 0.036, PC, 0.32)
+    for k in range(8):                                       # the middle ring
+        a = 2 * math.pi * k / 8 + rr_.uniform(-0.15, 0.15)
+        leaf(cb + Vector((0, 0, 0.01)), a, 0.42 + rr_.uniform(-0.06, 0.06), 0.2 + rr_.uniform(-0.01, 0.02), 0.032, PC_LT, 0.18)
+    for k in range(5):                                       # the heart: short, upright
+        a = 2 * math.pi * k / 5 + rr_.uniform(-0.2, 0.2)
+        leaf(cb + Vector((0, 0, 0.016)), a, 0.16 + rr_.uniform(-0.04, 0.04), 0.18 + rr_.uniform(-0.01, 0.015), 0.026, PC_LT, 0.06)
+    hb = mb_.build('hero_pineapple')
+    # its bed: four fruit of the load right under it, leaning out, so it rests on them instead of floating
+    bed = MB()
+    for k in range(4):
+        a = math.radians((264, 124, 334, 34)[k])            # clear of the camera's side (it looks in from ~194 deg)
+        x, y, z = base.x + 0.16 * math.cos(a), base.y + 0.16 * math.sin(a), base.z - 0.08
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+        tilt = Matrix.Rotation(0.5 * math.sin(a), 3, 'X') @ Matrix.Rotation(-0.5 * math.cos(a), 3, 'Y')
+        vs = [tuple(Vector((x, y, z)) + tilt @ Vector((v.co.x * 0.085, v.co.y * 0.085, v.co.z * 0.13))) for v in bm.verts]
+        fs = [tuple(v.index for v in f.verts) for f in bm.faces]
+        bm.free()
+        bed.poly(vs, fs[0::2], FRUIT)
+        bed.poly(vs, fs[1::2], FRUIT_DK)
+        top = Vector((x, y, z)) + tilt @ Vector((0, 0, 0.12))
+        for j in range(5):
+            aa = 2 * math.pi * j / 5
+            d = tilt @ Vector((math.cos(aa) * 0.5, math.sin(aa) * 0.5, 0.85)).normalized()
+            s = tilt @ Vector((-math.sin(aa), math.cos(aa), 0)) * 0.02
+            bed.poly([top - s, top + s, top + d * 0.15], [(0, 1, 2)], CROWN)
+    bed.build('hero_bed')
+    return hb
+hero_pineapple(HP)
+HERO_C = HP + Vector((0, 0, 0.26))                          # the middle of fruit and crown together (~0.52 m tall)
+
+# ---- the sun (Nov 25 drama pass): early morning, low, raking across the rows from the right, so every rosette throws
+# a long shadow over the furrow; a cool haze lies over the field (the sugar scene is late afternoon, warm, from the west,
+# so the two plantations never look alike). (Backlight was tried: the flat leaves just go dark.)
 so = bpy.data.objects['sun']
-SDIR = Vector((-0.58, 0.42, -0.62)).normalized()
+SDIR = Vector((-0.86, -0.22, -0.46)).normalized()   # raking from the east (right), a touch from in front
 so.rotation_euler = SDIR.to_track_quat('-Z', 'Y').to_euler()
-so.data.energy = 4.4
+so.data.energy = 5.6
+so.data.color = (1.0, 0.87, 0.7)
 so.data.shadow_cascade_max_distance = 90
 
 # ---- the finishing pass
 LK = {'__name__': 'look'}
 exec(compile(open(os.path.join(HERE, 'look.py')).read(), os.path.join(HERE, 'look.py'), 'exec'), LK)
-LK['finish'](sc, fill_strength=0.72, haze=(140.0, 3600.0, 0.34), rules={
-    EARTH: (0.12, 0.12, None, 1.0), EARTH_DK: (0.08, 0.2, None, 1.0), LEAF: (0.05, 1.0, None, 1.0), LEAF_LT: (0.05, 1.0, None, 1.0), LEAF_DK: (0.05, 1.0, None, 1.0),
+LK['finish'](sc, fill_strength=0.38, shadow_fill='#8a9fb6', haze=(90.0, 2600.0, 0.3), rules={
+    EARTH: (0.2, 0.14, None, 1.0), EARTH_DK: (0.08, 0.2, None, 1.0), LEAF: (0.05, 1.0, None, 1.0), LEAF_LT: (0.05, 1.0, None, 1.0), LEAF_DK: (0.05, 1.0, None, 1.0),
     MTN: (0.22, 0.004, None, 1.0), MTN_FAR: (0.10, 0.002, None, 1.0), GRASS: (0.12, 0.01, None, 1.0), CLOUD: (0.05, 0.015, None, 1.0), WOOD: (0.1, 1.5, None, 1.0)})
 w = sc.world.node_tree
 rmp = [n for n in w.nodes if n.type == 'VALTORGB'][0]
-rmp.color_ramp.elements[0].color = lin('#b4c3bd')
-rmp.color_ramp.elements[1].color = lin('#ebe2c8')
+rmp.color_ramp.elements[0].color = lin('#86a8bc')
+rmp.color_ramp.elements[1].color = lin('#f4e0bc')
+rmp.color_ramp.elements[1].position = min(rmp.color_ramp.elements[1].position, 0.55)
 mixc = [n for n in sc.node_tree.nodes if n.type == 'MIX_RGB'][0]
-mixc.inputs[2].default_value = lin('#d6d6c2')
+mixc.inputs[2].default_value = lin('#dcdccd')                     # morning haze, cooler than the sugar scene's
+ee = sc.eevee
+ee.use_bloom, ee.bloom_threshold, ee.bloom_intensity, ee.bloom_radius = True, 1.0, 0.05, 6.0
 
 # ================================================================ the camera: low in a furrow, pushing slowly down the rows
 cam, tgt = sc.camera, bpy.data.objects['target']

@@ -186,6 +186,64 @@ sc.collection.objects.link(vlo)
 vlo.location = (0, 0.6, BZ + 3.6)
 for k in range(10):                                        # the grand staircase
     box(f'st{k}', -5.4 - k * 0.15, -1.1 - (k + 1) * 0.55, GND, 5.4 + k * 0.15, -1.1 - k * 0.55, BZ - k * 0.24, STONE_DK if k % 2 else BASE)
+# ---- doors and windows: the walls behind the verandas and the corner towers were blank stone, which read as a
+# model, not a building. Each opening is a dark interior plate, glossy glass leaves with mullions, and a projecting
+# stone frame (with a hood and sill on the towers) whose shadow gives it depth. Ellis, Nov 25: "lacks darker details
+# like door and window cutouts and glass".
+GLASSW, INTERIOR = '#46525c', '#1f1e1b'
+_gm = CG['mat'](GLASSW, rough=0.12)
+_gm.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.7
+
+
+def _wbox(name, face, f, u0, u1, z0, z1, n0, n1, col):
+    """a box on a wall face: u along the wall, n outward from the face plane f ('-y' front, '-x' / '+x' sides)"""
+    if face == '-y':
+        return box(name, u0, f - n1, z0, u1, f - n0, z1, col)
+    s = -1 if face == '-x' else 1
+    a, b = sorted((f + s * n0, f + s * n1))
+    return box(name, a, u0, z0, b, u1, z1, col)
+
+
+def opening(name, face, f, cu, w, z0, z1, door=False, hood=False):
+    """a glazed opening centred at cu on face plane f, from z0 to z1"""
+    h0, h1 = cu - w / 2, cu + w / 2
+    _wbox(name + 'in', face, f, h0, h1, z0, z1, -0.005, 0.01, INTERIOR)                  # the dark room behind
+    tz = z1 - (0.55 if door else 0.0)                                                    # a transom over doors
+    for k, (a, b) in enumerate(((h0 + 0.08, cu - 0.03), (cu + 0.03, h1 - 0.08))):          # two glass leaves
+        _wbox(f'{name}g{k}', face, f, a, b, z0 + (0.65 if door else 0.08), tz - 0.06, 0.01, 0.025, GLASSW)
+        for zz in [z0 + (0.65 if door else 0.08) + j * (tz - z0 - (0.65 if door else 0.08)) / 3 for j in (1, 2)]:
+            _wbox(f'{name}m{k}{zz:.1f}', face, f, a, b, zz - 0.025, zz + 0.025, 0.02, 0.045, STONE_LT if not door else '#5e4330')
+        if door:
+            _wbox(f'{name}p{k}', face, f, a, b, z0, z0 + 0.6, 0.01, 0.04, '#5e4330')          # the door's lower panel
+    if door:
+        _wbox(name + 'tr', face, f, h0 + 0.08, h1 - 0.08, tz + 0.04, z1 - 0.06, 0.01, 0.025, GLASSW)
+        _wbox(name + 'trb', face, f, h0, h1, tz - 0.04, tz + 0.04, 0.0, 0.05, '#5e4330')
+    _wbox(name + 'mid', face, f, cu - 0.03, cu + 0.03, z0, tz, 0.0, 0.05, STONE_LT if not door else '#5e4330')
+    for a, b in ((h0 - 0.16, h0), (h1, h1 + 0.16)):                                       # the stone frame
+        _wbox(name + f'j{a:.1f}', face, f, a, b, z0 - 0.05, z1 + 0.16, 0.0, 0.14, STONE_LT)
+    _wbox(name + 'head', face, f, h0 - 0.16, h1 + 0.16, z1, z1 + 0.16, 0.0, 0.14, STONE_LT)
+    if hood:
+        _wbox(name + 'hood', face, f, h0 - 0.34, h1 + 0.34, z1 + 0.16, z1 + 0.36, 0.0, 0.3, STONE_LT)
+        _wbox(name + 'sill', face, f, h0 - 0.26, h1 + 0.26, z0 - 0.18, z0 - 0.02, 0.0, 0.28, STONE_LT)
+
+
+for side in (-1, 1):                                         # tall glazed doors behind every veranda bay
+    x0, x1 = (4.0, 16.3) if side > 0 else (-16.3, -4.0)
+    bw = (x1 - x0) / 5
+    for fz, top in ((F1Z, F2Z), (F2Z, EZ)):
+        for k in range(5):
+            cx = x0 + (k + 0.5) * bw
+            if side > 0 and fz == F2Z and abs(cx - 10.15) < bw / 2:      # the Queen's room keeps its real window
+                continue
+            opening(f'vd{side}{fz:.0f}{k}', '-y', 3.0, cx, 1.3, fz + 0.32, top - 2.0, door=True)
+for tname, tx0, tx1 in (('L', -22.2, -16.1), ('R', 16.1, 22.2)):  # the corner towers: three floors of windows
+    tcx = (tx0 + tx1) / 2
+    for z0, z1 in ((3.4, 6.4), (8.9, 12.1), (13.6, 15.4)):
+        for du in (-1.45, 1.45):
+            opening(f't{tname}f{z0:.0f}{du:+.0f}', '-y', -0.6, tcx + du, 1.15, z0, z1, hood=True)
+        sx, face = (tx0, '-x') if tname == 'L' else (tx1, '+x')
+        for cu in (0.9, 3.6):                                 # and on the outer side face
+            opening(f't{tname}s{z0:.0f}{cu:.0f}', face, sx, cu, 1.15, z0, z1, hood=True)
 cyl('flagpole', (0, 2.5, 23.2), (0, 2.5, 31.5), 0.09, 0.06, IRON, n=8)
 ico('finial', (0, 2.5, 31.6), 0.18, IRON, 1)
 
@@ -228,7 +286,7 @@ for k in (1, 2):
     box(f'rwm{k}', WX - 0.8, 3.02, RZ0 + 0.9 + 3.1 * k / 3 - 0.03, WX + 0.8, 3.08, RZ0 + 0.9 + 3.1 * k / 3 + 0.03, STONE_LT)
 box('rwmv', WX - 0.03, 3.02, RZ0 + 0.9, WX + 0.03, 3.08, RZ0 + 4.0, STONE_LT)
 box('rwsill', WX - 1.0, 2.75, RZ0 + 0.78, WX + 1.0, 3.3, RZ0 + 0.92, STONE_LT)
-WALL, WOOD, WOOD_DK = '#e4d9bf', '#6e4e34', '#4a3424'
+WALL, WOOD, WOOD_DK = '#a89474', '#6e4e34', '#4a3424'   # (Nov 25) a darker papered wall, was pale plaster
 box('rfloor', RX0, RY0, RZ0, RX1, RY1, RZ0 + 0.05, '#4f3a2a')
 for k in range(13):
     box(f'rplank{k}', RX0, RY0 + 0.45 * k, RZ0 + 0.05, RX1, RY0 + 0.45 * k + 0.012, RZ0 + 0.055, '#3e2d20')
@@ -291,13 +349,24 @@ box('rdoor', RX0 + T + 0.02, DY0, RZ0, RX0 + T + 0.07, DY1, RZ0 + 2.3, WOOD)
 for (y0, y1, z0, z1) in ((DY0 + 0.12, DY1 - 0.12, RZ0 + 1.3, RZ0 + 2.15), (DY0 + 0.12, DY1 - 0.12, RZ0 + 0.15, RZ0 + 1.15)):
     box(f'rdpanel{z0:.1f}', RX0 + T + 0.07, y0, z0, RX0 + T + 0.1, y1, z1, '#5d4230')
 ico('rknob', (RX0 + T + 0.13, DY1 - 0.1, RZ0 + 1.05), 0.035, '#b8923e', 1)
+# ---- dressing (Nov 25 drama pass): a wood dado round the room, a wardrobe and a framed picture for shape in the dark
+for (x0, y0, x1, y1) in ((RX0 + T, RY0 + T, RX0 + T + 0.04, RY1 - T), (RX1 - T - 0.04, RY0 + T, RX1 - T, RY1 - T),
+                         (RX0 + T, RY1 - T - 0.04, RX1 - T, RY1 - T)):
+    box(f'rdado{x0:.1f}{y0:.1f}', x0, y0, RZ0 + 0.3, x1, y1, RZ0 + 0.95, '#5a3f2b')
+    box(f'rdcap{x0:.1f}{y0:.1f}', x0 - 0.01, y0 - 0.01, RZ0 + 0.95, x1 + 0.01, y1 + 0.01, RZ0 + 1.0, WOOD_DK)
+box('wardrobe', RX1 - T - 0.6, RY1 - 2.9, RZ0, RX1 - T, RY1 - 1.5, RZ0 + 2.2, '#4a3424')
+box('wardrobe_top', RX1 - T - 0.66, RY1 - 2.96, RZ0 + 2.2, RX1 - T, RY1 - 1.44, RZ0 + 2.32, '#3a2a1c')
+for yy in (RY1 - 2.85, RY1 - 2.2):
+    box(f'wd{yy:.1f}', RX1 - T - 0.62, yy, RZ0 + 0.25, RX1 - T - 0.6, yy + 0.6, RZ0 + 2.0, '#5d4230')
+box('picframe', RX0 + T, RY0 + 2.2, RZ0 + 1.75, RX0 + T + 0.05, RY0 + 3.1, RZ0 + 2.45, '#9c8a62')
+box('picture', RX0 + T + 0.05, RY0 + 2.28, RZ0 + 1.83, RX0 + T + 0.06, RY0 + 3.02, RZ0 + 2.37, '#3f4a3c')
 rf = bpy.data.lights.new('roomfill', 'AREA')
-rf.energy, rf.size, rf.color = 70, 4.0, (1.0, 0.92, 0.82)
+rf.energy, rf.size, rf.color = 22, 4.0, (1.0, 0.88, 0.74)          # (Nov 25) a dim room: she stands against the light
 rfo = bpy.data.objects.new('roomfill', rf)
 sc.collection.objects.link(rfo)
 rfo.location = ((RX0 + RX1) / 2, (RY0 + RY1) / 2 + 0.5, RZ1 - 0.15)
 wl = bpy.data.lights.new('windowlight', 'AREA')            # daylight through the window, soft, onto the floor
-wl.energy, wl.size, wl.color = 260, 1.6, (1.0, 0.95, 0.85)
+wl.energy, wl.size, wl.color = 380, 1.6, (1.0, 0.93, 0.8)
 wlo = bpy.data.objects.new('windowlight', wl)
 sc.collection.objects.link(wlo)
 wlo.location = (WX, RY0 - 0.3, RZ0 + 2.6)
@@ -307,10 +376,30 @@ wlo.rotation_euler = (math.radians(55), 0, 0)
 QX, QY = WX - 0.1, RY0 + 0.75
 q_root, q_arm = person('queen', 'queen', (QX, QY, RZ0 + 0.05), 180)
 stand(q_arm, N, pose={'LeftArm': (60, 0, 25), 'LeftForeArm': (0, 0, 35)}, k=0.3)   # one hand raised toward the glass
+QUEEN_GLB = os.environ.get('QUEEN_GLB')
+if QUEEN_GLB:                                              # figure test: a MakeHuman queen (tests/blender_church/build_queen.py) in place of the kit figure
+    for ob in bpy.data.objects:
+        p = ob.parent
+        while p is not None and p is not q_root:
+            p = p.parent
+        if p is q_root:
+            ob.hide_render = True
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=QUEEN_GLB)
+    new = [o for o in bpy.data.objects if o not in before]
+    qa = bpy.data.objects.new('queen_mh', bpy.data.armatures.new('queen_mh'))   # an armature parent: look.py then leaves the materials alone
+    sc.collection.objects.link(qa)
+    qa.location = (QX, QY + float(os.environ.get('QUEEN_DY', '0')), RZ0 + 0.05)
+    qa.rotation_euler = (0, 0, math.radians(float(os.environ.get('QUEEN_YAW', '0'))))
+    for o in new:
+        if o.parent is None or o.parent not in new:
+            o.parent = qa
+        o.hide_render = o.type != 'MESH'
+    print('QUEEN_GLB', len(new), 'objects')
 
 # ================================================================ the upstairs hall (a separate set, away from the palace), after a3_palace_hall
 HX, HW, HL, HH = 300.0, 2.2, 24.0, 4.8
-HWALL = '#d9d8bd'
+HWALL = '#6e3f33'                                            # (Nov 25) deep red paper, was pale green
 box('h_floor', HX - HW, -2, 0, HX + HW, HL, 0.05, '#6a4a30')
 for k in range(11):
     box(f'h_pl{k}', HX - HW + k * 0.4, -2, 0.05, HX - HW + k * 0.4 + 0.012, HL, 0.055, '#4a3424')
@@ -354,10 +443,32 @@ box('h_mirrorf', HX + HW - 0.08, 9.6, 1.7, HX + HW - 0.02, 11.6, 3.5, '#9c8a62')
 box('h_mirror', HX + HW - 0.1, 9.8, 1.9, HX + HW - 0.08, 11.4, 3.3, '#8f9a92')
 for k, yl in enumerate((6, 14, 21)):
     hl = bpy.data.lights.new(f'hall{k}', 'POINT')
-    hl.energy, hl.color = 120, (1.0, 0.9, 0.75)
+    hl.energy, hl.color = 45, (1.0, 0.86, 0.66)                # (Nov 25) dimmer: the openings' sun carries the hall
     hlo = bpy.data.objects.new(f'hall{k}', hl)
     sc.collection.objects.link(hlo)
     hlo.location = (HX, yl, HH - 0.5)
+# ---- dressing (Nov 25): a long runner, portraits in gilt frames, a koa bench, brass sconces glowing on the right wall
+box('h_runner', HX - 0.75, -2, 0.055, HX + 0.75, HL - 0.6, 0.065, '#6e2620')
+box('h_runner_b', HX - 0.65, -2, 0.065, HX + 0.65, HL - 0.7, 0.068, '#842f27')
+for k, (y0, y1) in enumerate(((2.0, 3.6), (14.4, 16.0), (19.6, 21.2))):
+    box(f'h_portf{k}', HX + HW - 0.07, y0, 1.85, HX + HW - 0.02, y1, 3.55, '#9c8a62')
+    box(f'h_port{k}', HX + HW - 0.08, y0 + 0.14, 2.0, HX + HW - 0.07, y1 - 0.14, 3.4, ('#3b3128', '#2f3a33', '#3a2c2a')[k])
+box('h_bench', HX + HW - 0.55, 5.2, 0.45, HX + HW - 0.1, 7.6, 0.52, '#5a3a24')
+box('h_benchback', HX + HW - 0.15, 5.2, 0.52, HX + HW - 0.08, 7.6, 1.05, '#5a3a24')
+for yb in (5.3, 7.4):
+    box(f'h_bleg{yb}', HX + HW - 0.5, yb, 0.05, HX + HW - 0.15, yb + 0.08, 0.45, '#4a3020')
+_glow = bpy.data.materials.new('sconce_glow'); _glow.use_nodes = True
+_gb = _glow.node_tree.nodes['Principled BSDF']
+_gb.inputs['Emission Color'].default_value = (1.0, 0.72, 0.4, 1); _gb.inputs['Emission Strength'].default_value = 6.0
+for k, yl in enumerate((4.2, 9.0, 17.8, 22.3)):
+    box(f'h_sconce{k}', HX + HW - 0.1, yl - 0.06, 2.5, HX + HW - 0.02, yl + 0.06, 2.62, '#b8923e')
+    gl = box(f'h_sglow{k}', HX + HW - 0.2, yl - 0.05, 2.62, HX + HW - 0.1, yl + 0.05, 2.78, '#ffd59a')
+    gl.data.materials[0] = _glow
+    sl = bpy.data.lights.new(f'sconce{k}', 'POINT')
+    sl.energy, sl.color, sl.shadow_soft_size = 28, (1.0, 0.74, 0.45), 0.08
+    slo = bpy.data.objects.new(f'sconce{k}', sl)
+    sc.collection.objects.link(slo)
+    slo.location = (HX + HW - 0.3, yl, 2.75)
 GX, GY = HX + 0.95, HL - 0.6                               # the guard, beside the door, facing down the hall
 g_root, g_arm = person('guard', 'guard', (GX, GY, 0.05), 180)
 stand(g_arm, N, pose=PG['ORDER_ARMS'], k=1.1)               # at attention, rifle grounded at his right foot
@@ -468,9 +579,12 @@ for ob in (cam, tgt):
 cam.data.lens = 32
 FA, FB, FC1, FC2 = 0, int(T_B * FPS), int(T_C1 * FPS), int(T_C2 * FPS)
 KEYS = [  # frame, camera position, look-at, interpolation into the next key
-    (FA, (RX1 - 0.5, RY1 - 0.5, RZ0 + 1.65), (RX0 + 1.6, RY0 + 0.6, RZ0 + 1.45)), (FB - 1, (RX1 - 1.1, RY1 - 1.0, RZ0 + 1.62), (RX0 + 1.9, RY0 + 0.4, RZ0 + 1.5)),
-    (FB, (HX - 0.6, HL - 9.5, 1.6), (HX + 0.3, HL, 1.25)), (FC1 - 1, (HX - 0.6, HL - 8.6, 1.6), (HX + 0.3, HL, 1.25)),
-    (FC1, (QX + 0.55, QY + 2.6, RZ0 + 1.6), (QX - 0.15, RY0 - 3, RZ0 + 1.85)), (FC2 - 1, (QX + 0.35, QY + 1.7, RZ0 + 1.6), (QX - 0.1, RY0 - 3, RZ0 + 1.85)),
+    # A (card-first, Nov 25): 45 mm, a straight push toward her back (no arc), the bed foot as the near layer at right
+    (FA, (QX + 1.35, RY1 - 1.0, RZ0 + 1.55), (QX - 0.25, QY - 1.0, RZ0 + 1.42)), (FB - 1, (QX + 0.95, RY1 - 2.3, RZ0 + 1.55), (QX - 0.25, QY - 1.0, RZ0 + 1.42)),
+    # B: 50 mm down the hall, the guard about half the frame tall at her door, a slow push in
+    (FB, (HX - 0.35, HL - 8.0, 1.55), (HX + 0.55, HL, 1.3)), (FC1 - 1, (HX - 0.3, HL - 6.9, 1.53), (HX + 0.55, HL, 1.3)),
+    # C1: 60 mm over her right shoulder, her back soft in the left third, the city sharp through the glass
+    (FC1, (QX + 0.85, QY + 3.1, RZ0 + 1.5), (QX + 0.05, RY0 - 3, RZ0 + 1.42)), (FC2 - 1, (QX + 0.7, QY + 2.5, RZ0 + 1.5), (QX + 0.05, RY0 - 3, RZ0 + 1.42)),
     (FC2, (WX, -5.5, RZ0 + 2.2), (WX, 3.5, RZ0 + 2.3)), (FC2 + 48, (WX - 1.0, -16, RZ0 + 3.0), (WX - 3, 4, RZ0 + 1.6)),
     (int(T_WIDE * FPS), (12, -72, 16), (0, 8, 12.5)), (N - 1, (9.0, -80, 17.6), (0, 8, 12.9))]
 for f, pos, look in KEYS:
@@ -484,11 +598,15 @@ for ob in (cam, tgt):
             # a jump between shots: hold until the cut frame
             kp.interpolation = 'CONSTANT' if f in (FB - 1, FC1 - 1, FC2 - 1) else 'BEZIER'
             kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+for f, mm in ((FA, 45), (FB, 50), (FC1, 60), (FC2, 32)):           # a lens per shot (CARD_CAMERA_RULES 5)
+    cam.data.lens = mm; cam.data.keyframe_insert('lens', frame=f)
+for kp in cam.data.animation_data.action.fcurves[0].keyframe_points:
+    kp.interpolation = 'CONSTANT'
 
 # ---- shallow focus indoors (a miniature's depth of field), sharp outside; focus follows the subject of each shot
 cam.data.dof.use_dof = True
 cfc = {fc.array_index: fc for fc in cam.animation_data.action.fcurves if fc.data_path == 'location'}
-SUBJ = [(FA, FB, Vector((QX, QY, RZ0 + 1.5)), 1.4), (FB, FC1, Vector((GX, GY, 1.4)), 1.6), (FC1, FC2, Vector((QX, QY, RZ0 + 1.55)), 1.4),
+SUBJ = [(FA, FB, Vector((QX, QY, RZ0 + 1.5)), 1.4), (FB, FC1, Vector((GX, GY, 1.4)), 2.0), (FC1, FC2, Vector((QX, RY0 - 25, RZ0 + 1.55)), 2.8),   # C1: city sharp, her back soft
         (FC2, FC2 + 48, Vector((WX, 3.0, RZ0 + 2.0)), 8.0), (FC2 + 48, N, Vector((0, 4, 12)), 22.0)]
 for a, b, P, fs in SUBJ:
     for f in list(range(a, b, 6)) + [b - 1]:
@@ -499,7 +617,7 @@ for a, b, P, fs in SUBJ:
         cam.data.dof.keyframe_insert('aperture_fstop', frame=f)
 for fc in cam.data.animation_data.action.fcurves:
     for kp in fc.keyframe_points:
-        kp.interpolation = 'CONSTANT' if fc.data_path.endswith('fstop') else 'LINEAR'
+        kp.interpolation = 'CONSTANT' if (fc.data_path.endswith('fstop') or fc.data_path == 'lens') else 'LINEAR'
 sc.render.resolution_percentage = SCALE
 for lt, on in ((wl, 260), (rf, 70), (sp, 2600)):                       # the room's lamps are off for the exterior shot (they glow through the glass)
     lt.energy = on; lt.keyframe_insert('energy', frame=0)
@@ -507,7 +625,7 @@ for lt, on in ((wl, 260), (rf, 70), (sp, 2600)):                       # the roo
     for kp in lt.animation_data.action.fcurves[0].keyframe_points:
         kp.interpolation = 'CONSTANT'
 
-FR = range(F0, min(F1, N - 1) + 1)
+FR = range(F0, min(F1, N - 1) + 1, int(os.environ.get('FSTEP', 1)))   # FSTEP: every nth frame (motion tests)
 
 # ================================================================ TAIL: the transition shots built from this set
 # TAIL=<name> renders one camera move into <out_dir> (frames named by scene frame), leaving the cold open itself alone:

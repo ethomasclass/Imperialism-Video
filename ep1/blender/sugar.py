@@ -76,10 +76,10 @@ TQ = [math.floor(f / FPS * 12) / 12 for f in range(N)]            # scene time, 
 print('SUGAR TIMES', round(T0, 2), round(T_MILL, 2), round(T_END, 2), FW, N)
 
 # ---- palette (from the plates)
-CANE, CANE_LT, CANE_DK, STALK = '#56703a', '#768f44', '#3a4d2e', '#7a7a44'
-YOUNG, YOUNG2, PASTURE = '#8fae52', '#a3bb5e', '#86a04c'
-SOIL, SOIL_DK, ROAD = '#8d5a3c', '#6e4430', '#9a6a48'
-MTN, MTN_DK, MTN_LT = '#56724a', '#40593c', '#6d8a55'
+CANE, CANE_LT, CANE_DK, STALK = '#5a6a38', '#82894a', '#37442c', '#8a8048'   # olive-gold (Nov 25 pass), was lime
+YOUNG, YOUNG2, PASTURE = '#8e9e55', '#a5aa62', '#87944f'
+SOIL, SOIL_DK, ROAD = '#7c4f37', '#5e3a29', '#8c6244'
+MTN, MTN_DK, MTN_LT = '#4c6044', '#394a36', '#62764e'
 STONE, STONE_DK, MORTAR = '#9b968a', '#7d786e', '#b3ad9f'
 TIMBER, TIMBER_DK, BATTEN = '#8a7458', '#6b5843', '#5c4b3a'
 RUST, IRON_GR, RUST_LT = '#8a5e44', '#7b7770', '#a0785a'
@@ -964,27 +964,50 @@ for ob, *_ in CG['MOVERS']:
         for kp in fc.keyframe_points:
             kp.interpolation = 'CONSTANT'
 
-# ---- the sun: late morning, high, from the camera's left, so the mill's front and the cane rows take side light
+# ---- the mill yard's foreground (Nov 25 depth pass): the MILL shot looked over bare flat dirt. Cart ruts run in toward
+# the cane shed and cut cane lies spilled where the carts unload, so the near ground has texture and the eye is led in
+mb = MB()
+ry = random.Random(41)
+for side in (-0.75, 0.75):                                     # two wheel ruts, slightly curving, darker and a hair low
+    pts = [Vector((-44.0 + side, -36.0, 0)), Vector((-36.0 + side, -26.0, 0)), Vector((-28.0 + side * 0.8, -15.0, 0)), Vector((-21.0 + side * 0.6, -6.0, 0))]
+    for a, b in zip(pts, pts[1:]):
+        d = (b - a); n_ = Vector((-d.y, d.x, 0)).normalized() * 0.22
+        mb.poly([(a.x - n_.x, a.y - n_.y, 0.025), (b.x - n_.x, b.y - n_.y, 0.025), (b.x + n_.x, b.y + n_.y, 0.025), (a.x + n_.x, a.y + n_.y, 0.025)], [(0, 1, 2, 3)], SOIL_DK)
+for k in range(46):                                            # loose stalks of cut cane, thickest near the shed's mouth
+    cx, cy = ry.uniform(-37.0, -22.0), ry.uniform(-29.0, -10.0)
+    L, a = ry.uniform(1.2, 2.6), ry.uniform(0, math.pi)
+    dx, dy = math.cos(a) * L / 2, math.sin(a) * L / 2
+    z = 0.03 + ry.uniform(0, 0.06)
+    mb.cyl((cx - dx, cy - dy, z), (cx + dx, cy + dy, z + ry.uniform(-0.02, 0.05)), 0.035, 0.03, ry.choice((STALK, CANE_LT, '#9a8c52')), n=5, caps=False)
+mb.build('millyard')
+
+# ---- the sun (Nov 25 drama pass): late afternoon, low (about 22 degrees) and warm, from the front-left, so the cane
+# tops and the mill's edges catch a rim of gold and long shadows run toward the camera; the shade goes cool and deep
 so = bpy.data.objects['sun']
-SDIR = Vector((0.55, 0.5, -0.67)).normalized()
+SDIR = Vector((0.86, 0.06, -0.42)).normalized()   # raking from the west: faces lit, long shadows across
 so.rotation_euler = SDIR.to_track_quat('-Z', 'Y').to_euler()
-so.data.energy = 4.5
+so.data.energy = 6.0
+so.data.color = (1.0, 0.8, 0.58)
+so.data.angle = math.radians(1.2)
 so.data.shadow_cascade_max_distance = 200
 
 # ---- the finishing pass
 LK = {'__name__': 'look'}
 exec(compile(open(os.path.join(HERE, 'look.py')).read(), os.path.join(HERE, 'look.py'), 'exec'), LK)
-LK['finish'](sc, fill_strength=0.72, haze=(120.0, 2600.0, 0.36), rules={
+LK['finish'](sc, fill_strength=0.34, shadow_fill='#7f90aa', haze=(80.0, 2200.0, 0.34), rules={
     CANE: (0.14, 0.15, None, 1.0), CANE_LT: (0.14, 0.15, None, 1.0), CANE_DK: (0.12, 0.2, None, 1.0), '#6e8c40': (0.14, 0.15, None, 1.0),
-    YOUNG: (0.14, 0.05, None, 1.0), YOUNG2: (0.14, 0.05, None, 1.0), PASTURE: (0.14, 0.03, None, 1.0), SOIL: (0.12, 0.08, None, 1.0), ROAD: (0.1, 0.1, None, 1.0),
+    YOUNG: (0.14, 0.05, None, 1.0), YOUNG2: (0.14, 0.05, None, 1.0), PASTURE: (0.14, 0.03, None, 1.0), SOIL: (0.22, 0.12, None, 1.0), ROAD: (0.18, 0.14, None, 1.0),
     MTN: (0.22, 0.008, None, 1.0), '#7d958a': (0.12, 0.004, None, 1.0), SOIL_DK: (0.1, 0.1, None, 1.0), TIMBER: (0.12, 0.5, None, 1.0), TIMBER_DK: (0.10, 0.5, None, 1.0), RUST: (0.10, 0.6, None, 1.0), IRON_GR: (0.10, 0.6, None, 1.0),
     RUST_LT: (0.10, 0.6, None, 1.0), CLOUD: (0.05, 0.02, None, 1.0), '#c3beb2': (0.05, 0.4, None, 1.0)})
 w = sc.world.node_tree
 rmp = [n for n in w.nodes if n.type == 'VALTORGB'][0]
-rmp.color_ramp.elements[0].color = lin('#97b8c2')
-rmp.color_ramp.elements[1].color = lin('#e8dfc4')
+rmp.color_ramp.elements[0].color = lin('#6f97b0')                # a deeper sky overhead...
+rmp.color_ramp.elements[1].color = lin('#efd9b0')                # ...glowing warm at the horizon
+rmp.color_ramp.elements[1].position = min(rmp.color_ramp.elements[1].position, 0.55)
 mixc = [n for n in sc.node_tree.nodes if n.type == 'MIX_RGB'][0]
-mixc.inputs[2].default_value = lin('#cfd4c0')
+mixc.inputs[2].default_value = lin('#d9d2b8')                     # warm late-afternoon haze
+ee = sc.eevee
+ee.use_bloom, ee.bloom_threshold, ee.bloom_intensity, ee.bloom_radius = True, 1.0, 0.04, 6.0
 
 # ================================================================ cameras: the wide, a cut, then the mill
 cam, tgt = sc.camera, bpy.data.objects['target']
