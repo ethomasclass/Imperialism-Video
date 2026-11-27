@@ -7,3 +7,6 @@ __pycache__/
 # before_* copies of cut renders kept on disk while iterating, and superseded full-episode previews (not versioned)
 renders_cut/*_before_*.mp4
 renders_cut/ep1_preview_*.mp4
+
+# Cut renders live on the USB SSD (D:minhistory_renders\Imperialism-Video), not in git (Nov 27, 2026)
+renders_cut/
