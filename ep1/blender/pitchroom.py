@@ -377,10 +377,11 @@ T = dict(alot=_wt('a lot of powerful'), nobody=_wt('nobody ever'), so=_wt("So le
          one=_wt('one investor'), has=_wt('has a name'), strong=_wt('A strong country'), every=_wt('Every one of these'),
          bus=_wt('The Businessman'), farms=_wt("America's farms"), factories=_wt('factories'), new=_wt('new customers overseas'),
          anywhere=_wt('Anywhere with people'), adm=_wt('The Admiral'), tech=_wt('Technically'), amer=_wt("Americans didn't want"),
-         pac=_wt('Now look at the Pacific', end=True), queen=_wt('It belonged to a queen'), pre=_wt('The Preacher'),
+         pac=_wt('Now look at the Pacific', end=True), queen=_wt('It belonged to the Queen'), pre=_wt('The Preacher'),
          minister=_wt('minister'), sci=_wt('The Scientist'), british=_wt('A British writer'),
-         same0=_wt('The Preacher and the Scientist'), same=_wt('the same man'), js=_wt("Josiah Strong's own"))
-T_LAST = _wt('called them a race', end=True)                  # the chapter's last recorded word
+         # (Nov 26) the "same man" paragraph was cut; the 'same' segment is retired, these only keep the code whole
+         same0=_wt('These pitches came'), same=_wt('These pitches came'), js=_wt('nobody ever put them in one'))
+T_LAST = _wt('fit one place', end=True)                       # the chapter's last recorded word
 CLOSE_LEN = float(os.environ.get('CLOSE_LEN', 8.0))         # "These pitches came from different men ... But they all fit one place."
 DOCKS_T0 = T['farms'] - 0.6                                  # docks.py frame 0 (its own timeline)
 LECTURE_T0 = T['sci'] - 0.05                                 # lecture.py frame 0 (L1)
@@ -741,6 +742,11 @@ if MODE != 'empty' and SEGN != 'j04':
         p.root['point_at'] = (EX, BOARD_Y, BZ + BH * 0.5)
     if SEGN == 'j06':
         ca.root['gesture_cell'] = 'pa2'                      # the Admiral's salute drawing
+    if SEGN == 'pitch':                                      # (Nov 26) all four beam in at once on "for them" (cards_hook + render/beam_fx.py)
+        f_beam = (_wt('for them', end=True) - 0.2 - S_T0) * FPS
+        for p in (bu, ca, mi, le):
+            p.root['beam'] = [f_beam, 18]
+            p.root['beam_light'] = 90.0
     if SEGN == 'pitch':                                      # "four pitchers": a nod each, left to right
         for i, p in enumerate((le, mi, ca, bu)):
             p.nod(T['four'] + 0.05 + i * 0.22)

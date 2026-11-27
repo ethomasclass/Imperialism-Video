@@ -3,3 +3,7 @@ logs/*.log
 !logs/run_all.log
 __pycache__/
 .DS_Store
+
+# before_* copies of cut renders kept on disk while iterating, and superseded full-episode previews (not versioned)
+renders_cut/*_before_*.mp4
+renders_cut/ep1_preview_*.mp4

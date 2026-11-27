@@ -362,6 +362,35 @@ def _update(frame):
         card.rotation_euler = (0, 0, math.atan2(to_cam.y, to_cam.x) + math.pi / 2)
         card.scale = (-1 if flip else 1, 1, 1)
         card.hide_render = not visible
+        _beam(c, root, card, foot, cpos, w, h, frame, visible)
+
+
+_BFX = {}
+
+
+def _beam(c, root, card, foot, cpos, w, h, frame, visible):
+    """a person whose root has beam = [first frame, frames] materialises in a column of light (render/beam_fx.py):
+    the card builds up from the floor, cropped at the reveal line, and is hidden before it starts"""
+    bm = root.get('beam')
+    if bm is None:
+        return
+    if not _BFX:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beam_fx.py')
+        exec(compile(open(p, encoding='utf-8').read(), p, 'exec'), _BFX)
+    if 'bfx' not in c:
+        c['bfx'] = _BFX['Beam']('beam_' + root.name, light_w=float(root.get('beam_light', 60.0)))
+    u = (frame - float(bm[0])) / max(1.0, float(bm[1]))
+    to_cam = (cpos - foot)
+    to_cam.z = 0
+    toward = to_cam.normalized() * -0.08                    # the column just behind the card
+    reveal = c['bfx'].set(foot, card.rotation_euler[2], w, h, u, toward=toward, visible=visible)
+    for v, z in zip(card.data.vertices, (0, 0, h * reveal, h * reveal)):
+        v.co.z = z
+    uv = card.data.uv_layers[0].data
+    for i, co in enumerate(((0, 0), (1, 0), (1, reveal), (0, reveal))):
+        uv[i].uv = co
+    if reveal <= 0.002:
+        card.hide_render = True
 
 
 def _before_render():

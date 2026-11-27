@@ -61,13 +61,15 @@ def _wt(stem, phrase, end=False):
 
 
 T0 = _wt('ch06_the_heist', 'In January 1893') - 0.05
-T_CUT = _wt('ch06_the_heist', 'Safety') - 0.05
-J16 = {'_wt': _wt, '__name__': 'join16'}
-exec(compile(open(os.path.join(HERE, 'join16.py')).read(), os.path.join(HERE, 'join16.py'), 'exec'), J16)
-T_END = J16['T_X'] + 2.0 / FPS                               # the room ends as the camera crosses the window (join 16)
+# (Nov 26) the hard cut lands on "rifles" in the punchline "Safety, it turned out, came with rifles.", and the room no
+# longer flies out of the window: it holds on the rifles to "The help came", where the cut goes straight to the harbor
+T_CUT = _wt('ch06_the_heist', 'rifles') - 0.04
+T_END = _wt('ch06_the_heist', 'The help came') + 0.4
 F_CUT, N = int(round((T_CUT - T0) * FPS)), int(round((T_END - T0) * FPS))
-F_K3 = int(round((J16['T_K3'] - T0) * FPS))
-F_ZOOM = F_CUT + 7                                          # the snap zoom starts a beat after the cut
+F_K3 = N - 1                                                # the rifles' creep runs to the end (no window move)
+J16 = {'room': None, 'PANE': None}
+B_STAG, B_N = 1.5, 8                                        # (Nov 26) the rifles beam in one after another, near to far
+F_ZOOM = F_CUT + 16                                         # the snap zoom starts once they are all in
 sc.frame_start, sc.frame_end = 0, N - 1
 print('COMMITTEE TIMES', round(T0, 2), round(T_CUT, 2), round(T_END, 2), 'frames', F_CUT, N, 'K3 from', F_K3)
 
@@ -411,9 +413,33 @@ for i, (x, y, a) in enumerate(((-0.35, 0.3, 8), (0.25, -0.5, -10), (0.45, 1.25, 
 box('inkstand', -0.55, 2.7, TZ, -0.25, 2.9, TZ + 0.03, '#2a2420')
 cyl('inkwell', (-0.45, 2.8, TZ + 0.03), (-0.45, 2.8, TZ + 0.08), 0.03, 0.025, '#1f2a2a', n=8)
 STATE1 = [bpy.data.objects[f'paper{i}'] for i in range(3)]
-for ob in STATE2:
-    ob.hide_render = True; ob.keyframe_insert('hide_render', frame=0)
-    ob.hide_render = False; ob.keyframe_insert('hide_render', frame=F_CUT)
+# (Nov 26) the rifles teleport in: a column of light rises over each one (render/beam_fx.py) and it appears at the
+# column's peak, near to far, the cartridge boxes with the last; the bare table's papers go on the word
+BFX = {}
+_bp = os.path.join(HERE, '..', '..', 'render', 'beam_fx.py')
+exec(compile(open(_bp, encoding='utf-8').read(), _bp, 'exec'), BFX)
+GUNS = [o for o in RIFLES if o.parent is None]
+BEAMS = []
+for k, g in enumerate(GUNS):
+    nk = min(k, 7)
+    f_k = F_CUT + B_STAG * nk
+    is_gun = g.name.startswith('rifle')
+    base = Vector((0.0, g.location.y, TZ)) if is_gun else Vector((g.location.x, g.location.y, TZ))
+    bw, bh = (1.35, 0.3) if is_gun else (0.22, 0.2)
+    BEAMS.append((BFX['Beam'](f'beam_{g.name}', light_w=40.0 if is_gun else 0.0), base, bw, bh, f_k))
+    pop = int(math.ceil(f_k + 0.5 * B_N))
+    for ob in [g] + list(g.children_recursive):
+        ob.hide_render = True; ob.keyframe_insert('hide_render', frame=0)
+        ob.hide_render = False; ob.keyframe_insert('hide_render', frame=pop)
+
+
+def _beams(scene, *a):
+    f = scene.frame_current
+    for bm, base, bw, bh, f_k in BEAMS:
+        bm.set(base, 0.0, bw, bh, (f - f_k) / B_N, toward=Vector((0, 0.06, 0)), gain=0.2)
+
+
+bpy.app.handlers.frame_change_post.append(_beams)
 for ob in STATE1:
     ob.hide_render = False; ob.keyframe_insert('hide_render', frame=0)
     ob.hide_render = True; ob.keyframe_insert('hide_render', frame=F_CUT)
@@ -455,7 +481,7 @@ for ob in (cam, tgt):
 A_POS, A_LOOK = (0.85, -5.6, 2.05), (-0.55, 3.6, 0.95)
 B_POS, B_LOOK = (0.6, -4.7, 1.95), (-0.45, 3.6, 0.98)
 Z_LOOK = (0.05, 0.5, 0.78)
-KEYS = [(0, A_POS, A_LOOK, 28), (F_CUT - 1, B_POS, B_LOOK, 28), (F_CUT, A_POS, A_LOOK, 28), (F_ZOOM, A_POS, A_LOOK, 28),
+KEYS = [(0, A_POS, A_LOOK, 28), (F_CUT - 1, B_POS, B_LOOK, 28), (F_CUT, B_POS, B_LOOK, 28), (F_ZOOM, B_POS, B_LOOK, 28),
         (F_ZOOM + 6, (0.55, -3.1, 2.85), Z_LOOK, 40), (F_K3, (0.6, -3.35, 2.8), (0.05, 0.55, 0.78), 43)]
 for f in range(F_K3 + 1, N):                                # K3, every frame from the shared path
     p_, l_, ln_ = J16['room'](T0 + f / FPS)

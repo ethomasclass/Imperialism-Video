@@ -56,9 +56,20 @@ def _wt(stem, phrase, end=False):
 
 
 CH = 'ch04_the_pitch_meeting'
-SHOTS = [('L1', _wt(CH, 'The Scientist') - 0.05, _wt(CH, 'Herbert Spencer') - 0.05),
+# (Nov 26 rewrite) phrenology, Morton and the ladder of skulls; the hall has students on the benches
+#   L4  "This pitch came with measurements"  behind the students, the phrenology chart
+#   L5  "A Philadelphia doctor"              over a front-row shoulder, close on Morton's chart: the skull, the seed jar
+#   L6  "He assumed"                         the ladder of identical skulls; a push to the top rung, and on "His own
+#                                            came out on top" a top hat appears on the top skull
+#   L2  "It sounded like" (the pointer climbs the ladder), L3 "It wasn't" (blank, held to "Scientists today")
+SHOTS = [('L1', _wt(CH, 'The Scientist') - 0.05, _wt(CH, 'This pitch came') - 0.05),   # (Nov 26) through Spencer
+         ('L4', _wt(CH, 'This pitch came') - 0.05, _wt(CH, 'A Philadelphia doctor') - 0.05),
+         ('L5', _wt(CH, 'A Philadelphia doctor') - 0.05, _wt(CH, 'He assumed') - 0.05),
+         ('L6', _wt(CH, 'He assumed') - 0.05, _wt(CH, 'It sounded like') - 0.05),
          ('L2', _wt(CH, 'It sounded like') - 0.05, _wt(CH, "It wasn't") - 0.05),
-         ('L3', _wt(CH, "It wasn't") - 0.05, _wt(CH, 'The Preacher and') - 0.05)]
+         ('L3', _wt(CH, "It wasn't") - 0.05, _wt(CH, 'Scientists today') - 0.05),
+         # (Nov 26) L7 "Scientists today have shown": the same board, now the modern answer (the DNA plate)
+         ('L7', _wt(CH, 'Scientists today') - 0.05, _wt(CH, 'These pitches came') - 0.05)]
 FS = {}
 f = 0
 for name, t0, t1 in SHOTS:
@@ -67,6 +78,7 @@ for name, t0, t1 in SHOTS:
     print('SHOT', name, 'narration', round(t0, 2), 'to', round(t1, 2), 'frames', f, f + n - 1)
     f += n
 N = f
+F_HAT = FS['L6'][0] + int(round((_wt(CH, 'His own came') - _wt(CH, 'He assumed')) * FPS))
 sc.frame_start, sc.frame_end = 0, N - 1
 
 # ---- palette (from the plate)
@@ -196,7 +208,7 @@ for i, y in enumerate((-4.5, 0.5)):
 box('board_f', -0.6, YF - 0.06, 1.55, 6.9, YF, 4.35, FRAMEW)
 box('board', -0.48, YF - 0.08, 1.67, 6.78, YF - 0.06, 4.23, BOARD)
 box('ledge', -0.6, YF - 0.18, 1.5, 6.9, YF - 0.06, 1.58, FRAMEW)
-for k, x in enumerate((0.6, 4.9)):                           # old chalk ghosts on the board
+for k, x in enumerate((0.6,)):                               # an old chalk ghost on the board
     box(f'chalk{k}', x, YF - 0.085, 3.3 - 0.4 * k, x + 1.1 - 0.3 * k, YF - 0.08, 3.33 - 0.4 * k, '#56685a')
 box('door_f', 7.6, YF - 0.06, 0, 8.9, YF, 2.6, WAIN_DK)
 box('door', 7.7, YF - 0.08, 0, 8.8, YF - 0.06, 2.5, WAIN)
@@ -218,7 +230,11 @@ box('step2', -0.1, 3.15, SZ * 0.5, 1.3, 3.4, SZ, STAGE_DK)
 
 # ---- the benches: seven tiers round the stage, each a step up from the last, with a curved bench and a writing ledge in
 # front; an aisle up the middle. The tier floors run out to the walls (clipped to the room)
-NT, R0, DR, DZ = 7, 4.7, 1.08, 0.36
+# (Nov 26 rebuild, for the flat seated students) a steeper rake, so each row's student clears the row behind; per tier,
+# from the front edge back: a thin writing shelf on a short apron (no solid desk front to hide the row in front), legroom,
+# a seat block, and a low back that hides the bottom edge of the student's card. The card stands on the seat.
+NT, R0, DR, DZ = 7, 4.7, 1.08, 0.5
+SEAT_R, SEAT_Z, CARD_R, CARD_Z = (0.0, 0.32), 0.42, 0.13, 0.34     # seat radii (from r), seat top, card radius and bottom
 floors, seats, backs, desks, fronts = [], [], [], [], []
 for k in range(NT):
     r = R0 + k * DR
@@ -230,10 +246,10 @@ for k in range(NT):
         wall_x = (C[0] - XL - 0.4) if side < 0 else (XR - C[0] - 0.4)
         am = min(72.0, math.degrees(math.asin(min(1.0, wall_x / (r + 0.5)))))
         a0, a1 = (ag, am) if side > 0 else (-am, -ag)
-        seats.append((C, r + 0.02, r + 0.42, a0, a1, z, z + 0.45))
-        backs.append((C, r + 0.4, r + 0.5, a0, a1, z + 0.45, z + 0.95))
-        desks.append((C, r - 0.5, r - 0.16, a0, a1, z + 0.74, z + 0.8))
-        fronts.append((C, r - 0.5, r - 0.44, a0, a1, z, z + 0.74))
+        seats.append((C, r + SEAT_R[0], r + SEAT_R[1], a0, a1, z, z + SEAT_Z))
+        backs.append((C, r + SEAT_R[1], r + SEAT_R[1] + 0.06, a0, a1, z + SEAT_Z, z + 0.64))
+        desks.append((C, r - 0.52, r - 0.26, a0, a1, z + 0.70, z + 0.74))       # the shelf
+        fronts.append((C, r - 0.52, r - 0.49, a0, a1, z + 0.58, z + 0.70))      # its short apron
 tiers = arc_obj('tiers', floors, STEP)
 roomclip = box('roomclip', XL + 0.01, YB + 0.01, -1, XR - 0.01, 3.0, 5, '#ff00ff')
 roomclip.hide_render = True
@@ -254,13 +270,19 @@ LX_, LY_ = -1.0, 5.0
 box('lect_base', LX_ - 0.42, LY_ - 0.32, SZ, LX_ + 0.42, LY_ + 0.32, SZ + 0.12, STAGE_DK)
 box('lect_body', LX_ - 0.32, LY_ - 0.24, SZ + 0.12, LX_ + 0.32, LY_ + 0.24, SZ + 1.0, STAGE)
 box('lect_panel', LX_ - 0.24, LY_ - 0.26, SZ + 0.25, LX_ + 0.24, LY_ - 0.24, SZ + 0.88, STAGE_DK)
-mesh_from('lect_top', [(LX_ - 0.4, LY_ - 0.34, SZ + 1.02), (LX_ + 0.4, LY_ - 0.34, SZ + 1.02), (LX_ + 0.4, LY_ + 0.3, SZ + 1.2),
-                       (LX_ - 0.4, LY_ + 0.3, SZ + 1.2), (LX_ - 0.4, LY_ - 0.34, SZ + 0.96), (LX_ + 0.4, LY_ - 0.34, SZ + 0.96),
+mesh_from('lect_top', [(LX_ - 0.4, LY_ - 0.34, SZ + 1.2), (LX_ + 0.4, LY_ - 0.34, SZ + 1.2), (LX_ + 0.4, LY_ + 0.3, SZ + 1.02),
+                       (LX_ - 0.4, LY_ + 0.3, SZ + 1.02), (LX_ - 0.4, LY_ - 0.34, SZ + 0.96), (LX_ + 0.4, LY_ - 0.34, SZ + 0.96),
                        (LX_ + 0.4, LY_ + 0.3, SZ + 0.96), (LX_ - 0.4, LY_ + 0.3, SZ + 0.96)],
           [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], STAGE)
-box('lect_book', LX_ - 0.2, LY_ - 0.15, SZ + 1.07, LX_ + 0.2, LY_ + 0.12, SZ + 1.12, '#5a2620').rotation_euler[0] = math.radians(-15)
+def _top_z(y, lift=0.0):                                    # the lectern's sloped top: high at the audience side
+    return SZ + 1.2 - (y - (LY_ - 0.34)) / 0.64 * 0.18 + lift
+
+
+_bk = [(LX_ - 0.2, LY_ - 0.15), (LX_ + 0.2, LY_ - 0.15), (LX_ + 0.2, LY_ + 0.12), (LX_ - 0.2, LY_ + 0.12)]
+mesh_from('lect_book', [(x, y, _top_z(y, 0.055)) for x, y in _bk] + [(x, y, _top_z(y, 0.005)) for x, y in _bk],
+          [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], '#5a2620')
 EX, EY, EA = 2.0, 6.7, math.radians(-12)                    # the easel: centre, and its turn toward the benches
-CW, CHT, CZ = 1.36, 1.7, SZ + 0.95                          # the chart: width, height, bottom edge
+CW, CHT, CZ = 2.0, 1.125, SZ + 0.95                         # the chart (16:9, the Flow sheets): width, height, bottom edge
 easel = empty('easel', (0, 0, 0))
 for sx in (-1, 1):
     cyl(f'eleg{sx}', (sx * 0.62, 0.08, SZ), (sx * 0.2, 0.08, CZ + CHT + 0.3), 0.03, 0.025, FRAMEW, n=6, parent=easel)
@@ -276,22 +298,61 @@ ch.rotation_euler = (math.radians(90), 0, 0)
 ch.location = (0, -0.005, CZ + CHT / 2)
 ch.parent = easel
 CHM = {}
-for st in ('diagram', 'blank'):
+STATES = ('phren', 'morton', 'ladder', 'ladder_hat', 'blank', 'dna')
+for st in STATES:
     m = bpy.data.materials.new('chart_' + st)
     m.use_nodes = True
     tx = m.node_tree.nodes.new('ShaderNodeTexImage')
-    tx.image = bpy.data.images.load(os.path.join(HERE, 'assets', f'chart_{st}.png'))
-    b = m.node_tree.nodes['Principled BSDF']
-    m.node_tree.links.new(tx.outputs['Color'], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 1.0
-    b.inputs['Specular IOR Level'].default_value = 0.1
+    tx.image = bpy.data.images.load(os.path.join(HERE, 'assets', 'lecture', f'chart_{st}.png'))
+    b_ = m.node_tree.nodes['Principled BSDF']
+    m.node_tree.links.new(tx.outputs['Color'], b_.inputs['Base Color'])
+    b_.inputs['Roughness'].default_value = 1.0
+    b_.inputs['Specular IOR Level'].default_value = 0.1
+    em = m.node_tree.nodes.new('ShaderNodeEmission')               # the sheet reads clearly in the dim hall
+    m.node_tree.links.new(tx.outputs['Color'], em.inputs['Color'])
+    em.inputs['Strength'].default_value = 0.06
+    add = m.node_tree.nodes.new('ShaderNodeAddShader')
+    m.node_tree.links.new(b_.outputs['BSDF'], add.inputs[0])
+    m.node_tree.links.new(em.outputs['Emission'], add.inputs[1])
+    out_ = [n for n in m.node_tree.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+    m.node_tree.links.new(add.outputs['Shader'], out_.inputs['Surface'])
     CHM[st] = m
-ch.data.materials.append(CHM['diagram'])
-ch2 = ch.copy()
-ch2.data = ch.data.copy()
-ch2.name = 'chart_blank'
-sc.collection.objects.link(ch2)
-ch2.data.materials[0] = CHM['blank']
+# (Nov 26) "It wasn't": the ladder sheet is scrubbed away in eraser strokes to the blank sheet (assets/lecture/make_wipe.py)
+F_WIPE0, WIPE_N = FS['L3'][0], 20
+_m = CHM['ladder_hat']
+_nt = _m.node_tree
+_tx = [n for n in _nt.nodes if n.type == 'TEX_IMAGE'][0]
+_tb = _nt.nodes.new('ShaderNodeTexImage')
+_tb.image = bpy.data.images.load(os.path.join(HERE, 'assets', 'lecture', 'chart_blank.png'))
+_to = _nt.nodes.new('ShaderNodeTexImage')
+_to.image = bpy.data.images.load(os.path.join(HERE, 'assets', 'lecture', 'wipe_order.png'))
+_to.image.colorspace_settings.name = 'Non-Color'
+_wv = _nt.nodes.new('ShaderNodeValue')
+_lt = _nt.nodes.new('ShaderNodeMath'); _lt.operation = 'LESS_THAN'
+_nt.links.new(_to.outputs['Color'], _lt.inputs[0]); _nt.links.new(_wv.outputs[0], _lt.inputs[1])
+_mx = _nt.nodes.new('ShaderNodeMixRGB')
+_nt.links.new(_lt.outputs[0], _mx.inputs['Fac'])
+_nt.links.new(_tx.outputs['Color'], _mx.inputs['Color1']); _nt.links.new(_tb.outputs['Color'], _mx.inputs['Color2'])
+for _l in list(_nt.links):
+    if _l.from_node == _tx and _l.from_socket.name == 'Color' and _l.to_node != _mx:
+        _dst = _l.to_socket
+        _nt.links.remove(_l)
+        _nt.links.new(_mx.outputs['Color'], _dst)
+for _fr, _v in ((0, 0.0), (F_WIPE0, 0.0), (F_WIPE0 + WIPE_N, 1.02)):
+    _wv.outputs[0].default_value = _v
+    _wv.outputs[0].keyframe_insert('default_value', frame=_fr)
+for _fc in _nt.animation_data.action.fcurves:
+    for _kp in _fc.keyframe_points:
+        _kp.interpolation = 'LINEAR'
+ch.data.materials.append(CHM['phren'])
+CHARTS = {'phren': ch}
+for st in STATES[1:]:
+    c2 = ch.copy()
+    c2.data = ch.data.copy()
+    c2.name = 'chart_' + st
+    sc.collection.objects.link(c2)
+    c2.data.materials[0] = CHM[st]
+    CHARTS[st] = c2
 easel.location = (EX, EY, 0)
 easel.rotation_euler[2] = EA
 bpy.context.view_layer.update()
@@ -303,17 +364,74 @@ def on_chart(u, v, off=0.025):
     return CHART_W @ Vector((u - 0.5, v - 0.5, 0)) + (CHART_W.to_3x3() @ Vector((0, 0, 1))).normalized() * off
 
 
-# the chart changes on the cut to L3: the diagram sheet is swapped for the blank one
-for ob, (a, b) in ((ch, (False, True)), (ch2, (True, False))):
-    ob.hide_render = a; ob.keyframe_insert('hide_render', frame=0)
-    ob.hide_render = b; ob.keyframe_insert('hide_render', frame=FS['L3'][0])
+# which sheet is on the easel: the phrenology head (L1, L4), Morton (L5), the ladder (L6), the hat from "His own" (L6, L2),
+# blank on "It wasn't" (L3)
+SHEET = [(0, 'phren'), (FS['L5'][0], 'morton'), (FS['L6'][0], 'ladder'), (F_HAT, 'ladder_hat'), (FS['L3'][0] + WIPE_N + 1, 'blank'), (FS['L7'][0], 'dna')]
+for st, ob in CHARTS.items():
+    for fr, cur in SHEET:
+        ob.hide_render = cur != st
+        ob.keyframe_insert('hide_render', frame=fr)
+
+
+
+# ---- (Nov 26) "Survival of the Fittest" chalked on the board as the narration says it (assets/lecture/make_chalk.py)
+T0_ = _wt(CH, 'The Scientist') - 0.05
+F_CHALK0 = int(round((_wt(CH, 'survival of the fittest') - 0.15 - T0_) * FPS))
+F_CHALK1 = int(round((_wt(CH, 'survival of the fittest', end=True) + 0.25 - T0_) * FPS))
+F_CHALK2 = F_CHALK1 + 22
+CK_X0, CK_X1, CK_Z0 = 2.85, 6.7, 2.2
+bpy.ops.mesh.primitive_plane_add(size=1)
+ck = bpy.context.active_object
+ck.name = 'chalk'
+ck.scale = (CK_X1 - CK_X0, (CK_X1 - CK_X0) / 2, 1)
+ck.rotation_euler = (math.radians(90), 0, 0)
+ck.location = ((CK_X0 + CK_X1) / 2, YF - 0.09, CK_Z0 + (CK_X1 - CK_X0) / 4)
+m = bpy.data.materials.new('chalk')
+m.use_nodes = True
+m.blend_method = 'BLEND'
+m.shadow_method = 'NONE'
+nt = m.node_tree
+for n in list(nt.nodes):
+    nt.nodes.remove(n)
+tc = nt.nodes.new('ShaderNodeTexImage')
+tc.image = bpy.data.images.load(os.path.join(HERE, 'assets', 'lecture', 'chalk_fittest.png'))
+to = nt.nodes.new('ShaderNodeTexImage')
+to.image = bpy.data.images.load(os.path.join(HERE, 'assets', 'lecture', 'chalk_order.png'))
+to.image.colorspace_settings.name = 'Non-Color'
+to.interpolation = 'Closest'
+rv = nt.nodes.new('ShaderNodeValue')
+rv.name = 'reveal'
+lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'
+nt.links.new(to.outputs['Color'], lt.inputs[0]); nt.links.new(rv.outputs[0], lt.inputs[1])
+mu = nt.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'
+nt.links.new(tc.outputs['Alpha'], mu.inputs[0]); nt.links.new(lt.outputs[0], mu.inputs[1])
+em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 0.8
+nt.links.new(tc.outputs['Color'], em.inputs['Color'])
+tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+mx = nt.nodes.new('ShaderNodeMixShader')
+nt.links.new(mu.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
+oo = nt.nodes.new('ShaderNodeOutputMaterial')
+nt.links.new(mx.outputs[0], oo.inputs['Surface'])
+ck.data.materials.append(m)
+for fr, v in ((0, 0.0), (F_CHALK0, 0.0), (F_CHALK1, 0.9), (F_CHALK2, 1.01)):
+    rv.outputs[0].default_value = v
+    rv.outputs[0].keyframe_insert('default_value', frame=fr)
+for fc in nt.animation_data.action.fcurves:
+    for kp in fc.keyframe_points:
+        kp.interpolation = 'LINEAR'
+CHALK_C = Vector(((CK_X0 + CK_X1) / 2, YF - 0.09, CK_Z0 + (CK_X1 - CK_X0) / 4))
+
 
 # ---- the lecturer, beside the chart, three-quarters to the benches, pointer in his right hand on the chart
-PX, PY, PH = 3.15, 6.05, 196
+PX, PY, PH = 0.55, 6.2, 164                                 # (Nov 26) on the chart's left, so he points into it
 POSE = {'RightArm': (-28, 0, 22), 'RightForeArm': (0, 0, -8), 'RightHand': (0, 0, -10),
         'LeftArm': (80, 0, 10), 'LeftForeArm': (0, 0, 14),
         'RightHandIndex1': (70, 0, 0), 'RightHandIndex2': (75, 0, 0), 'RightHandIndex3': (60, 0, 0), 'RightHandThumb2': (30, 0, 0)}
 l_root, l_arm = person('lecturer', 'lecturer', (PX, PY, SZ), PH)
+l_root['point_at'] = tuple(on_chart(0.5, 0.5))
+for ob_, (fr_, hid_) in [(l_root, (0, False)), (l_root, (FS['L7'][0], True))]:   # (Nov 26) he's gone for the modern answer
+    ob_.hide_render = hid_
+    ob_.keyframe_insert('hide_render', frame=fr_)
 act = stand(l_arm, N, pose=POSE, k=0.5)
 sc.frame_set(0)
 bpy.context.view_layer.update()
@@ -349,6 +467,63 @@ for fr in range(0, N, 2):
 if FS['L3'][0] % 2:
     fcx.keyframe_points.insert(FS['L3'][0], math.radians(POSE['RightArm'][0] - CLIMB)).interpolation = 'CONSTANT'
 
+
+# ---- (Nov 26) the lecturer walks. On "named Herbert Spencer" he leaves the chart and crosses the stage to the board
+# (the chalk writes while his back is to us), on "People started applying" he turns and walks down to the front of the
+# stage; behind the vocab card he's put back at his chart for "This pitch came". The card kit draws the walk from the
+# root's movement; a pre-frame handler shows his back while he's at the board and facing the benches.
+fr_t = lambda t: int(round((t - T0_) * FPS))
+VW, ACC = 0.95, 0.3
+
+
+def walk_keys(t0, p0, p1):
+    d_ = (Vector(p1) - Vector(p0)).length
+    T_ = d_ / VW + ACC
+    v = d_ / (T_ - ACC)
+    f0, f1 = fr_t(t0), fr_t(t0 + T_)
+    for f_ in range(f0, f1 + 1):
+        u = min(max(f_ / FPS - (t0 - T0_), 0.0), T_)
+        if u < ACC:
+            dd = 0.5 * v / ACC * u * u
+        elif u > T_ - ACC:
+            dd = d_ - 0.5 * v / ACC * (T_ - u) ** 2
+        else:
+            dd = 0.5 * v * ACC + v * (u - ACC)
+        q = Vector(p0).lerp(Vector(p1), dd / d_)
+        l_root.location = (q.x, q.y, SZ)
+        l_root.keyframe_insert('location', frame=f_)
+    return f0, f1
+
+
+P_CHART, P_MID, P_BOARD, P_FRONT = (PX, PY), (3.5, 5.6), (4.0, 7.25), (3.1, 4.9)   # in front of the easel
+l_root.location = (PX, PY, SZ)
+l_root.keyframe_insert('location', frame=0)
+W1a = walk_keys(_wt(CH, 'named Herbert Spencer') - 0.05, P_CHART, P_MID)
+W1b = walk_keys(W1a[1] / FPS + T0_, P_MID, P_BOARD)
+W1 = (W1a[0], W1b[1])
+W2 = walk_keys(_wt(CH, 'People started applying') + 0.3, P_BOARD, P_FRONT)
+F_SNAP = fr_t(_wt(CH, 'the idea was that') + 0.6)                 # under the vocab card
+l_root.location = (*P_FRONT, SZ)
+l_root.keyframe_insert('location', frame=F_SNAP - 1)
+l_root.location = (PX, PY, SZ)
+l_root.keyframe_insert('location', frame=F_SNAP)
+for fc in l_root.animation_data.action.fcurves:
+    if fc.data_path == 'location':
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'LINEAR' if W1[0] <= kp.co[0] < W2[1] else 'CONSTANT'
+for ob_ in (ptr, knob):                                           # the pointer goes with him only while he's at the chart
+    for f_, h_ in ((0, False), (W1[0] - 2, True), (F_SNAP, False)):
+        ob_.hide_render = h_
+        ob_.keyframe_insert('hide_render', frame=f_)
+
+
+def _lect_cell(scene, *a):
+    f_ = scene.frame_current
+    l_root['gesture_cell'] = 'tb2' if (W1[1] <= f_ < W2[0] or W2[1] <= f_ < F_SNAP) else ''
+
+
+bpy.app.handlers.frame_change_pre.append(_lect_cell)
+
 # ---- the light: late sun through the left windows, the gas lamps, a warm fill
 sun = bpy.data.objects['sun']
 SD = Vector((1.0, 0.42, -0.55)).normalized()
@@ -380,6 +555,98 @@ for lt in GASL:                                             # the gas flames fli
     for kp in lt.animation_data.action.fcurves[0].keyframe_points:
         kp.interpolation = 'CONSTANT'
 
+# ---- the students (Nov 26): flat Flow cut-outs seated on the benches, turned to the camera each frame, seen from behind
+# (assets/lecture/back_*.png). A few seats stay empty, and nobody sits right in front of a camera.
+import glob as _glob
+STU = sorted(_glob.glob(os.path.join(HERE, 'assets', 'lecture', 'back_*.png')))
+STU_F = sorted(_glob.glob(os.path.join(HERE, 'assets', 'lecture', 'front_*.png')))   # (Nov 26) for the reverse angle
+
+
+def _stu_mat(path):
+    m = bpy.data.materials.new('stu_' + os.path.basename(path))
+    m.use_nodes = True
+    nt = m.node_tree
+    b_ = nt.nodes['Principled BSDF']
+    t = nt.nodes.new('ShaderNodeTexImage')
+    t.image = bpy.data.images.load(path, check_existing=True)
+    nt.links.new(t.outputs['Color'], b_.inputs['Base Color'])
+    b_.inputs['Roughness'].default_value = 0.9
+    b_.inputs['Specular IOR Level'].default_value = 0.0
+    em = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(t.outputs['Color'], em.inputs['Color'])
+    em.inputs['Strength'].default_value = 0.4
+    add = nt.nodes.new('ShaderNodeAddShader')
+    nt.links.new(b_.outputs['BSDF'], add.inputs[0])
+    nt.links.new(em.outputs['Emission'], add.inputs[1])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(t.outputs['Alpha'], mix.inputs['Fac'])
+    nt.links.new(tr.outputs['BSDF'], mix.inputs[1])
+    nt.links.new(add.outputs['Shader'], mix.inputs[2])
+    out_ = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+    nt.links.new(mix.outputs['Shader'], out_.inputs['Surface'])
+    m.blend_method, m.shadow_method = 'HASHED', 'HASHED'
+    return m, t.image
+
+
+STU_M = [_stu_mat(p) for p in STU]
+STU_FM = [_stu_mat(p) for p in STU_F]
+STUDENTS = []
+CAMS = [Vector((2.75, 0.55, 1.75)), Vector((-0.4, 0.9, 2.15)), Vector((2.1, -3.3, 4.05)), Vector((-2.6, -1.5, 3.5)),
+        Vector((-2.3, -0.8, 3.3))]
+rs = random.Random(11)
+for k in range(6) if STU_M else []:
+    r = R0 + k * DR
+    zs = (k + 1) * DZ                                       # the tier floor
+    for side in (-1, 1):
+        ag = math.degrees(math.asin(0.55 / r)) + 3
+        for j in range(12):
+            a = side * (ag + j * (5.2 + 0.4 * k) + rs.uniform(-1.0, 1.0))
+            if abs(a) > 64 or rs.random() < 0.12:
+                continue
+            p = Vector((C[0] + (r + CARD_R) * math.sin(math.radians(a)), C[1] - (r + CARD_R) * math.cos(math.radians(a)), zs + CARD_Z))
+            if any((p - c).length < 1.3 for c in CAMS):
+                continue
+            m, img = STU_M[rs.randrange(len(STU_M))]
+            h = 0.98 * rs.uniform(0.95, 1.05)            # knees (the seat) to the top of the head
+            w = h * img.size[0] / img.size[1]
+            me = bpy.data.meshes.new('stu')
+            me.from_pydata([(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [], [(0, 1, 2, 3)])
+            uv = me.uv_layers.new(name='uv')
+            for i, co in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+                uv.data[i].uv = co
+            ob = bpy.data.objects.new(f'student{len(STUDENTS)}', me)
+            sc.collection.objects.link(ob)
+            me.materials.append(m)
+            ob.location = p
+            ob.scale.x = -1 if rs.random() < 0.5 else 1
+            fm, fimg = STU_FM[rs.randrange(len(STU_FM))]
+            hf = 1.36 * h / 0.98                                # the front drawing: seated, feet on the tier floor
+            wf = hf * fimg.size[0] / fimg.size[1]
+            mf = bpy.data.meshes.new('stu_f')
+            mf.from_pydata([(-wf / 2, 0, -CARD_Z), (wf / 2, 0, -CARD_Z), (wf / 2, 0, hf - CARD_Z), (-wf / 2, 0, hf - CARD_Z)], [], [(0, 1, 2, 3)])
+            uvf = mf.uv_layers.new(name='uv')
+            for i, co in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+                uvf.data[i].uv = co
+            mf.materials.append(fm)
+            ob['me_b'], ob['me_f'] = me.name, mf.name
+            STUDENTS.append(ob)
+print('STUDENTS', len(STUDENTS))
+
+
+def _face_students(scene, *a):
+    cp = scene.camera.matrix_world.translation
+    for ob in STUDENTS:
+        d = cp - ob.location
+        ob.rotation_euler = (0, 0, math.atan2(d.y, d.x) + math.pi / 2)
+        front = (d.x * (C[0] - ob.location.x) + d.y * (C[1] - ob.location.y)) > 0     # (Nov 26) we're in front of him
+        want = bpy.data.meshes[ob['me_f'] if front else ob['me_b']]
+        if ob.data != want:
+            ob.data = want
+
+
+bpy.app.handlers.frame_change_post.append(_face_students)
+
 # ---- the finishing pass, then the cameras
 LK = {'__name__': 'look'}
 exec(compile(open(os.path.join(HERE, 'look.py')).read(), os.path.join(HERE, 'look.py'), 'exec'), LK)
@@ -393,30 +660,70 @@ cam, tgt = sc.camera, bpy.data.objects['target']
 for ob in (cam, tgt):
     ob.animation_data_clear()
 CHC = on_chart(0.5, 0.55, 0.0)
-KEYS = [  # frame, camera, look-at, lens
-    (FS['L1'][0], (6.4, -6.2, 5.5), (-0.6, 5.0, 1.0), 22), (FS['L1'][1] - 1, (6.0, -5.5, 5.25), (-0.4, 5.0, 1.05), 22),
-    (FS['L2'][0], (-0.4, 0.9, 2.15), (2.5, 6.4, 1.75), 38), (FS['L2'][1] - 1, (-0.25, 1.15, 2.15), (2.5, 6.4, 1.75), 38),
-    (FS['L3'][0], (-0.25, 1.15, 2.15), (2.5, 6.4, 1.75), 38), (N - 1, (-0.25, 1.15, 2.15), (2.5, 6.4, 1.75), 38)]
-CUTS = {FS['L1'][1] - 1, FS['L2'][1] - 1}
-for fr, pos, look, lens in KEYS:
-    cam.location = pos; cam.keyframe_insert('location', frame=fr)
-    tgt.location = look; tgt.keyframe_insert('location', frame=fr)
-    cam.data.lens = lens; cam.data.keyframe_insert('lens', frame=fr)
+TOPR = on_chart(0.5, 0.82, 0.0)                              # the top rung of the ladder
+HATL = CHC.lerp(TOPR, 0.7)
+# (Nov 26 recut) a new angle on each phrase; every cut changes the angle or the size. (time it starts, camera and look
+# at its start, at its end, lens at start and end, f-stop, smooth). Times are narration seconds.
+oc = lambda u, v, off: tuple(on_chart(u, v, off))
+SH = [  # name, start, cam0, look0, cam1, look1, lens0, lens1, fstop, ease
+    ('s1_wide', T0_, (6.4, -6.2, 5.5), (-0.6, 5.0, 1.0), None, None, 22, 22, 4.0, False),
+    ('s2_track', _wt(CH, 'Spencer took') + 0.68, (1.9, 0.9, 2.1), (2.1, 6.4, 1.5), (3.9, 1.05, 2.1), (3.95, 6.9, 1.6), 30, 30, 4.0, True),
+    ('s3_board', _wt(CH, 'and coined') - 0.05, (1.0, 3.0, 2.3), (4.75, 7.9, 2.85), (1.35, 3.6, 2.35), (4.8, 7.9, 2.9), 24, 26, 4.0, False),
+    ('s4_reverse', _wt(CH, 'People started') - 0.05, (5.1, 7.6, 2.7), (0.5, -1.0, 2.2), (4.9, 7.5, 2.62), (0.4, -1.0, 2.2), 24, 25, 5.6, False),
+    ('s5_rows', _wt(CH, 'This pitch came') - 0.05, (2.1, -3.3, 4.05), tuple(CHC - Vector((0, 0, 0.45))), (2.0, -2.8, 3.95), tuple(CHC - Vector((0, 0, 0.4))), 26, 28, 5.6, False),
+    ('s6_phren', _wt(CH, 'plenty of Americans') - 0.05, oc(0.3, 0.55, 1.7), oc(0.3, 0.55, 0), oc(0.64, 0.52, 1.55), oc(0.64, 0.52, 0), 35, 36, 2.8, True),
+    ('s7_side', _wt(CH, 'because they believed') - 0.05, (-2.7, 6.3, 1.35), (1.4, 6.5, 1.6), (-2.5, 6.0, 1.38), (1.45, 6.5, 1.6), 28, 29, 4.0, False),
+    ('s8_morton', _wt(CH, 'A Philadelphia doctor') - 0.05, (2.75, 0.55, 1.75), oc(0.3, 0.5, 0), (2.7, 0.85, 1.75), oc(0.3, 0.5, 0), 42, 46, 2.8, False),
+    ('s9_seed', _wt(CH, 'and filled each') - 0.05, oc(1.1, 0.45, 1.45), oc(0.72, 0.5, 0), oc(1.02, 0.47, 1.2), oc(0.72, 0.52, 0), 36, 38, 2.8, False),
+    ('s10_ladder', _wt(CH, 'He assumed') - 0.05, (-2.6, -1.5, 3.5), tuple(CHC - Vector((0, 0, 0.2))), (-2.3, -0.8, 3.3), tuple(CHC - Vector((0, 0, 0.15))), 30, 33, 5.6, False),
+    ('s11_hat', _wt(CH, 'His own came') - 0.3, (-0.3, 1.3, 2.2), tuple(HATL), (-0.28, 1.36, 2.2), tuple(HATL), 50, 52, 2.4, False),
+    ('s12_side', _wt(CH, 'It sounded like') - 0.05, (3.9, 4.3, 1.9), (1.5, 6.5, 1.7), (3.8, 4.45, 1.9), (1.5, 6.5, 1.7), 30, 31, 4.0, False),
+    ('s13_blank', _wt(CH, "It wasn't") - 0.05, oc(0.5, 0.5, 2.7), oc(0.5, 0.5, 0), oc(0.5, 0.5, 2.5), oc(0.5, 0.5, 0), 30, 30.5, 4.0, False),
+]
+SHF = []
+for i, sh in enumerate(SH):
+    f0 = 0 if i == 0 else fr_t(sh[1])
+    f1 = (fr_t(SH[i + 1][1]) if i + 1 < len(SH) else N) - 1
+    SHF.append((sh[0], f0, f1))
+    print('CAMSHOT', sh[0], f0, f1)
+CUTS = set()
+EASE = set()
+for (nm_, f0, f1), (_, _, c0, l0, c1, l1, n0, n1, fs, ez) in zip(SHF, SH):
+    if nm_ == 's1_wide':                                        # the old wide drift (frame 35 is the pitch-room easel)
+        A, B, LA, LB = Vector(c0), Vector((6.0, -5.5, 5.25)), Vector(l0), Vector((-0.4, 5.0, 1.05))
+        c1, l1 = tuple(A.lerp(B, f1 / 70)), tuple(LA.lerp(LB, f1 / 70))
+    if nm_ not in ('s1_wide', 's2_track'):                       # (Nov 26) calmer: each move cut to 40% of what it was
+        c1 = tuple(Vector(c0).lerp(Vector(c1), 0.4))
+        l1 = tuple(Vector(l0).lerp(Vector(l1), 0.4))
+        n1 = n0 + (n1 - n0) * 0.4
+    for fr, pos, look, lens in ((f0, c0, l0, n0), (f1, c1, l1, n1)):
+        cam.location = pos; cam.keyframe_insert('location', frame=fr)
+        tgt.location = look; tgt.keyframe_insert('location', frame=fr)
+        cam.data.lens = lens; cam.data.keyframe_insert('lens', frame=fr)
+    CUTS.add(f1)
+    if ez:
+        EASE.add(f0)
+    cam.data.dof.focus_distance = (Vector(l0) - Vector(c0)).length
+    cam.data.dof.aperture_fstop = fs
+    cam.data.dof.keyframe_insert('focus_distance', frame=f0)
+    cam.data.dof.keyframe_insert('aperture_fstop', frame=f0)
 for ad in (cam.animation_data, tgt.animation_data, cam.data.animation_data):
     for fc in ad.action.fcurves:
         for kp in fc.keyframe_points:
-            kp.interpolation = 'CONSTANT' if int(kp.co[0]) in CUTS else 'LINEAR'
+            f_ = int(round(kp.co[0]))
+            kp.interpolation = 'CONSTANT' if f_ in CUTS else ('BEZIER' if f_ in EASE else 'LINEAR')
+            if f_ in EASE:
+                kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+        fc.update()
 cam.data.dof.use_dof = True
-for fr, dist, fs in ((FS['L1'][0], 13.5, 4.0), (FS['L2'][0], 6.0, 2.4)):
-    cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = dist, fs
-    cam.data.dof.keyframe_insert('focus_distance', frame=fr)
-    cam.data.dof.keyframe_insert('aperture_fstop', frame=fr)
 for fc in cam.data.animation_data.action.fcurves:
-    for kp in fc.keyframe_points:
-        kp.interpolation = 'CONSTANT'
+    if 'dof' in fc.data_path:
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT'
 sc.render.resolution_percentage = SCALE
 os.makedirs(OUT, exist_ok=True)
-STILL = {'wide': FS['L1'][0] + 20, 'chart': FS['L2'][0] + 20, 'blank': FS['L3'][0] + 4}
+STILL = {**{nm_: (f0 + f1) // 2 for nm_, f0, f1 in SHF}, **{nm_ + '_a': f0 + 2 for nm_, f0, f1 in SHF}, **{nm_ + '_b': f1 - 1 for nm_, f0, f1 in SHF}, 'rev1': 330, 'rev2': 400, 'wide': FS['L1'][0] + 20, 'l4': FS['L4'][0] + 20, 'l5': FS['L5'][0] + 20, 'l6': FS['L6'][0] + 10, 'hat': F_HAT + 8,
+         'chart': FS['L2'][0] + 20, 'blank': FS['L3'][0] + 4}
 for mode in MODES:
     if mode == 'anim':
         fr_ = os.environ.get('FRAMES', '')
