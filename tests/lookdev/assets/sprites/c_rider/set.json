@@ -1,0 +1,106 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 2 Flow sheets cut by ep2/tools/cut_cards_ep2.py",
+ "poses": {},
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "tb3",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "fa5": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ga5": "front",
+  "ga6": "front",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back",
+  "tb3": "right",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right"
+ },
+ "facing": 2,
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4",
+  "fa5"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4",
+  "ga5",
+  "ga6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_side": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "note_walk_side": "Nov 28: wa1-6 reads as a near profile; used for crossing walkers (bearing 40-140) as well"
+}

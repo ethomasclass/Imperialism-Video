@@ -1,0 +1,54 @@
+{
+ "stand": "pa1",
+ "turn": [
+  [
+   0,
+   "pa1",
+   false
+  ],
+  [
+   180,
+   "pa1",
+   true
+  ]
+ ],
+ "widen": {},
+ "note": "Ep 2 Flow sheets cut by ep2/tools/cut_cards_ep2.py; stands in pa1",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5"
+ ],
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "ea5": "right",
+  "pa1": "left",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "left",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back"
+ },
+ "facing": 2
+}

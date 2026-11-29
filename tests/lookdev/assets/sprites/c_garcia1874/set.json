@@ -1,0 +1,42 @@
+{
+ "stand": "tb2",
+ "turn": [
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "widen": {},
+ "note": "Ep 2 Flow sheets cut by ep2/tools/cut_cards_ep2.py",
+ "poses": {},
+ "walk": [
+  "tb2"
+ ],
+ "faces": {
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back"
+ },
+ "facing": 2
+}

@@ -1,0 +1,20 @@
+{
+ "stand": "da1",
+ "turn": [
+  [
+   0,
+   "da1",
+   false
+  ]
+ ],
+ "widen": {},
+ "note": "Ep 2 Flow sheets cut by ep2/tools/cut_cards_ep2.py",
+ "poses": {
+  "da1": "da1",
+  "da2": "da2",
+  "da3": "da3"
+ },
+ "walk": [
+  "da1"
+ ]
+}

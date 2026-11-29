@@ -1,0 +1,12 @@
+{
+ "stand": "pa1",
+ "turn": [],
+ "widen": {},
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "facing": 2,
+ "note": "Nov 28 Flow: telegraph operator hand on the key (pa1 up, pa2 pressed, pa3 lifting)"
+}

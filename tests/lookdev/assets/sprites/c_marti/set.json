@@ -1,0 +1,29 @@
+{
+ "stand": "pa2",
+ "turn": [
+  [
+   0,
+   "pa2",
+   false
+  ],
+  [
+   180,
+   "pa2",
+   true
+  ]
+ ],
+ "widen": {},
+ "note": "Ep 2 Flow sheets cut by ep2/tools/cut_cards_ep2.py",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2"
+ },
+ "walk": [
+  "pa1"
+ ],
+ "faces": {
+  "pa1": "right",
+  "pa2": "right"
+ },
+ "facing": 2
+}

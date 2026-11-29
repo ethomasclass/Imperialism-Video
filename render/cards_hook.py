@@ -28,6 +28,27 @@ SPRITE_SETS = {
     'field_cn': 'c_field_cn', 'field_cn2': 'c_field_cn', 'pine_cn': 'c_field_cn',
     'field_jp': 'c_field_jp', 'field_jp2': 'c_field_jp', 'pine_jp': 'c_field_jp', 'pine_jp2': 'c_field_jp',
     'field_pt': 'c_field_pt', 'field_hw': 'c_field_hw', 'pine_hw': 'c_field_hw', 'luna': 'c_luna',
+    # Ep 2 (cut by ep2/tools/cut_cards_ep2.py from the Flow sheets of Nov 27)
+    'garcia': 'c_garcia',
+    'mambi': 'c_mambi', 'mambi3': 'c_mambi', 'mambi4': 'c_mambi', 'mambi5': 'c_mambi', 'mambi_officer': 'c_mambi',
+    'mambi2': 'c_mambi2',                                 # santiago.py's COLOUR: the flag bearer
+    'us_infantry98': 'c_us_inf', 'sentry': 'c_us_inf',
+    'spanish98': 'c_spanish', 'spanish': 'c_spanish',
+    'roosevelt': 'c_roosevelt', 'rider': 'c_rider', 'buffalo': 'c_buffalo',
+    'farm_w': 'c_farm_w', 'farm_m': 'c_farm_m',
+    'newsboy': 'c_newsboy', 'newsboy_call': 'c_newsboy_call', 'pressman': 'c_pressman', 'pressman_sheet': 'c_pressman_sheet',
+    'proctor': 'c_proctor', 'port_off': 'c_port_off',
+    # Ep 2 extras: Martí seen from behind at his desk (stands in pa2, the back view), the fever-ward orderly, the farm
+    # woman's child, García in 1874 (dark hair, no scar). The cots are props in c_cots (da1-3), not a costume.
+    'marti': 'c_marti', 'marti_back': 'c_marti', 'orderly': 'c_orderly', 'child': 'c_child', 'farm_child': 'c_child',
+    'garcia1874': 'c_garcia1874',
+    # Ep 2 #16 / Ep 3: Filipino villagers for ep2/blender/ph_town.py (man pa1 hoeing, pa2 rice sack, pa3 squatting; woman
+    # ea profile walk with basket, pa1 kneeling winnowing, pa2 with a small child by the hand, pa3 hand at chest; boy wa = run)
+    'ph_man': 'c_ph_man', 'ph_woman': 'c_ph_woman', 'ph_child': 'c_ph_child',
+    # Park Row street cast (Nov 28): walk kits; parkrow.py switches its crowd costumes to these
+    'nyc_gent': 'c_nyc_gent', 'nyc_clerk': 'c_nyc_clerk', 'nyc_woman': 'c_nyc_woman', 'teamster': 'c_teamster', 'teamster_b': 'c_teamster',
+    # fever ward staff (Nov 28)
+    'surgeon': 'c_surgeon', 'nurse': 'c_nurse',
 }
 # the pitchers are characters: outside their own scenes a 'businessman' in a crowd is an ordinary gentleman
 _SCENE = next((os.path.basename(a) for a in sys.argv if a.endswith('.py') and 'cards_hook' not in a and 'utf8' not in a), '')
@@ -291,6 +312,8 @@ def _update(frame):
             if moved.length > 0.004:
                 c['wdir'] = moved.normalized()
         walking = frame <= c.get('wk_until', -1) and frame >= c.get('wk_until', -1) - HOLDW - WIN
+        if root.get('riding'):                     # (Ep 2: carried - a man standing in a boat - not walking)
+            walking = False
         d = c.get('wdir') if (walking and c.get('wdir') is not None) else _facing(root)
         flip = d.dot(right) < 0
         # sitting? the head is well below where a standing figure's would be
@@ -300,6 +323,7 @@ def _update(frame):
             seated = top < 0.8 * height
             seat_h = top * 1.04
         ss = c['ss']
+        bob = 0.0
         if ss and seated and 'seated' in ss['set'].get('poses', {}):
             cell = ss['set']['poses']['seated']
             img = bpy.data.images.load(os.path.join(ss['dir'], cell + '.png'), check_existing=True)
@@ -307,7 +331,10 @@ def _update(frame):
         elif ss and not seated:
             st, cells = ss['set'], ss['cells']
             cc = (cpos - foot).to_2d().normalized()
-            if walking:
+            if walking and st.get('facing', 1) >= 2:
+                cell, flip, bob = _walk_v2(c, st, cells, d.to_2d(), cc, frame)
+                c['tcell'] = None
+            elif walking:
                 # pick the walk by the bearing of the movement against the camera: toward us (3/4 front walk), across
                 # (side walk), away from us (3/4 back walk). Every walk is drawn heading image-right; flip for left.
                 lat, toward = d.to_2d().dot(right.to_2d().normalized()), d.to_2d().dot(cc)
@@ -343,6 +370,8 @@ def _update(frame):
                     tgt = root.get('point_at')
                     side = (Vector(tgt) - foot).dot(right) if tgt is not None else -a
                     cell, flip = root.get('gesture_cell') or st['poses']['gesture'], side < 0
+                    if st.get('faces', {}).get(cell) == 'left':  # (a pose Flow drew reaching image-left)
+                        flip = not flip
             img = bpy.data.images.load(os.path.join(ss['dir'], cell + '.png'), check_existing=True)
             info = cells[cell]
             h = height * 0.93 * info['h'] / cells[st['stand']]['h']
@@ -358,11 +387,78 @@ def _update(frame):
         for v, (x, z) in zip(card.data.vertices, ((-w / 2, 0), (w / 2, 0), (w / 2, h), (-w / 2, h))):
             v.co = (x, 0, z)
         card.location = foot
+        if bob:
+            card.location.z += bob * h
         to_cam = cpos - foot
         card.rotation_euler = (0, 0, math.atan2(to_cam.y, to_cam.x) + math.pi / 2)
         card.scale = (-1 if flip else 1, 1, 1)
         card.hide_render = not visible
         _beam(c, root, card, foot, cpos, w, h, frame, visible)
+
+
+# Facing v2 (Ep 2 facing audit, Nov 28; ep2/blender/NOTES_facings.md). Used for sets whose set.json has 'facing': 2
+# (ep2/tools/cut_cards_ep2.py writes it); Ep 1 sets keep the walk choice above unchanged.
+# The walk's bearing b is measured in the CARD's own frame (the card turns to the camera's position, so its image-right
+# is perpendicular to the line to the lens, not the camera's right vector, which differs off-axis by up to half the
+# field of view): b = 0 walking straight at the lens, 90 across it, 180 straight away. Each walk kit stands for one
+# bearing: walk_toward 0 (g), walk 45 (w, three-quarter front), walk_side 90 (e, profile), walk_away34 135 (h,
+# three-quarter back), walk_away 180 (f). The nearest kit within WALK_TOL degrees is used; a kit drawn heading
+# image-right is mirrored when the walker moves image-left (with a dead band, so a man walking straight down the lens
+# doesn't flip back and forth as he crosses the frame's centre). With no kit near enough the walker shows the turn
+# table's drawing for the way he is going (the stand logic, facing = direction of travel) with a small step bob,
+# instead of a cycle drawn at the wrong angle (a back walk sliding sideways, a 3/4 front walk going away).
+WALK_TOL = 50.0
+STEP_BOB = 0.012                                  # static-cell walkers rise this fraction of their height on alternate drawings
+
+
+def _turn_pick(c, st, cells, f, cc, key):
+    """the turn table's (cell, flip) for a figure facing f (2D), with hysteresis under c[key]"""
+    a = math.degrees(math.atan2(f.x * cc.y - f.y * cc.x, f.dot(cc)))
+    err = lambda t: abs((a - t[0] + 180) % 360 - 180)
+    turns = [tuple(t) for t in st['turn']]
+    if not turns:
+        return st['stand'], False
+    best = min(turns, key=err)
+    prev = c.get(key)
+    if prev in turns and err(prev) < err(best) + 12:
+        best = prev
+    c[key] = best
+    cell, flip = best[1], best[2]
+    if abs(a) >= 115 and 'tb2' in cells:          # (Flow's 3/4 backs turn the head to profile: the full back reads better)
+        cell, flip = 'tb2', False
+    return cell, flip
+
+
+def _walk_v2(c, st, cells, d, cc, frame):
+    xa = Vector((-cc.y, cc.x))                    # the card's image-right, on the ground
+    lat, toward = d.dot(xa), d.dot(cc)
+    b = math.degrees(math.atan2(abs(lat), toward))
+    if abs(lat) > 0.12 or 'wflip' not in c:
+        c['wflip'] = lat < 0
+    ok = lambda q: bool(q) and len(q) >= 2 and all(x in cells for x in q)
+    kits = []
+    if ok(st.get('walk_toward')):
+        kits.append((0.0, st['walk_toward'], False))
+    if ok(st.get('walk')) and st.get('walk') != st.get('walk_side'):
+        kits.append((45.0, st['walk'], True))
+    if ok(st.get('walk_side')):
+        kits.append((90.0, st['walk_side'], True))
+    if ok(st.get('walk_away34')):
+        kits.append((135.0, st['walk_away34'], True))
+    if ok(st.get('walk_away')):
+        kits.append((180.0, st['walk_away'], False))
+    if kits:
+        best = min(kits, key=lambda k: (abs(b - k[0]), -abs(k[0] - 90)))   # (a tie goes to the depth-wise kit)
+        prev = next((k for k in kits if k[0] == c.get('wkit')), None)
+        if prev is not None and abs(b - prev[0]) < abs(b - best[0]) + 10:
+            best = prev
+        if abs(b - best[0]) <= WALK_TOL:
+            c['wkit'] = best[0]
+            seq = best[1]
+            return seq[(frame // HOLD) % len(seq)], (c['wflip'] if best[2] else False), 0.0
+    c['wkit'] = None
+    cell, flip = _turn_pick(c, st, cells, d, cc, 'wtcell')
+    return cell, flip, STEP_BOB * ((frame // HOLD + int(c['root'].get('walk_phase', 0) or 0)) % 2)
 
 
 _BFX = {}
