@@ -1,0 +1,268 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 693px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4",
+  "pa5": "pa5",
+  "seated": "pa"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  22.5,
+  45,
+  67.5,
+  90,
+  112.5,
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "22.5": "s022",
+  "45": "s045",
+  "67.5": "s067",
+  "90": "s090",
+  "112.5": "s112",
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -22.5,
+   "s022",
+   false
+  ],
+  [
+   22.5,
+   "s022",
+   true
+  ],
+  [
+   -45,
+   "s045",
+   false
+  ],
+  [
+   45,
+   "s045",
+   true
+  ],
+  [
+   -67.5,
+   "s067",
+   false
+  ],
+  [
+   67.5,
+   "s067",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -112.5,
+   "s112",
+   false
+  ],
+  [
+   112.5,
+   "s112",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ],
+   [
+    -135.0,
+    "pa4",
+    false
+   ],
+   [
+    135.0,
+    "pa4",
+    true
+   ],
+   [
+    180,
+    "pa5",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "fa5": "back",
+  "fa6": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ga5": "front",
+  "ga6": "front",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "ha4": "right",
+  "ha5": "right",
+  "ha6": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "right",
+  "pa5": "right",
+  "s000": "front",
+  "s022": "right",
+  "s045": "right",
+  "s067": "right",
+  "s090": "right",
+  "s112": "right",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4",
+  "fa5",
+  "fa6"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4",
+  "ga5",
+  "ga6"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3",
+  "ha4",
+  "ha5",
+  "ha6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "synthetic mannequin set for the facing v3 engine test (not a character)"
+ ],
+ "scale_log": {
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "G1": 1.018,
+  "G1b": 1.018,
+  "W1": 1.031,
+  "W1b": 1.019,
+  "E1": 1.025,
+  "E1b": 1.025,
+  "H1": 1.019,
+  "H1b": 1.024,
+  "F1": 1.012,
+  "F1b": 1.012,
+  "_default": 1.018
+ }
+}

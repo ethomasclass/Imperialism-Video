@@ -1,0 +1,65 @@
+{
+ "stand": "wa1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "turn": [],
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right"
+ },
+ "facing": 2,
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "no stand cells (T1-T3 not drawn): set.json stand_h gives the body height; the picker falls back to wa1",
+  "E1 superseded by E1b (all four frames carry the basket)"
+ ],
+ "scale_log": {
+  "E1b": 1.041,
+  "W1": 1.059,
+  "_default": 1.05
+ },
+ "cell_scale": {
+  "ea1": 1.12211,
+  "ea2": 1.12211,
+  "ea3": 1.12211,
+  "ea4": 1.12211,
+  "pa1": 1.21429,
+  "pa2": 1.25461,
+  "pa3": 1.23636,
+  "wa1": 1.12026,
+  "wa2": 1.12026,
+  "wa3": 1.12026
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 680
+ },
+ "stand_h": 680,
+ "height_m": 1.7
+}

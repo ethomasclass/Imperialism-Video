@@ -1,0 +1,192 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 640px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  15.0,
+  35.0,
+  140.0,
+  160.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "15": "s015",
+  "35": "s035",
+  "140": "s140",
+  "160": "s160",
+  "180": "s180"
+ },
+ "missing": [
+  "67.5",
+  "90",
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -15.0,
+   "s015",
+   false
+  ],
+  [
+   15.0,
+   "s015",
+   true
+  ],
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -140.0,
+   "s140",
+   false
+  ],
+  [
+   140.0,
+   "s140",
+   true
+  ],
+  [
+   -160.0,
+   "s160",
+   false
+  ],
+  [
+   160.0,
+   "s160",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -30.0,
+    "pa2",
+    false
+   ],
+   [
+    30.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "s000": "front",
+  "s015": "right",
+  "s035": "right",
+  "s140": "right",
+  "s160": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "ea4": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "round 2 sheets: T1 (0/15/35), T3 (140/160/180), W1 (~60), E1, P1 basket overhead (0/30/90)",
+  "W1 and P1 faces drawn blank (Flow): fine at distance, a Flow redo if she is seen close",
+  "head fix k 0.88 (head cloth included)",
+  "walks ea / wa: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks)"
+ ],
+ "scale_log": {
+  "T1_r2": 0.964,
+  "T3_r2": 0.951,
+  "W1_r2": 1.041,
+  "E1_r2": 0.94,
+  "_default": 0.957
+ },
+ "cell_scale": {
+  "ea1": 0.93979,
+  "ea2": 0.93979,
+  "ea3": 0.93979,
+  "pa1": 1.25737,
+  "pa2": 1.2549,
+  "pa3": 1.26984,
+  "s000": 0.96386,
+  "s015": 0.96386,
+  "s035": 0.96386,
+  "s140": 0.95097,
+  "s160": 0.95097,
+  "s180": 0.95097,
+  "wa1": 1.04065,
+  "wa2": 1.04065,
+  "wa3": 1.04065
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 640,
+  "before": 7.27,
+  "k": 0.88,
+  "k_src": {},
+  "after": 8.34,
+  "renorm": 1.01911
+ },
+ "height_m": 1.6
+}

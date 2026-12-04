@@ -1,0 +1,340 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4",
+  "pa5": "pa5",
+  "pa6": "pa6",
+  "pb1": "pb1",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  25.0,
+  55.0,
+  90,
+  135,
+  155.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "25": "s025",
+  "55": "s055",
+  "90": "s090",
+  "135": "s135",
+  "155": "s155",
+  "180": "s180"
+ },
+ "missing": [
+  "67.5",
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -25.0,
+   "s025",
+   false
+  ],
+  [
+   25.0,
+   "s025",
+   true
+  ],
+  [
+   -55.0,
+   "s055",
+   false
+  ],
+  [
+   55.0,
+   "s055",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -155.0,
+   "s155",
+   false
+  ],
+  [
+   155.0,
+   "s155",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -35.0,
+    "pa6",
+    false
+   ],
+   [
+    35.0,
+    "pa6",
+    true
+   ],
+   [
+    -40.0,
+    "pa2",
+    false
+   ],
+   [
+    40.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ],
+   [
+    -150.0,
+    "pa4",
+    false
+   ],
+   [
+    150.0,
+    "pa4",
+    true
+   ],
+   [
+    180,
+    "pa5",
+    false
+   ]
+  ],
+  "pb": [
+   [
+    0,
+    "pb1",
+    false
+   ],
+   [
+    -90.0,
+    "pb3",
+    false
+   ],
+   [
+    90.0,
+    "pb3",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    -30.0,
+    "pc1",
+    false
+   ],
+   [
+    30.0,
+    "pc1",
+    true
+   ],
+   [
+    -50.0,
+    "pc2",
+    false
+   ],
+   [
+    50.0,
+    "pc2",
+    true
+   ],
+   [
+    -70.0,
+    "pc3",
+    false
+   ],
+   [
+    70.0,
+    "pc3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "fa5": "back",
+  "fa6": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ga5": "front",
+  "ga6": "front",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "right",
+  "pa5": "back",
+  "pa6": "right",
+  "pb1": "right",
+  "pb3": "right",
+  "pc1": "right",
+  "pc2": "right",
+  "pc3": "right",
+  "s000": "front",
+  "s025": "right",
+  "s055": "right",
+  "s090": "right",
+  "s135": "right",
+  "s155": "right",
+  "s180": "back"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4",
+  "fa5",
+  "fa6"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4",
+  "ga5",
+  "ga6"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3",
+  "ha4",
+  "ha5",
+  "ha6"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk_notes": [
+  "W1 (drawn ~70, f3 = f1) dropped: no 3/4 front walk (Flow top-up)",
+  "ea: 3 Flow frames (leg_swap misses the far legging in profile); ha: 3 Flow + 3 leg_swap",
+  "F1 f1 is nearly a standing pose (weak)",
+  "rifle on the left shoulder in T1/G1/E1, on the right in T3/H1 (Flow)"
+ ],
+ "scale_log": {
+  "T1": 1.01,
+  "T2": 1.018,
+  "T2b": 1.012,
+  "T3": 1.018,
+  "G1": 1.016,
+  "E1": 1.029,
+  "H1": 1.048,
+  "F1": 1.016,
+  "P1": 1.012,
+  "P2": 1.013,
+  "P3": 1.013,
+  "_default": 1.016
+ },
+ "cell_scale": {
+  "ea1": 1.02874,
+  "ea2": 1.02874,
+  "ea3": 1.02874,
+  "fa1": 1.01644,
+  "fa2": 1.01644,
+  "fa3": 1.01644,
+  "ga1": 1.01644,
+  "ga2": 1.01644,
+  "ga3": 1.01644,
+  "ha1": 1.04777,
+  "ha2": 1.04777,
+  "ha3": 1.04777,
+  "pa1": 1.0119,
+  "pa2": 1.0119,
+  "pa3": 1.0119,
+  "pa4": 1.01341,
+  "pa5": 1.01341,
+  "pa6": 1.01341,
+  "pb1": 1.01266,
+  "pb3": 1.01266,
+  "pc1": 1.01644,
+  "pc2": 1.01644,
+  "pc3": 1.01644,
+  "s000": 1.0104,
+  "s025": 1.0104,
+  "s055": 1.0104,
+  "s090": 1.01796,
+  "s135": 1.01796,
+  "s155": 1.01796,
+  "s180": 1.01796
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 7.19,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.19,
+  "renorm": 1.0
+ },
+ "height_m": 1.7
+}

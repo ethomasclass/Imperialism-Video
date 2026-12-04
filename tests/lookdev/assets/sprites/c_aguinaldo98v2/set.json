@@ -1,0 +1,169 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pc1": "pc1"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  40.0,
+  90,
+  120.0,
+  150.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "40": "s040",
+  "90": "s090",
+  "120": "s120",
+  "150": "s150",
+  "180": "s180"
+ },
+ "missing": [
+  "22.5",
+  "67.5",
+  "135"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -40.0,
+   "s040",
+   false
+  ],
+  [
+   40.0,
+   "s040",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -120.0,
+   "s120",
+   false
+  ],
+  [
+   120.0,
+   "s120",
+   true
+  ],
+  [
+   -150.0,
+   "s150",
+   false
+  ],
+  [
+   150.0,
+   "s150",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ]
+  ],
+  "pb": [
+   [
+    0,
+    "pb1",
+    false
+   ],
+   [
+    -40.0,
+    "pb2",
+    false
+   ],
+   [
+    40.0,
+    "pb2",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    180,
+    "pc1",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "pa1": "right",
+  "pb1": "right",
+  "pb2": "right",
+  "pc1": "back",
+  "s000": "front",
+  "s040": "right",
+  "s090": "right",
+  "s120": "right",
+  "s150": "right",
+  "s180": "back"
+ },
+ "walk": [
+  "s000"
+ ],
+ "walk_notes": [
+  "v2 T2/T3 (40/90/120/150/180) + v1 front and poses (v1 head scale 0.874)",
+  "no walks"
+ ],
+ "scale_log": {
+  "v1A1": 0.997,
+  "T2": 1.076,
+  "T3": 1.068,
+  "v1P1": 0.999,
+  "_default": 1.033
+ },
+ "cell_scale": {
+  "pa1": 0.99927,
+  "pb1": 0.99927,
+  "pb2": 0.99927,
+  "pc1": 0.99927,
+  "s000": 0.99707,
+  "s040": 1.07595,
+  "s090": 1.07595,
+  "s120": 1.07595,
+  "s150": 1.0675,
+  "s180": 1.0675
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 6.28,
+  "k": 0.932,
+  "k_src": {
+   "v1A1": 0.874,
+   "v1P1": 0.874
+  },
+  "after": 7.29,
+  "renorm": 1.01118
+ },
+ "height_m": 1.7
+}

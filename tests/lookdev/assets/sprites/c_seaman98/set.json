@@ -1,0 +1,129 @@
+{
+ "stand": "pa1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3"
+ },
+ "facing": 3,
+ "bearings": [],
+ "stand_cells": {},
+ "missing": [
+  "0",
+  "22.5",
+  "45",
+  "67.5",
+  "90",
+  "112.5",
+  "135",
+  "157.5",
+  "180"
+ ],
+ "turn": [],
+ "pose_bearings": {
+  "pa": [
+   [
+    -80.0,
+    "pa1",
+    false
+   ],
+   [
+    80.0,
+    "pa1",
+    true
+   ],
+   [
+    -80.0,
+    "pa2",
+    false
+   ],
+   [
+    80.0,
+    "pa2",
+    true
+   ],
+   [
+    -80.0,
+    "pa3",
+    false
+   ],
+   [
+    80.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pb": [
+   [
+    -30.0,
+    "pb1",
+    false
+   ],
+   [
+    30.0,
+    "pb1",
+    true
+   ],
+   [
+    -30.0,
+    "pb2",
+    false
+   ],
+   [
+    30.0,
+    "pb2",
+    true
+   ],
+   [
+    -30.0,
+    "pb3",
+    false
+   ],
+   [
+    30.0,
+    "pb3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "right"
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "only the tipping cycle (P1, ~80): pa1 full basket at the chest, pa2 tipping at the shoulder, pa3 emptied (the falling coal kept)",
+  "round 6: pb tipping cycle at ~30 (P1q45: full / tipping at the shoulder / emptied, the falling coal kept)",
+  "no stands or walks: set.json stand_h is the body height; Flow top-ups: T1-T3, tipping at 135"
+ ],
+ "scale_log": {
+  "P1_r3": 0.999,
+  "P1q45_r6": 0.983,
+  "_default": 0.991
+ },
+ "cell_scale": {
+  "pa1": 0.99927,
+  "pa2": 0.99927,
+  "pa3": 0.99927,
+  "pb1": 0.98337,
+  "pb2": 0.98337,
+  "pb3": 0.98337
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 680
+ },
+ "stand_h": 680,
+ "height_m": 1.7
+}

@@ -1,0 +1,156 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 631px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "seated": "pc2"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "tb3",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "fa5": "back",
+  "fa6": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ga5": "front",
+  "ga6": "front",
+  "ha3": "right",
+  "ha4": "right",
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "back",
+  "pb1": "front",
+  "pb2": "right",
+  "pb3": "back",
+  "pc1": "front",
+  "pc2": "front",
+  "pc3": "right",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back",
+  "tb3": "right",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right"
+ },
+ "facing": 2,
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4",
+  "fa5",
+  "fa6"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4",
+  "ga5",
+  "ga6"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3",
+  "ha4",
+  "ha5",
+  "ha6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "walks ea / wa / ha: 6 frames, 3 from Flow + 3 by leg_swap on bare skin legs (profiles per sheet)",
+  "walk 3/4 back: H1 #2 has both legs the same tone; ha2 / ha5 = that frame with one leg darkened each way",
+  "walk back / front (fa4-6, ga4-6): mirrored",
+  "turnaround cells (ta*, tb*) carry a handbag; walks and poses do not"
+ ],
+ "scale_log": {
+  "A": 1.003,
+  "A_2": 0.998,
+  "E1pg": 1.166,
+  "W1": 1.002,
+  "H1": 1.0,
+  "F1": 1.002,
+  "G1": 0.997,
+  "P1": 1.003,
+  "P2": 1.0,
+  "P3": 1.0,
+  "_default": 1.001
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "stand": "s030",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa1n": "pa1n",
+  "pa2": "pa2",
+  "pa2n": "pa2n",
+  "pa3": "pa3",
+  "pa3n": "pa3n",
+  "pa4": "pa4",
+  "pa4n": "pa4n",
+  "pa5": "pa5",
+  "pa5n": "pa5n",
+  "pa6": "pa6",
+  "pa6n": "pa6n",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pb4": "pb4"
+ },
+ "facing": 3,
+ "bearings": [
+  30.0
+ ],
+ "stand_cells": {
+  "30": "s030"
+ },
+ "missing": [
+  "0",
+  "45",
+  "67.5",
+  "90",
+  "112.5",
+  "135",
+  "157.5",
+  "180"
+ ],
+ "turn": [
+  [
+   -30.0,
+   "s030",
+   false
+  ],
+  [
+   30.0,
+   "s030",
+   true
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -60.0,
+    "pa6",
+    false
+   ],
+   [
+    60.0,
+    "pa6",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ],
+   [
+    -135.0,
+    "pa4",
+    false
+   ],
+   [
+    135.0,
+    "pa4",
+    true
+   ],
+   [
+    180,
+    "pa5",
+    false
+   ]
+  ],
+  "pb": [
+   [
+    -80.0,
+    "pb1",
+    false
+   ],
+   [
+    80.0,
+    "pb1",
+    true
+   ],
+   [
+    -80.0,
+    "pb2",
+    false
+   ],
+   [
+    80.0,
+    "pb2",
+    true
+   ],
+   [
+    -80.0,
+    "pb3",
+    false
+   ],
+   [
+    80.0,
+    "pb3",
+    true
+   ],
+   [
+    -80.0,
+    "pb4",
+    false
+   ],
+   [
+    80.0,
+    "pb4",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "pa1": "right",
+  "pa1n": "right",
+  "pa2": "right",
+  "pa2n": "right",
+  "pa3": "right",
+  "pa3n": "right",
+  "pa4": "right",
+  "pa4n": "right",
+  "pa5": "back",
+  "pa5n": "right",
+  "pa6": "right",
+  "pa6n": "right",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "right",
+  "pb4": "right",
+  "s030": "right"
+ },
+ "walk": [
+  "s030"
+ ],
+ "walk_notes": [
+  "one stand (~30, from P1); pa rope pull 0-180 (pa*n = rope erased); pa4/pa5 scaled up 1.22 (still slimmer)",
+  "round 4: pb rope pay-out cycle at ~80 (pb1-pb4, hand over hand; short drawn rope tail between the fists)",
+  "Flow top-ups: T1-T3 if he is seen standing or walking"
+ ],
+ "scale_log": {
+  "P1": 1.035,
+  "_default": 1.035
+ },
+ "cell_scale": {
+  "pa1": 1.03501,
+  "pa2": 1.03501,
+  "pa3": 1.03501,
+  "pa4": 1.26271,
+  "pa5": 1.26271,
+  "pa6": 1.03501,
+  "pb1": 1.02102,
+  "pb2": 1.02102,
+  "pb3": 1.02102,
+  "pb4": 1.02102,
+  "s030": 1.03501
+ },
+ "headfix": {
+  "front": "s030",
+  "tgt": 680,
+  "before": 7.46,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.46,
+  "renorm": 1.0
+ },
+ "height_m": 1.7,
+ "fist": {
+  "pa1": [
+   131,
+   37
+  ],
+  "pa2": [
+   253,
+   91
+  ],
+  "pa3": null,
+  "pa4": null,
+  "pa5": [
+   123,
+   149
+  ],
+  "pa6": null
+ }
+}

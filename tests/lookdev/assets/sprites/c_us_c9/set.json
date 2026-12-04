@@ -1,0 +1,762 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 674px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pd1": "pd1",
+  "pd2": "pd2",
+  "pd3": "pd3",
+  "pe1": "pe1",
+  "pe2": "pe2",
+  "pe3": "pe3",
+  "pe4": "pe4",
+  "pe5": "pe5",
+  "pe6": "pe6",
+  "pf1": "pf1",
+  "pf1n": "pf1n",
+  "pf2": "pf2",
+  "pf2n": "pf2n",
+  "pf3": "pf3",
+  "pf3n": "pf3n",
+  "pg1": "pg1",
+  "pg2": "pg2",
+  "pg3": "pg3",
+  "ph1": "ph1",
+  "ph2": "ph2",
+  "ph3": "ph3",
+  "pi1": "pi1",
+  "pi2": "pi2",
+  "pi3": "pi3",
+  "pj1": "pj1",
+  "pj1n": "pj1n",
+  "pj2": "pj2",
+  "pj2n": "pj2n",
+  "pj3": "pj3",
+  "pj3n": "pj3n",
+  "pk1": "pk1",
+  "pk2": "pk2",
+  "pk3": "pk3",
+  "pl1": "pl1",
+  "pl2": "pl2",
+  "pm1": "pm1",
+  "pn1": "pn1",
+  "pn2": "pn2",
+  "po1": "po1",
+  "po2": "po2",
+  "pp1": "pp1",
+  "pp2": "pp2",
+  "pp3": "pp3",
+  "pq1": "pq1",
+  "pq2": "pq2",
+  "pq3": "pq3",
+  "pq4": "pq4",
+  "pq5": "pq5",
+  "pq6": "pq6",
+  "seated": "pa1"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "tb3",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "back",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "right",
+  "pc1": "front",
+  "pc2": "right",
+  "pc3": "right",
+  "pd1": "front",
+  "pd2": "right",
+  "pd3": "back",
+  "pe1": "front",
+  "pe2": "right",
+  "pe3": "right",
+  "pe4": "right",
+  "pe5": "back",
+  "pe6": "right",
+  "pf1": "right",
+  "pf1n": "right",
+  "pf2": "back",
+  "pf2n": "right",
+  "pf3": "right",
+  "pf3n": "right",
+  "pg1": "front",
+  "pg2": "right",
+  "pg3": "right",
+  "ph1": "right",
+  "ph2": "right",
+  "ph3": "right",
+  "pi1": "right",
+  "pi2": "right",
+  "pi3": "right",
+  "pj1": "right",
+  "pj1n": "right",
+  "pj2": "right",
+  "pj2n": "right",
+  "pj3": "back",
+  "pj3n": "right",
+  "pk1": "front",
+  "pk2": "right",
+  "pk3": "right",
+  "pl1": "right",
+  "pl2": "back",
+  "pm1": "back",
+  "pn1": "right",
+  "pn2": "right",
+  "po1": "right",
+  "po2": "right",
+  "pp1": "right",
+  "pp2": "right",
+  "pp3": "right",
+  "pq1": "back",
+  "pq2": "back",
+  "pq3": "back",
+  "pq4": "back",
+  "pq5": "back",
+  "pq6": "back",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back",
+  "tb3": "right",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "ha4": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right",
+  "pp4": "right",
+  "pp5": "right",
+  "pp6": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pe": [
+   [
+    0,
+    "pe1",
+    false
+   ],
+   [
+    -15.0,
+    "pe6",
+    false
+   ],
+   [
+    15.0,
+    "pe6",
+    true
+   ],
+   [
+    -45.0,
+    "pe2",
+    false
+   ],
+   [
+    45.0,
+    "pe2",
+    true
+   ],
+   [
+    -90.0,
+    "pe3",
+    false
+   ],
+   [
+    90.0,
+    "pe3",
+    true
+   ],
+   [
+    -140.0,
+    "pe4",
+    false
+   ],
+   [
+    140.0,
+    "pe4",
+    true
+   ],
+   [
+    180,
+    "pe5",
+    false
+   ]
+  ],
+  "pf": [
+   [
+    -35.0,
+    "pf3",
+    false
+   ],
+   [
+    35.0,
+    "pf3",
+    true
+   ],
+   [
+    -140.0,
+    "pf1",
+    false
+   ],
+   [
+    140.0,
+    "pf1",
+    true
+   ],
+   [
+    180,
+    "pf2",
+    false
+   ]
+  ],
+  "pg": [
+   [
+    0,
+    "pg1",
+    false
+   ],
+   [
+    -45.0,
+    "pg2",
+    false
+   ],
+   [
+    45.0,
+    "pg2",
+    true
+   ],
+   [
+    -90.0,
+    "pg3",
+    false
+   ],
+   [
+    90.0,
+    "pg3",
+    true
+   ]
+  ],
+  "ph": [
+   [
+    -90.0,
+    "ph1",
+    false
+   ],
+   [
+    90.0,
+    "ph1",
+    true
+   ],
+   [
+    -90.0,
+    "ph2",
+    false
+   ],
+   [
+    90.0,
+    "ph2",
+    true
+   ],
+   [
+    -90.0,
+    "ph3",
+    false
+   ],
+   [
+    90.0,
+    "ph3",
+    true
+   ]
+  ],
+  "pi": [
+   [
+    -45.0,
+    "pi1",
+    false
+   ],
+   [
+    45.0,
+    "pi1",
+    true
+   ],
+   [
+    -45.0,
+    "pi2",
+    false
+   ],
+   [
+    45.0,
+    "pi2",
+    true
+   ],
+   [
+    -45.0,
+    "pi3",
+    false
+   ],
+   [
+    45.0,
+    "pi3",
+    true
+   ]
+  ],
+  "pj": [
+   [
+    -20.0,
+    "pj1",
+    false
+   ],
+   [
+    20.0,
+    "pj1",
+    true
+   ],
+   [
+    -150.0,
+    "pj2",
+    false
+   ],
+   [
+    150.0,
+    "pj2",
+    true
+   ],
+   [
+    180,
+    "pj3",
+    false
+   ]
+  ],
+  "pk": [
+   [
+    0,
+    "pk1",
+    false
+   ],
+   [
+    -60.0,
+    "pk2",
+    false
+   ],
+   [
+    60.0,
+    "pk2",
+    true
+   ],
+   [
+    -110.0,
+    "pk3",
+    false
+   ],
+   [
+    110.0,
+    "pk3",
+    true
+   ]
+  ],
+  "pl": [
+   [
+    -160.0,
+    "pl1",
+    false
+   ],
+   [
+    160.0,
+    "pl1",
+    true
+   ],
+   [
+    180,
+    "pl2",
+    false
+   ]
+  ],
+  "pm": [
+   [
+    180,
+    "pm1",
+    false
+   ]
+  ],
+  "pn": [
+   [
+    -80.0,
+    "pn1",
+    false
+   ],
+   [
+    80.0,
+    "pn1",
+    true
+   ],
+   [
+    -80.0,
+    "pn2",
+    false
+   ],
+   [
+    80.0,
+    "pn2",
+    true
+   ]
+  ],
+  "po": [
+   [
+    -40.0,
+    "po1",
+    false
+   ],
+   [
+    40.0,
+    "po1",
+    true
+   ],
+   [
+    -45.0,
+    "po2",
+    false
+   ],
+   [
+    45.0,
+    "po2",
+    true
+   ]
+  ],
+  "pp": [
+   [
+    -90.0,
+    "pp1",
+    false
+   ],
+   [
+    90.0,
+    "pp1",
+    true
+   ],
+   [
+    -90.0,
+    "pp2",
+    false
+   ],
+   [
+    90.0,
+    "pp2",
+    true
+   ],
+   [
+    -90.0,
+    "pp3",
+    false
+   ],
+   [
+    90.0,
+    "pp3",
+    true
+   ]
+  ],
+  "pq": [
+   [
+    180,
+    "pq1",
+    false
+   ],
+   [
+    180,
+    "pq2",
+    false
+   ],
+   [
+    180,
+    "pq3",
+    false
+   ],
+   [
+    180,
+    "pq4",
+    false
+   ],
+   [
+    180,
+    "pq5",
+    false
+   ],
+   [
+    180,
+    "pq6",
+    false
+   ]
+  ]
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea5",
+  "ea6"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha4",
+  "ha3"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "walk 3/4 front (wa): W1pg sheet (contact, down, passing on the near leg) + leg-swap wa4-6 (the far-leg half): 6 frames, legs alternate",
+  "walk profile (ea): ea5/ea6 = leg-swap of E2i #1 / E1k #2 (far leg forward / passing on the far leg): legs alternate; ea5 arms swapped too",
+  "walk 3/4 back (ha): ha4 = leg-swap of H1k #3 (near leg forward, laces moved): 4 frames, legs alternate",
+  "walk front (ga3) and back (fa4): opposite-leg frames made by mirroring",
+  "round 4: seated cup states ph1-3 (90) and pi1-3 (45; pi1 drawn ~80): mouth > chest > knee",
+  "round 5: pj rope pay-out 2nd phase (20 / 150 / 180; pj*n rope erased); pk kneeling, palms forward (0 / 60 / 110); pl watching, hands on hips (160 / 180), pm arms crossed (180), rifle slung with no strap drawn on pl2 / pm1; pn / po pass hand-back: pn1 paper / pn2 empty at ~80, po1 paper ~40 / po2 empty ~45 (set.json hand)",
+  "round 6: rifle-slung march (p groups; the ea / fa kits unchanged): pp1-6 profile 90 (4-6 repaint the other leg), pq1-6 walking away 180 (4-6 mirrored: the rifle changes shoulder there)",
+  "walks pp: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks)"
+ ],
+ "scale_log": {
+  "A1": 1.007,
+  "A2": 0.998,
+  "W1pg": 1.036,
+  "E1k": 1.01,
+  "E2i": 1.011,
+  "H1k": 1.022,
+  "H2i": 1.056,
+  "F1": 1.008,
+  "G1k": 0.999,
+  "G2i": 1.007,
+  "P3": 1.007,
+  "P4": 1.007,
+  "P5": 1.005,
+  "P6": 0.999,
+  "P8": 1.005,
+  "WATCH_r5": 1.005,
+  "HB_r5": 1.007,
+  "_default": 1.007
+ },
+ "cell_scale": {
+  "ea1": 1.00975,
+  "ea2": 1.00975,
+  "ea3": 1.01126,
+  "ea4": 1.01126,
+  "fa1": 1.00823,
+  "fa2": 1.00823,
+  "fa3": 1.00823,
+  "ga1": 0.99852,
+  "ga2": 1.00673,
+  "ga4": 0.99852,
+  "ha1": 1.022,
+  "ha2": 1.022,
+  "ha3": 1.05564,
+  "pa1": 1.00673,
+  "pa2": 1.00673,
+  "pa3": 1.00673,
+  "pb1": 1.00673,
+  "pb2": 1.00673,
+  "pb3": 1.00673,
+  "pc1": 1.00673,
+  "pc2": 1.00673,
+  "pc3": 1.00673,
+  "pd1": 1.00673,
+  "pd2": 1.00673,
+  "pd3": 1.00673,
+  "pe1": 1.00522,
+  "pe2": 1.00522,
+  "pe3": 1.00522,
+  "pe4": 0.99926,
+  "pe5": 0.99926,
+  "pe6": 0.99926,
+  "pf1": 1.00673,
+  "pf2": 1.00673,
+  "pf3": 1.00673,
+  "pg1": 1.00522,
+  "pg2": 1.00522,
+  "pg3": 1.00522,
+  "ph1": 1.02045,
+  "ph2": 1.02045,
+  "ph3": 1.02045,
+  "pi1": 1.03935,
+  "pi2": 1.03935,
+  "pi3": 1.03935,
+  "pj1": 1.00673,
+  "pj2": 1.00673,
+  "pj3": 1.00673,
+  "pk1": 1.00673,
+  "pk2": 1.00673,
+  "pk3": 1.00673,
+  "pl1": 1.00522,
+  "pl2": 1.00522,
+  "pm1": 1.00522,
+  "pn1": 1.00673,
+  "pn2": 1.00673,
+  "po1": 1.00673,
+  "po2": 1.00673,
+  "pp1": 1.08106,
+  "pp2": 1.08106,
+  "pp3": 1.08106,
+  "pq1": 1.08106,
+  "pq2": 1.08106,
+  "pq3": 1.08106,
+  "ta1": 1.00673,
+  "ta2": 1.00673,
+  "ta3": 1.00673,
+  "tb1": 0.99778,
+  "tb2": 0.99778,
+  "tb3": 0.99778,
+  "wa1": 1.03615,
+  "wa2": 1.03615,
+  "wa3": 1.03615
+ },
+ "headfix": {
+  "front": "ta1",
+  "tgt": 673.5,
+  "before": 7.32,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.32,
+  "renorm": 1.0
+ },
+ "stand_h": 673.5,
+ "fist": {
+  "pf1": [
+   213,
+   74
+  ],
+  "pf2": null,
+  "pf3": [
+   205,
+   66
+  ],
+  "pj1": [
+   147,
+   48
+  ],
+  "pj2": [
+   177,
+   53
+  ],
+  "pj3": [
+   115,
+   46
+  ]
+ },
+ "hand": {
+  "pn1": [
+   [
+    326,
+    156
+   ],
+   [
+    300,
+    176
+   ]
+  ],
+  "pn2": [
+   [
+    309,
+    178
+   ]
+  ],
+  "po1": [
+   [
+    267,
+    158
+   ],
+   [
+    247,
+    178
+   ]
+  ],
+  "po2": [
+   [
+    245,
+    180
+   ]
+  ]
+ }
+}

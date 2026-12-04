@@ -1,0 +1,570 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pc1": "pc1",
+  "pd1": "pd1",
+  "pd2": "pd2",
+  "pe1": "pe1",
+  "pe2": "pe2",
+  "pe3": "pe3",
+  "pf1": "pf1",
+  "pf2": "pf2",
+  "pf3": "pf3",
+  "pg1": "pg1",
+  "pg2": "pg2",
+  "pg3": "pg3",
+  "pg4": "pg4",
+  "seated": "pg"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  35.0,
+  60.0,
+  90,
+  120.0,
+  135,
+  155.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "35": "s035",
+  "60": "s060",
+  "90": "s090",
+  "120": "s120",
+  "135": "s135",
+  "155": "s155",
+  "180": "s180"
+ },
+ "missing": [
+  "22.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -60.0,
+   "s060",
+   false
+  ],
+  [
+   60.0,
+   "s060",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -120.0,
+   "s120",
+   false
+  ],
+  [
+   120.0,
+   "s120",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -155.0,
+   "s155",
+   false
+  ],
+  [
+   155.0,
+   "s155",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -40.0,
+    "pa2",
+    false
+   ],
+   [
+    40.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pb": [
+   [
+    -20.0,
+    "pb2",
+    false
+   ],
+   [
+    20.0,
+    "pb2",
+    true
+   ],
+   [
+    -90.0,
+    "pb1",
+    false
+   ],
+   [
+    90.0,
+    "pb1",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    -30.0,
+    "pc1",
+    false
+   ],
+   [
+    30.0,
+    "pc1",
+    true
+   ]
+  ],
+  "pd": [
+   [
+    0,
+    "pd1",
+    false
+   ],
+   [
+    -20.0,
+    "pd2",
+    false
+   ],
+   [
+    20.0,
+    "pd2",
+    true
+   ]
+  ],
+  "pe": [
+   [
+    -90.0,
+    "pe1",
+    false
+   ],
+   [
+    90.0,
+    "pe1",
+    true
+   ],
+   [
+    -90.0,
+    "pe2",
+    false
+   ],
+   [
+    90.0,
+    "pe2",
+    true
+   ],
+   [
+    -90.0,
+    "pe3",
+    false
+   ],
+   [
+    90.0,
+    "pe3",
+    true
+   ],
+   [
+    -90.0,
+    "pe4",
+    false
+   ],
+   [
+    90.0,
+    "pe4",
+    true
+   ],
+   [
+    -90.0,
+    "pe5",
+    false
+   ],
+   [
+    90.0,
+    "pe5",
+    true
+   ],
+   [
+    -90.0,
+    "pe6",
+    false
+   ],
+   [
+    90.0,
+    "pe6",
+    true
+   ]
+  ],
+  "pf": [
+   [
+    -50.0,
+    "pf1",
+    false
+   ],
+   [
+    50.0,
+    "pf1",
+    true
+   ],
+   [
+    -50.0,
+    "pf2",
+    false
+   ],
+   [
+    50.0,
+    "pf2",
+    true
+   ],
+   [
+    -50.0,
+    "pf3",
+    false
+   ],
+   [
+    50.0,
+    "pf3",
+    true
+   ],
+   [
+    -50.0,
+    "pf4",
+    false
+   ],
+   [
+    50.0,
+    "pf4",
+    true
+   ],
+   [
+    -50.0,
+    "pf5",
+    false
+   ],
+   [
+    50.0,
+    "pf5",
+    true
+   ],
+   [
+    -50.0,
+    "pf6",
+    false
+   ],
+   [
+    50.0,
+    "pf6",
+    true
+   ]
+  ],
+  "pg": [
+   [
+    0,
+    "pg1",
+    false
+   ],
+   [
+    -55.0,
+    "pg2",
+    false
+   ],
+   [
+    55.0,
+    "pg2",
+    true
+   ],
+   [
+    -140.0,
+    "pg3",
+    false
+   ],
+   [
+    140.0,
+    "pg3",
+    true
+   ],
+   [
+    180,
+    "pg4",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "right",
+  "pb2": "right",
+  "pc1": "right",
+  "pd1": "front",
+  "pd2": "right",
+  "pe1": "right",
+  "pe2": "right",
+  "pe3": "right",
+  "pe4": "right",
+  "pe5": "right",
+  "pe6": "right",
+  "pf1": "right",
+  "pf2": "right",
+  "pf3": "right",
+  "pf4": "right",
+  "pf5": "right",
+  "pf6": "right",
+  "pg1": "front",
+  "pg2": "right",
+  "pg3": "right",
+  "pg4": "back",
+  "s000": "front",
+  "s035": "right",
+  "s060": "right",
+  "s090": "right",
+  "s120": "right",
+  "s135": "right",
+  "s155": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "the waist bundle flips side in the back views (Flow, minor)",
+  "round 5: pb reach to take, open palm up (pb1 90, pb2 ~20 mirrored from an image-left reach); pc1 tucking the pass into the bundle (~30); pd hat off at the chest (0 / 20); pe / pf leading a carabao, 6-frame walk cycles at 90 / ~50 (rope fist in set.json hand); pg squatting at a fire (0 / 55 / 140 / 180), poses.seated = pg",
+  "walks wa / pe / pf: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks) (far leg drawn barely darker: pf Flow frames get the same shadow far leg)"
+ ],
+ "scale_log": {
+  "T1": 1.013,
+  "T2": 1.008,
+  "T2b": 1.019,
+  "T3": 1.003,
+  "E1": 1.018,
+  "W1": 1.051,
+  "P1": 1.013,
+  "PG_r5": 1.03,
+  "HAT_r5": 1.026,
+  "LEAD90_r5": 1.038,
+  "LEAD45_r5": 1.106,
+  "FIRE_r5": 1.242,
+  "_default": 1.023
+ },
+ "cell_scale": {
+  "ea1": 1.01796,
+  "ea2": 1.01796,
+  "ea3": 1.01796,
+  "pa1": 1.01341,
+  "pa2": 1.01341,
+  "pa3": 1.01341,
+  "pb1": 1.02952,
+  "pb2": 1.02564,
+  "pc1": 1.02952,
+  "pd1": 1.02564,
+  "pd2": 1.02564,
+  "pe1": 1.03817,
+  "pe2": 1.03817,
+  "pe3": 1.03817,
+  "pf1": 1.10569,
+  "pf2": 1.10569,
+  "pf3": 1.10569,
+  "pg1": 0.94053,
+  "pg2": 0.94053,
+  "pg3": 0.94053,
+  "pg4": 0.94053,
+  "s000": 1.01266,
+  "s035": 1.01266,
+  "s060": 1.06583,
+  "s090": 1.01266,
+  "s120": 1.01949,
+  "s135": 1.00295,
+  "s155": 1.00295,
+  "s180": 1.00295,
+  "wa1": 1.051,
+  "wa2": 1.10032,
+  "wa3": 1.051
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 6.81,
+  "k": 1.0,
+  "k_src": {},
+  "after": 6.81,
+  "renorm": 1.0
+ },
+ "height_m": 1.7,
+ "hand": {
+  "pb1": [
+   [
+    276,
+    251
+   ]
+  ],
+  "pb2": [
+   [
+    296,
+    269
+   ]
+  ],
+  "pe1": [
+   [
+    264,
+    363
+   ]
+  ],
+  "pe2": [
+   [
+    217,
+    375
+   ]
+  ],
+  "pe3": [
+   [
+    230,
+    373
+   ]
+  ],
+  "pe4": [
+   [
+    264,
+    363
+   ]
+  ],
+  "pe5": [
+   [
+    217,
+    375
+   ]
+  ],
+  "pe6": [
+   [
+    230,
+    373
+   ]
+  ],
+  "pf1": [
+   [
+    250,
+    367
+   ]
+  ],
+  "pf2": [
+   [
+    239,
+    374
+   ]
+  ],
+  "pf3": [
+   [
+    211,
+    372
+   ]
+  ],
+  "pf4": [
+   [
+    250,
+    367
+   ]
+  ],
+  "pf5": [
+   [
+    239,
+    374
+   ]
+  ],
+  "pf6": [
+   [
+    211,
+    372
+   ]
+  ]
+ }
+}

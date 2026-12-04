@@ -1,0 +1,383 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "ph1": "ph1",
+  "ph2": "ph2",
+  "ph3": "ph3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  25.0,
+  35.0,
+  145.0,
+  165.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "25": "s025",
+  "35": "s035",
+  "145": "s145",
+  "165": "s165",
+  "180": "s180"
+ },
+ "missing": [
+  "67.5",
+  "90",
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -25.0,
+   "s025",
+   false
+  ],
+  [
+   25.0,
+   "s025",
+   true
+  ],
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -145.0,
+   "s145",
+   false
+  ],
+  [
+   145.0,
+   "s145",
+   true
+  ],
+  [
+   -165.0,
+   "s165",
+   false
+  ],
+  [
+   165.0,
+   "s165",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -30.0,
+    "pa2",
+    false
+   ],
+   [
+    30.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pb": [
+   [
+    -50.0,
+    "pb1",
+    false
+   ],
+   [
+    50.0,
+    "pb1",
+    true
+   ],
+   [
+    -50.0,
+    "pb2",
+    false
+   ],
+   [
+    50.0,
+    "pb2",
+    true
+   ],
+   [
+    -50.0,
+    "pb3",
+    false
+   ],
+   [
+    50.0,
+    "pb3",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    -80.0,
+    "pc1",
+    false
+   ],
+   [
+    80.0,
+    "pc1",
+    true
+   ],
+   [
+    -80.0,
+    "pc2",
+    false
+   ],
+   [
+    80.0,
+    "pc2",
+    true
+   ],
+   [
+    -80.0,
+    "pc3",
+    false
+   ],
+   [
+    80.0,
+    "pc3",
+    true
+   ]
+  ],
+  "ph": [
+   [
+    -80,
+    "ph1",
+    false
+   ],
+   [
+    80,
+    "ph1",
+    true
+   ],
+   [
+    -80,
+    "ph2",
+    false
+   ],
+   [
+    80,
+    "ph2",
+    true
+   ],
+   [
+    -80,
+    "ph3",
+    false
+   ],
+   [
+    80,
+    "ph3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "right",
+  "pc1": "right",
+  "pc2": "right",
+  "pc3": "right",
+  "s000": "front",
+  "s025": "right",
+  "s035": "right",
+  "s145": "right",
+  "s165": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "ea7": "right",
+  "ph1": "right",
+  "ph2": "right",
+  "ph3": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea5",
+  "ea6",
+  "ea7"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "stands from the round 3 T1 / T3 (0/25/35/145/165/180, empty hands; head fix k 0.9)",
+  "basket chain: pa P1 overhead pass (0/30/90); pb (~50) and pc (~80) cycles take-from-below > lift > hand up (P2 / P3)",
+  "E1 superseded by E1b (all four frames carry the basket)",
+  "walks ea: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks)",
+  "round 8: ph RECEIVE / CARRY / PASS UP, empty hands round a basket rim (~80; H1_r8), for the 3D basket handoffs"
+ ],
+ "scale_log": {
+  "E1b": 1.041,
+  "W1": 1.059,
+  "T1_r3": 1.046,
+  "T3_r3": 1.019,
+  "_default": 1.044,
+  "H1_r8": 1.1
+ },
+ "cell_scale": {
+  "ea1": 1.12211,
+  "ea2": 1.12211,
+  "ea3": 1.12211,
+  "ea4": 1.12211,
+  "pa1": 1.21429,
+  "pa2": 1.25461,
+  "pa3": 1.23636,
+  "pb1": 1.07937,
+  "pb2": 1.07937,
+  "pb3": 1.07937,
+  "pc1": 1.09325,
+  "pc2": 1.09325,
+  "pc3": 1.09325,
+  "s000": 1.04615,
+  "s025": 1.04615,
+  "s035": 1.04615,
+  "s145": 1.01949,
+  "s165": 1.01949,
+  "s180": 1.01949,
+  "wa1": 1.12026,
+  "wa2": 1.12026,
+  "wa3": 1.12026,
+  "ph1": 1.10032,
+  "ph2": 1.10032,
+  "ph3": 1.10032
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 7.5,
+  "k": 1.0,
+  "k_src": {
+   "T1_r3": 0.9,
+   "T3_r3": 0.9
+  },
+  "after": 8.35,
+  "renorm": {
+   "0.9": 1.01489,
+   "1": 1.0
+  }
+ },
+ "height_m": 1.7,
+ "hand": {
+  "ph1": [
+   [
+    247,
+    337
+   ],
+   [
+    291,
+    318
+   ]
+  ],
+  "ph2": [
+   [
+    163,
+    160
+   ],
+   [
+    238,
+    156
+   ]
+  ],
+  "ph3": [
+   [
+    212,
+    44
+   ],
+   [
+    244,
+    37
+   ]
+  ]
+ },
+ "rim": {
+  "ph1": [
+   269,
+   322
+  ],
+  "ph2": [
+   200,
+   150
+  ],
+  "ph3": [
+   228,
+   38
+  ]
+ },
+ "foot_x": {
+  "ph1": 98.8,
+  "ph2": 107.3,
+  "ph3": 118.3,
+  "pc1": 133.1,
+  "pc2": 105.8,
+  "pc3": 99.9,
+  "pb1": 84.4,
+  "pb2": 116.9,
+  "pb3": 112.0,
+  "pa3": 76.0
+ }
+}

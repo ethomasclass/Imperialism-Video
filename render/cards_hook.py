@@ -9,7 +9,7 @@
 #                    silhouette in the costume's colours, to be replaced when its Flow sprites are drawn)
 #   QA_OUT=<dir>     build the scene, swap the cards, run the set QA (tests/lookdev/qa_set.py) and quit without rendering
 #   MAX_RENDERS=n    stop after n render calls (a cheap preview); SCALE_PCT=p overrides the resolution percentage
-import bpy, math, os, sys
+import bpy, math, os, re, sys
 from mathutils import Vector
 
 _ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -49,6 +49,53 @@ SPRITE_SETS = {
     'nyc_gent': 'c_nyc_gent', 'nyc_clerk': 'c_nyc_clerk', 'nyc_woman': 'c_nyc_woman', 'teamster': 'c_teamster', 'teamster_b': 'c_teamster',
     # fever ward staff (Nov 28)
     'surgeon': 'c_surgeon', 'nurse': 'c_nurse',
+    # Ep 3 (cut by ep3/tools/cut_cards_ep3.py from the Flow sheets of Nov 29; check with ep3/tools/sprite_tester.py):
+    # the Company C private at breakfast, 1901 (unarmed; poses pa seated, pb look-up, pc standing, pd hauling a rope),
+    # and the 2018 Philippine officer (pa/pb bell rope 3/4 back / profile, pc attention, applauding, hands behind back)
+    'us_c9': 'c_us_c9', 'officer18': 'c_officer18',
+    # 2018 bell-return crowd: a man (cap, polo, jeans; pa filming with a phone, pb seated / applauding / reaching out)
+    # and a woman (blouse, navy skirt; pa filming, pb applauding, pc hand on chest / seated on a plastic chair / reaching)
+    'ph18_man': 'c_ph18_man', 'ph18_woman': 'c_ph18_woman',
+    # the rock pigeon (a creature set: set.json 'creature', no walk kit or turn table; ps perched, fs / fb flap cycles,
+    # to take-off; metres per pixel per group in set.json). Scenes place it themselves (ep3/blender/balangiga.py
+    # pigeon_card); it is never a 'figure' root, so the person swap above never touches it
+    'pigeon': 'c_pigeon',
+    # Kawit, June 12, 1898 (sheets Nov 30; ep3/blender/kawit.py): Bautista (pa reading, pb1-3 the flag raise, pc flag held),
+    # Aguinaldo (pa hands on the sill, applauding, from behind), the band (one set per player: ta1 / pa1 the playing loop,
+    # ta2 3/4 front, tb1 3/4 back drawn LEFT, tb2 back) and the townspeople in their best (pa cheering / waving, pb applauding)
+    'bautista98': 'c_bautista98', 'aguinaldo98': 'c_aguinaldo98',
+    'band98_cornet': 'c_band98_cornet', 'band98_tuba': 'c_band98_tuba', 'band98_clarinet': 'c_band98_clarinet', 'band98_drum': 'c_band98_drum',
+    'ph98_man': 'c_ph98_man', 'ph98_woman': 'c_ph98_woman',
+    # Ep 3 scene-agent sets (Dec 1; cut by ep3/tools/cut_cards_ep3.py, facing v3 with stands filed at their REAL drawn
+    # bearings, head-scale fixed; see ep3/tools/SPRITES_EP3_STATUS.md for each set's cells, bearings, walks and gaps)
+    # ch 3: the Filipino revolutionary soldier; the Kawit v2 redo (merged with the v1 cells where v2 lacks a view)
+    'phsol98': 'c_phsol98', 'bautista98v2': 'c_bautista98v2', 'aguinaldo98v2': 'c_aguinaldo98v2',
+    'ph98_manv2': 'c_ph98_manv2', 'ph98_womanv2': 'c_ph98_womanv2',
+    # ch 4-5: the Olympia's stoker (pa shovel cycle near profile, pb from behind); the coaling porter (always carries a
+    # basket: set.json stand_h is his body height; pa passing a basket up overhead)
+    'stoker98': 'c_stoker98', 'porter98_m': 'c_porter98_m',
+    # (Dec 2, round 2/3 top-ups) the woman porter (T1/T3, walks, basket overhead) and the plain sailor tipping coal
+    'porter98_w': 'c_porter98_w', 'seaman98': 'c_seaman98',
+    # ch 6-7: Pvt. Grayson, 1st Nebraska (pa rifle at rest, pb calling out, pc aiming) and the Filipino soldier at Santa Mesa;
+    # the Faneuil Hall audience seated from behind (the Ep 2 Park Row sets plus ps seated cells)
+    'grayson99': 'c_grayson99', 'ph99_sol': 'c_ph99_sol', 'nyc_gent_sit': 'c_nyc_gent_sit', 'nyc_woman_sit': 'c_nyc_woman_sit',
+    # ch 8: the 1899 US volunteer; a villager fleeing with a carrying pole (walk-away only)
+    'us_vol99': 'c_us_vol99', 'ph_flee': 'c_ph_flee_man', 'ph_flee_man': 'c_ph_flee_man',
+    # (Dec 2, round 4) a mother with a bundle on her head leading her boy away (one card: walk-away fa only, never
+    # mirrored); the seated Faneuil Hall man in a straw boater and summer suit (seated cells ps1-3 only, as c_fh_gent_*)
+    'ph_flee_pair': 'c_ph_flee_pair', 'nyc_boater_sit': 'c_nyc_boater_sit',
+    # ch 9: Peking relief 1900: the US Marine (pa kneeling, pb pointing); the relief column, T2 only (Sikh also marching)
+    'marine00': 'c_marine00', 'sikh00': 'c_sikh00', 'brit00': 'c_brit00', 'jap00': 'c_jap00', 'rus00': 'c_rus00',
+    # ch 10-11: Balangiga / Basey 1901: the townsman (pa sweeping, pb seated on the ground, pc run; no stands), the Basey
+    # refugees (man with a pass; woman with a sick child / a bundle on her head; the girl). us_c9 above gained pe guard,
+    # pf rope pull overhead (pf*n = rope erased, fists in set.json), pg sentry checking a pass
+    'bal_man': 'c_bal_man', 'ba_man': 'c_ba_man', 'ba_woman': 'c_ba_woman', 'ba_child': 'c_ba_child',
+    # ch 12: Pennsylvania 1777, the Liberty Bell: the haulers (pa rope pull; pa*n = the drawn rope erased above the fists,
+    # fists in set.json), the elder kneeling with a lantern (no stands), the wagon driver (T2 only)
+    'pa77_farmer': 'c_pa77_farmer', 'pa77_hand': 'c_pa77_hand', 'pa77_elder': 'c_pa77_elder', 'pa77_driver': 'c_pa77_driver',
+    # facing v3 test set (Dec 1): the pose-guide mannequin at the 9 stand bearings and 5 walk bearings
+    # (ep3/tools/v3test_set.py); used by ep3/tools/v3test_scene.py and sprite_tester.py, never by a scene
+    'v3test': 'c_v3test',
 }
 # the pitchers are characters: outside their own scenes a 'businessman' in a crowd is an ordinary gentleman
 _SCENE = next((os.path.basename(a) for a in sys.argv if a.endswith('.py') and 'cards_hook' not in a and 'utf8' not in a), '')
@@ -234,8 +281,11 @@ def _convert():
         card = bpy.data.objects.new('card_' + root.name, me)
         sc.collection.objects.link(card)
         card.data.materials.append(_card_material('card_' + root.name, first))
+        xf = _xf_frames(ss)
+        if xf:                                               # (facing v3 / 'xfade': the cross-fade nodes; v1/v2 cards untouched)
+            _xf_material(card.data.materials[0])
         mesh = next((d for d in (arm.children if arm else []) if d.type == 'MESH'), None)
-        _state['cards'].append(dict(root=root, arm=arm, mesh=mesh, card=card, ss=ss, imgs=imgs, last=None,
+        _state['cards'].append(dict(root=root, arm=arm, mesh=mesh, card=card, ss=ss, imgs=imgs, last=None, xf_n=xf,
                                     vis0=vis0, hide=[d for d in _descendants(root) if d is not card and not d.get('keep_with_card')]))
     print(f"CARDS swapped {len(_state['cards'])} people for cards", flush=True)
 
@@ -326,6 +376,10 @@ def _update(frame):
         bob = 0.0
         if ss and seated and 'seated' in ss['set'].get('poses', {}):
             cell = ss['set']['poses']['seated']
+            if ss['set'].get('facing', 1) >= 3 and cell in ss['set'].get('pose_bearings', {}):   # (v3: a pose group)
+                cell, flip = _pick_v3(c, 'v3pose', ss['set']['pose_bearings'][cell], _facing(root).to_2d(),
+                                      (cpos - foot).to_2d().normalized(), ss['set'])
+            c['xkey'] = ('pick', cell, flip)
             img = bpy.data.images.load(os.path.join(ss['dir'], cell + '.png'), check_existing=True)
             h = seat_h
         elif ss and not seated:
@@ -352,6 +406,8 @@ def _update(frame):
                     seq = st['walk']
                 cell = seq[(frame // HOLD) % len(seq)]
                 c['tcell'] = None
+            elif st.get('facing', 1) >= 3:
+                cell, flip = _stand_v3(c, st, cells, root, cc, foot, right, height)
             else:
                 f = _facing(root).to_2d()
                 a = math.degrees(math.atan2(f.x * cc.y - f.y * cc.x, f.dot(cc)))
@@ -372,9 +428,13 @@ def _update(frame):
                     cell, flip = root.get('gesture_cell') or st['poses']['gesture'], side < 0
                     if st.get('faces', {}).get(cell) == 'left':  # (a pose Flow drew reaching image-left)
                         flip = not flip
+            # (for the cross-fade: a walk stepping through one kit is not a change of drawing; anything else is)
+            c['xkey'] = ('walk', c.get('wkit'), flip) if (walking and c.get('wkit') is not None) else ('pick', cell, flip)
             img = bpy.data.images.load(os.path.join(ss['dir'], cell + '.png'), check_existing=True)
             info = cells[cell]
-            h = height * 0.93 * info['h'] / cells[st['stand']]['h']
+            # ('stand_h', Dec 1: a set with no plain standing cell, the porter who always carries a basket over his
+            # head, gives the standing body's px height itself)
+            h = height * 0.93 * info['h'] / st.get('stand_h', cells[st['stand']]['h'])
         elif seated:
             img = c['imgs'][3]
             h = seat_h
@@ -457,8 +517,195 @@ def _walk_v2(c, st, cells, d, cc, frame):
             seq = best[1]
             return seq[(frame // HOLD) % len(seq)], (c['wflip'] if best[2] else False), 0.0
     c['wkit'] = None
-    cell, flip = _turn_pick(c, st, cells, d, cc, 'wtcell')
+    if st.get('facing', 1) >= 3:                  # (v3: the nearest of the 16 stand directions)
+        cell, flip = _pick_v3(c, 'wtcell', st.get('turn', []), d, cc, st)
+    else:
+        cell, flip = _turn_pick(c, st, cells, d, cc, 'wtcell')
     return cell, flip, STEP_BOB * ((frame // HOLD + int(c['root'].get('walk_phase', 0) or 0)) % 2)
+
+
+# Facing v3 (Dec 1, 2026; ep3/scenes/FACINGS_V3.md in the style repo, log in ep3/tools/NOTES_sprites.md "Facing v3").
+# Used for sets whose set.json has 'facing': 3 (ep3/tools/cut_cards_ep3.py writes it from T1-T3 sheets). v1/v2 sets
+# never reach this code, except the opt-in cross-fade ('xfade': true in a v2 set.json).
+# Stand cells are named by the bearing they were drawn at (0 faces the lens, 90 profile facing image-right, 180 back):
+#   s000 s022 s045 s067 s090 s112 s135 s157 s180     (T1 = s000 s022 s045, T2 = s067 s090 s112, T3 = s135 s157 s180)
+# set.json 'bearings' lists the drawn ones, 'stand_cells' {bearing: cell}, and 'turn' is the signed table the picker
+# uses (the cutter writes it): [a, cell, flip] with a = -b (unmirrored, the drawing faces image-right) and +b
+# (mirrored) for 0 < b < 180, so 9 drawings give 16 directions; a cell recorded as drawn 'left' in 'faces' swaps them.
+# Walks are unchanged (_walk_v2 over the 5 walk kits g/w/e/h/f). Poses: 'pose_bearings' {group: [[a, cell, flip], ..]}
+# (the cutter builds it from the spec's '_bearings'); a root with a 'pose' property naming a group (pa, pb ...), and
+# a set whose poses.seated / poses.gesture names a group, get the nearest drawn bearing of that pose.
+# Hysteresis: the picker keeps the previous drawing until another is V3_HYST degrees nearer (+-3 deg about the
+# 11.25-deg boundary), so a figure standing on a boundary does not flicker.
+# Cross-fade: when the drawing on a card changes (a new bearing, a new walk kit, a mirror flip, stand <-> walk), the
+# old drawing fades out under the new one over XF_FRAMES frames instead of popping. Stepping through one walk cycle
+# never fades. Done in the card material: a second image node 'sprite_prev' (sampled through a Mapping node so the old
+# drawing keeps its own size and mirror on the new quad) mixed with 'sprite' by the value node 'xf_fac', set per frame.
+V3_HYST = 6.0
+XF_FRAMES = 3                                     # blended frames (weights 1/4, 2/4, 3/4 of the new drawing at 24 fps)
+
+
+def _pick_v3(c, key, table, f, cc, st):
+    """nearest [a, cell, flip] of a signed bearing table for a figure facing f (2D), hysteresis under c[key]"""
+    a = math.degrees(math.atan2(f.x * cc.y - f.y * cc.x, f.dot(cc)))
+    tab = [tuple(t) for t in table]
+    if not tab:
+        return st['stand'], False
+    err = lambda t: abs((a - t[0] + 180) % 360 - 180)
+    best = min(tab, key=err)
+    prev = c.get(key)
+    if prev in tab and err(prev) < err(best) + float(st.get('hyst', V3_HYST)):
+        best = prev
+    c[key] = best
+    return best[1], best[2]
+
+
+def _stand_v3(c, st, cells, root, cc, foot, right, height):
+    f = _facing(root).to_2d()
+    pb = st.get('pose_bearings', {})
+    pose = root.get('pose')
+    if pose in pb:                                # a scene asked for a pose group: its nearest drawn bearing
+        return _pick_v3(c, 'v3pose', pb[pose], f, cc, st)
+    g = st.get('poses', {}).get('gesture')
+    if g and _gesturing(c['arm'], root, height):
+        if g in pb:
+            return _pick_v3(c, 'v3pose', pb[g], f, cc, st)
+        tgt = root.get('point_at')                # (a single drawn gesture: as v2, mirrored toward the target)
+        a = math.degrees(math.atan2(f.x * cc.y - f.y * cc.x, f.dot(cc)))
+        side = (Vector(tgt) - foot).dot(right) if tgt is not None else -a
+        cell = root.get('gesture_cell') or g
+        flip = side < 0
+        return cell, (not flip) if st.get('faces', {}).get(cell) == 'left' else flip
+    return _pick_v3(c, 'v3cell', st.get('turn', []), f, cc, st)
+
+
+def _xf_frames(ss):
+    """frames of cross-fade for this set: on by default for facing v3, opt-in ('xfade': true) for v2; 0 = off"""
+    if not ss:
+        return 0
+    st = ss['set']
+    on = st.get('xfade')
+    if on is None:
+        on = st.get('facing', 1) >= 3
+    if not on or st.get('facing', 1) < 2:
+        return 0
+    return int(st.get('xfade_frames', XF_FRAMES))
+
+
+def _xf_material(m):
+    """add the cross-fade to a card material made by _card_material: colour = the alpha-weighted mix of 'sprite_prev'
+    and 'sprite', alpha = mix of both alphas, by 'xf_fac' (1 = only the new drawing, the idle state)"""
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    t = N['sprite']
+    b = N['Principled BSDF']
+    em = next(n for n in N if n.type == 'EMISSION')
+    mix = next(n for n in N if n.type == 'MIX_SHADER')
+    uv = N.new('ShaderNodeTexCoord')
+    mp = N.new('ShaderNodeMapping')
+    mp.name = 'xf_map'
+    mp.vector_type = 'POINT'
+    L.new(uv.outputs['UV'], mp.inputs['Vector'])
+    tp = N.new('ShaderNodeTexImage')
+    tp.name = 'sprite_prev'
+    tp.image = t.image
+    tp.interpolation = t.interpolation
+    tp.extension = 'CLIP'                         # outside the old drawing's own rectangle: transparent
+    L.new(mp.outputs['Vector'], tp.inputs['Vector'])
+    fac = N.new('ShaderNodeValue')
+    fac.name = 'xf_fac'
+    fac.outputs[0].default_value = 1.0
+
+    def op(kind, a, b_):
+        n = N.new('ShaderNodeMath')
+        n.operation = kind
+        for i, v in enumerate((a, b_)):
+            if isinstance(v, float):
+                n.inputs[i].default_value = v
+            else:
+                L.new(v, n.inputs[i])
+        return n.outputs[0]
+    inv = op('SUBTRACT', 1.0, fac.outputs[0])
+    w_old = op('MULTIPLY', tp.outputs['Alpha'], inv)
+    w_new = op('MULTIPLY', t.outputs['Alpha'], fac.outputs[0])
+    alpha = op('ADD', w_old, w_new)
+    share = op('DIVIDE', w_new, op('MAXIMUM', alpha, 1e-4))
+    col = N.new('ShaderNodeMixRGB')
+    col.name = 'xf_col'
+    L.new(share, col.inputs['Fac'])
+    L.new(tp.outputs['Color'], col.inputs['Color1'])
+    L.new(t.outputs['Color'], col.inputs['Color2'])
+    L.new(col.outputs['Color'], b.inputs['Base Color'])
+    L.new(col.outputs['Color'], em.inputs['Color'])
+    L.new(alpha, mix.inputs['Fac'])
+
+
+def _xf_state(card):
+    nd = card.data.materials[0].node_tree.nodes
+    img = nd['sprite'].image
+    vs = card.data.vertices
+    return dict(img=img.name if img else '', flip=card.scale[0] < 0, w=abs(vs[1].co.x - vs[0].co.x) or 1e-6,
+                h=abs(vs[2].co.z - vs[1].co.z) or 1e-6)
+
+
+_CYC_WALK = {'ga', 'wa', 'ea', 'ha', 'fa'}
+
+
+def _cyc_group(img_name):
+    """the cycle group of a cell image ('pa1.png' -> 'pa', 'ea4.png.001' -> 'ea'): pose cells (p*) and walk cells step
+    within their group without a cross-fade; stand and turn cells (s000, ta1, tb2) return None (a change there fades)"""
+    m = re.match(r'([a-z]+)\d', os.path.basename(img_name or ''))
+    if not m:
+        return None
+    g = m.group(1)
+    return g if (g.startswith('p') or g in _CYC_WALK) else None
+
+
+def _xfade(frame):
+    """after the hook and any scene wrappers (card_poses, card_extras) have set this frame's drawing: start or carry on
+    a cross-fade on every card that has one. Idempotent within a frame (the update runs more than once per frame)."""
+    for c in _state['cards']:
+        n = c.get('xf_n')
+        if not n:
+            continue
+        card = c['card']
+        nd = card.data.materials[0].node_tree.nodes
+        cur = _xf_state(card)
+        xf = c.get('xf')
+        key = c.get('xkey')
+        if xf is None or not (0 <= frame - xf['frame'] <= 2):     # first frame, or a jump: no fade
+            xf = c['xf'] = dict(frame=frame, cur=cur, key=key, prev=None, start=-10 ** 9)
+        elif frame != xf['frame'] or (cur['img'], cur['flip']) != (xf['cur']['img'], xf['cur']['flip']):
+            if (cur['img'], cur['flip']) != (xf['cur']['img'], xf['cur']['flip']):
+                step = key is not None and key[0] == 'walk' and key == xf['key']
+                # (Dec 1: an action/pose cycle a scene wrapper steps through, e.g. the stoker's shovel pa1-pa3, is not a
+                # change of drawing either: same pose group and same mirror = hard step, no fade; it double-exposed)
+                pc, pp = _cyc_group(cur['img']), _cyc_group(xf['cur']['img'])
+                if pc is not None and pc == pp and cur['flip'] == xf['cur']['flip']:
+                    step = True
+                if not step and frame != xf['frame']:
+                    xf['prev'], xf['start'] = xf['cur'], frame
+            xf['cur'], xf['key'], xf['frame'] = cur, key, frame
+        k = frame - xf['start']
+        prev = xf['prev']
+        if prev is not None and 0 <= k < n and prev['img'] in bpy.data.images:
+            u = (k + 1) / (n + 1)
+            nd['sprite_prev'].image = bpy.data.images[prev['img']]
+            sx, sy = cur['w'] / prev['w'], cur['h'] / prev['h']
+            if prev['flip'] != cur['flip']:
+                sx = -sx
+            mp = nd['xf_map']
+            mp.inputs['Scale'].default_value = (sx, sy, 1.0)
+            mp.inputs['Location'].default_value = (0.5 - 0.5 * sx, 0.0, 0.0)
+            nd['xf_fac'].outputs[0].default_value = u
+        else:
+            nd['xf_fac'].outputs[0].default_value = 1.0
+            nd['sprite_prev'].image = nd['sprite'].image
+
+
+def _tick(frame):
+    _update(frame)
+    _xfade(frame)
 
 
 _BFX = {}
@@ -495,7 +742,7 @@ def _before_render():
         _state['done'] = True
         if os.environ.get('CARDS') or os.environ.get('QA_OUT'):
             _convert()
-            bpy.app.handlers.frame_change_post.append(lambda s, *a: _update(s.frame_current))
+            bpy.app.handlers.frame_change_post.append(lambda s, *a: _tick(s.frame_current))
         if os.environ.get('QA_OUT'):
             _update(sc.frame_current)
             g = {'__name__': 'qa_set'}
@@ -510,7 +757,7 @@ def _before_render():
     if os.environ.get('SCALE_PCT'):
         sc.render.resolution_percentage = int(os.environ['SCALE_PCT'])
     if _state['cards']:
-        _update(sc.frame_current)
+        _tick(sc.frame_current)
     _state['renders'] += 1
     mx = int(os.environ.get('MAX_RENDERS', '0'))
     if mx and _state['renders'] > mx:

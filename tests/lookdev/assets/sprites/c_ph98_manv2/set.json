@@ -1,0 +1,263 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pc4": "pc4"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  20.0,
+  35.0,
+  90,
+  145.0,
+  160.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "20": "s020",
+  "35": "s035",
+  "90": "s090",
+  "145": "s145",
+  "160": "s160",
+  "180": "s180"
+ },
+ "missing": [
+  "67.5",
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -20.0,
+   "s020",
+   false
+  ],
+  [
+   20.0,
+   "s020",
+   true
+  ],
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -145.0,
+   "s145",
+   false
+  ],
+  [
+   145.0,
+   "s145",
+   true
+  ],
+  [
+   -160.0,
+   "s160",
+   false
+  ],
+  [
+   160.0,
+   "s160",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pb": [
+   [
+    0,
+    "pb1",
+    false
+   ]
+  ],
+  "pc": [
+   [
+    0,
+    "pc1",
+    false
+   ],
+   [
+    -140.0,
+    "pc2",
+    false
+   ],
+   [
+    140.0,
+    "pc2",
+    true
+   ],
+   [
+    -140.0,
+    "pc3",
+    true
+   ],
+   [
+    140.0,
+    "pc3",
+    false
+   ],
+   [
+    180,
+    "pc4",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "right",
+  "pc1": "right",
+  "pc2": "right",
+  "pc3": "left",
+  "pc4": "back",
+  "s000": "front",
+  "s020": "right",
+  "s035": "right",
+  "s090": "right",
+  "s145": "right",
+  "s160": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "ea4": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "wa3": "right",
+  "wa4": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4"
+ ],
+ "walk_notes": [
+  "stands from v2 T1 / T3 (Dec 2: 0/20/35/145/160/180) + the v1 profile (90); walks and the hat-raise from v2",
+  "head fix k 0.9 on every v2 sheet (T front 6.39 -> ~7 with the boater), 0.8 on v1; each k group renormalised on its own stands",
+  "walks ea / wa: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks) (far leg drawn barely darker: ea, wa Flow frames get the same shadow far leg)"
+ ],
+ "scale_log": {
+  "v1A1": 0.977,
+  "v1P2": 0.976,
+  "T1_r3": 1.117,
+  "T3_r3": 1.078,
+  "v1P1": 1.027,
+  "E1": 1.074,
+  "W1": 1.065,
+  "_default": 1.065
+ },
+ "cell_scale": {
+  "ea1": 1.07425,
+  "ea2": 1.07425,
+  "ea3": 1.07425,
+  "pa1": 1.31021,
+  "pa2": 1.30769,
+  "pa3": 1.07087,
+  "pb1": 0.97561,
+  "pc1": 1.01493,
+  "pc2": 1.02874,
+  "pc3": 1.02719,
+  "pc4": 1.01949,
+  "s000": 1.11658,
+  "s020": 1.11658,
+  "s035": 1.11658,
+  "s090": 0.97701,
+  "s145": 1.07765,
+  "s160": 1.07765,
+  "s180": 1.07765,
+  "wa1": 1.065,
+  "wa2": 1.065
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 6.0,
+  "k": 0.9,
+  "k_src": {
+   "v1A1": 0.8,
+   "v1P1": 0.8,
+   "v1P2": 0.8
+  },
+  "after": 6.89,
+  "renorm": {
+   "0.8": 1.04294,
+   "0.9": 1.0119
+  }
+ },
+ "height_m": 1.7
+}

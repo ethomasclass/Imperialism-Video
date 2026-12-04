@@ -1,0 +1,66 @@
+{
+ "stand": "ps1",
+ "creature": true,
+ "note": "Ep 3 creature set cut by ep3/tools/cut_cards_ep3.py; one scale for every sheet (0.659, the perched side bird 360px); no walk kit or turn table",
+ "faces": {
+  "fb1": "up",
+  "fb2": "up",
+  "fb3": "up",
+  "fb4": "up",
+  "fb5": "up",
+  "fb6": "up",
+  "fs1": "right",
+  "fs2": "right",
+  "fs3": "right",
+  "fs4": "right",
+  "fs5": "right",
+  "fs6": "right",
+  "ps1": "right",
+  "ps2": "front",
+  "ps3": "back",
+  "to1": "right",
+  "to2": "right",
+  "to3": "right"
+ },
+ "flaps": {
+  "fb": [
+   "fb1",
+   "fb2",
+   "fb3",
+   "fb4",
+   "fb5",
+   "fb6"
+  ],
+  "fs": [
+   "fs1",
+   "fs2",
+   "fs3",
+   "fs4",
+   "fs5",
+   "fs6"
+  ],
+  "ps": [
+   "ps1",
+   "ps2",
+   "ps3"
+  ],
+  "to": [
+   "to1",
+   "to2",
+   "to3"
+  ]
+ },
+ "walk_notes": [
+  "creature set: no walks / turn table; flap cycles fs1-6 (side) and fb1-6 (below) as card flipbooks on twos",
+  "one scale for all four sheets (Flow drew them at one size); stand = ps1 (perched side)"
+ ],
+ "scale_log": {
+  "_all": 0.659
+ },
+ "m_per_px": {
+  "ps": 0.001,
+  "fs": 0.002278,
+  "fb": 0.002991,
+  "to": 0.00125
+ }
+}

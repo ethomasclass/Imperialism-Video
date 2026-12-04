@@ -1,0 +1,227 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 2 Flow sheets cut by ep2/tools/cut_cards_ep2.py | Ep 3 seated add-on (ep3/tools/seated_addon.py): ps1-3 from P1sit at 0.801",
+ "poses": {
+  "ps1": "ps1",
+  "ps2": "ps2",
+  "ps3": "ps3",
+  "seated": "ps",
+  "pr1": "pr1",
+  "po1": "po1",
+  "pt1": "pt1",
+  "pr2": "pr2"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "ta2",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "fa5": "back",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back",
+  "ps1": "right",
+  "ps2": "right",
+  "ps3": "back",
+  "pr1": "right",
+  "po1": "right",
+  "pt1": "right",
+  "pr2": "back"
+ },
+ "facing": 3,
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4",
+  "fa5"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4"
+ ],
+ "bearings": [
+  0,
+  45,
+  90,
+  135,
+  180
+ ],
+ "stand_cells": {
+  "0": "ta1",
+  "45": "ta2",
+  "90": "ta3",
+  "135": "tb1",
+  "180": "tb2"
+ },
+ "missing": [
+  "22.5",
+  "67.5",
+  "112.5",
+  "157.5"
+ ],
+ "pose_bearings": {
+  "po": [
+   [
+    -120.0,
+    "po1",
+    false
+   ],
+   [
+    120.0,
+    "po1",
+    true
+   ]
+  ],
+  "pr": [
+   [
+    -125.0,
+    "pr1",
+    false
+   ],
+   [
+    125.0,
+    "pr1",
+    true
+   ],
+   [
+    180,
+    "pr2",
+    false
+   ]
+  ],
+  "ps": [
+   [
+    -90.0,
+    "ps2",
+    false
+   ],
+   [
+    90.0,
+    "ps2",
+    true
+   ],
+   [
+    -135.0,
+    "ps1",
+    false
+   ],
+   [
+    135.0,
+    "ps1",
+    true
+   ],
+   [
+    180,
+    "ps3",
+    false
+   ]
+  ],
+  "pt": [
+   [
+    -120.0,
+    "pt1",
+    false
+   ],
+   [
+    120.0,
+    "pt1",
+    true
+   ]
+  ]
+ },
+ "walk_notes": [
+  "ps1-3 seated on a folding chair (~135, 90, 180): the Faneuil Hall audience from behind",
+  "leaflet (seated, round 3): po 120; pr 125; pt 120 (pr hold / read, po offer, pt take; reaches drawn to image-right, pt2 to image-left: mirror for the other side)",
+  "round 4: pr2 reading at 180 (back); PP2_r4 offer / take came out ~125 again (dups of po1 / pt1, not cut); no hand point measured for pr2"
+ ],
+ "hand": {
+  "pr1": [
+   [
+    196,
+    131
+   ],
+   [
+    235,
+    153
+   ]
+  ],
+  "po1": [
+   [
+    305,
+    106
+   ]
+  ],
+  "pt1": [
+   [
+    283,
+    188
+   ]
+  ]
+ },
+ "chair_x": {
+  "po1": 143.2,
+  "pr1": 140.3,
+  "ps1": 141.6,
+  "ps2": 99.8,
+  "ps3": 87.6,
+  "pt1": 141.4
+ }
+}

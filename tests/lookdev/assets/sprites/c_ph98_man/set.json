@@ -1,0 +1,84 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 696px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4",
+  "pb1": "pb1",
+  "pc1": "pc1",
+  "pc2": "pc2"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "ta2",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "left",
+  "pa4": "back",
+  "pb1": "front",
+  "pc1": "front",
+  "pc2": "back",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back"
+ },
+ "facing": 2,
+ "walk": [
+  "ta2"
+ ],
+ "walk_notes": [
+  "no walks (the K1 lane walkers are the Ep 2 villagers); ta2 / tb1 = looking up (P2 #2/#3)",
+  "pa* hat raised cheering, pb1 applauding, pc1/pc2 concept variants"
+ ],
+ "scale_log": {
+  "A1": 1.0,
+  "P2": 0.999,
+  "C": 0.998,
+  "_default": 0.999
+ }
+}

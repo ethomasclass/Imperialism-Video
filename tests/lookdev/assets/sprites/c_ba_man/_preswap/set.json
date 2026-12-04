@@ -1,0 +1,210 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  35.0,
+  60.0,
+  90,
+  120.0,
+  135,
+  155.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "35": "s035",
+  "60": "s060",
+  "90": "s090",
+  "120": "s120",
+  "135": "s135",
+  "155": "s155",
+  "180": "s180"
+ },
+ "missing": [
+  "22.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -60.0,
+   "s060",
+   false
+  ],
+  [
+   60.0,
+   "s060",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -120.0,
+   "s120",
+   false
+  ],
+  [
+   120.0,
+   "s120",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -155.0,
+   "s155",
+   false
+  ],
+  [
+   155.0,
+   "s155",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -40.0,
+    "pa2",
+    false
+   ],
+   [
+    40.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "s000": "front",
+  "s035": "right",
+  "s060": "right",
+  "s090": "right",
+  "s120": "right",
+  "s135": "right",
+  "s155": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3"
+ ],
+ "walk_notes": [
+  "the waist bundle flips side in the back views (Flow, minor)",
+  "ea: 3 Flow + 3 leg_swap; wa: 3 Flow frames (the swap muddied the 3/4 front legs)"
+ ],
+ "scale_log": {
+  "T1": 1.013,
+  "T2": 1.008,
+  "T2b": 1.019,
+  "T3": 1.003,
+  "E1": 1.018,
+  "W1": 1.051,
+  "P1": 1.013,
+  "_default": 1.013
+ },
+ "cell_scale": {
+  "ea1": 1.01796,
+  "ea2": 1.01796,
+  "ea3": 1.01796,
+  "pa1": 1.01341,
+  "pa2": 1.01341,
+  "pa3": 1.01341,
+  "s000": 1.01266,
+  "s035": 1.01266,
+  "s060": 1.06583,
+  "s090": 1.01266,
+  "s120": 1.01949,
+  "s135": 1.00295,
+  "s155": 1.00295,
+  "s180": 1.00295,
+  "wa1": 1.051,
+  "wa2": 1.10032,
+  "wa3": 1.051
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 6.81,
+  "k": 1.0,
+  "k_src": {},
+  "after": 6.81,
+  "renorm": 1.0
+ },
+ "height_m": 1.7
+}

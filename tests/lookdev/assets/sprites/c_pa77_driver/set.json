@@ -1,0 +1,96 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {},
+ "facing": 3,
+ "bearings": [
+  0,
+  45,
+  90,
+  150.0
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "45": "s045",
+  "90": "s090",
+  "150": "s150"
+ },
+ "missing": [
+  "22.5",
+  "67.5",
+  "112.5",
+  "135",
+  "180"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -45,
+   "s045",
+   false
+  ],
+  [
+   45,
+   "s045",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -150.0,
+   "s150",
+   false
+  ],
+  [
+   150.0,
+   "s150",
+   true
+  ]
+ ],
+ "pose_bearings": {},
+ "faces": {
+  "s000": "front",
+  "s045": "right",
+  "s090": "right",
+  "s150": "right"
+ },
+ "walk": [
+  "s000"
+ ],
+ "walk_notes": [
+  "a 4-bearing turnaround only (0 / 45 / 90 / 150): no walks (he drives the wagon)"
+ ],
+ "scale_log": {
+  "T2": 1.03,
+  "_default": 1.03
+ },
+ "cell_scale": {
+  "s000": 1.0303,
+  "s045": 1.0303,
+  "s090": 1.0303,
+  "s150": 1.0303
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 8.16,
+  "k": 1.0,
+  "k_src": {},
+  "after": 8.16,
+  "renorm": 1.0
+ },
+ "height_m": 1.7
+}

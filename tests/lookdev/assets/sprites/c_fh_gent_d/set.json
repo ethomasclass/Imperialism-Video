@@ -1,0 +1,206 @@
+{
+ "stand": "ps1",
+ "widen": {},
+ "note": "derived from c_nyc_gent_sit by ep3/tools/aud_variants.py: {'hat': 'bare', 'hair': '#4a3426', 'coat': '#3a3a3e', 'trou': None}",
+ "poses": {
+  "ps1": "ps1",
+  "ps2": "ps2",
+  "ps3": "ps3",
+  "pr1": "pr1",
+  "po1": "po1",
+  "pt1": "pt1",
+  "pr2": "pr2",
+  "po2": "po2",
+  "pt2": "pt2",
+  "seated": "ps"
+ },
+ "faces": {
+  "ps1": "right",
+  "ps2": "right",
+  "ps3": "back",
+  "pr1": "right",
+  "po1": "right",
+  "pt1": "right",
+  "pr2": "back",
+  "po2": "right",
+  "pt2": "left"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  45,
+  90,
+  135,
+  180
+ ],
+ "missing": [
+  "22.5",
+  "67.5",
+  "112.5",
+  "157.5"
+ ],
+ "pose_bearings": {
+  "po": [
+   [
+    -130.0,
+    "po1",
+    false
+   ],
+   [
+    130.0,
+    "po1",
+    true
+   ],
+   [
+    -160.0,
+    "po2",
+    false
+   ],
+   [
+    160.0,
+    "po2",
+    true
+   ]
+  ],
+  "pr": [
+   [
+    -130.0,
+    "pr1",
+    false
+   ],
+   [
+    130.0,
+    "pr1",
+    true
+   ],
+   [
+    180,
+    "pr2",
+    false
+   ]
+  ],
+  "ps": [
+   [
+    -90.0,
+    "ps2",
+    false
+   ],
+   [
+    90.0,
+    "ps2",
+    true
+   ],
+   [
+    -135.0,
+    "ps1",
+    false
+   ],
+   [
+    135.0,
+    "ps1",
+    true
+   ],
+   [
+    180,
+    "ps3",
+    false
+   ]
+  ],
+  "pt": [
+   [
+    -130.0,
+    "pt1",
+    false
+   ],
+   [
+    130.0,
+    "pt1",
+    true
+   ],
+   [
+    -165.0,
+    "pt2",
+    true
+   ],
+   [
+    165.0,
+    "pt2",
+    false
+   ]
+  ]
+ },
+ "walk_notes": [
+  "ps1-3 seated on a folding chair (~135, 90, 180): the Faneuil Hall audience from behind",
+  "leaflet (seated, round 3): po 130/160; pr 130/180; pt 130/165 (pr hold / read, po offer, pt take; reaches drawn to image-right, pt2 to image-left: mirror for the other side)"
+ ],
+ "hand": {
+  "ps1": [
+   [
+    233,
+    285
+   ]
+  ],
+  "ps2": [
+   [
+    176,
+    285
+   ]
+  ],
+  "pr1": [
+   [
+    179,
+    151
+   ],
+   [
+    230,
+    166
+   ]
+  ],
+  "po1": [
+   [
+    309,
+    141
+   ]
+  ],
+  "pt1": [
+   [
+    272,
+    206
+   ]
+  ],
+  "po2": [
+   [
+    288,
+    121
+   ]
+  ],
+  "pt2": [
+   [
+    26,
+    226
+   ]
+  ],
+  "pr2": [
+   [
+    21,
+    154
+   ],
+   [
+    181,
+    153
+   ]
+  ]
+ },
+ "chair_x": {
+  "po1": 98.0,
+  "po2": 111.7,
+  "pr1": 98.3,
+  "pr2": 101.7,
+  "ps1": 100.9,
+  "ps2": 87.8,
+  "ps3": 106.7,
+  "pt1": 98.6,
+  "pt2": 203.7
+ },
+ "stand_h": 596
+}

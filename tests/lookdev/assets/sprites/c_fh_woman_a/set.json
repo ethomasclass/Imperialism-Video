@@ -1,0 +1,138 @@
+{
+ "stand": "ps1",
+ "widen": {},
+ "note": "derived from c_nyc_woman_sit by ep3/tools/aud_variants.py: {'body': 'shirt', 'hat': 'straw'}",
+ "poses": {
+  "ps1": "ps1",
+  "ps2": "ps2",
+  "ps3": "ps3",
+  "pr1": "pr1",
+  "po1": "po1",
+  "pt1": "pt1",
+  "seated": "ps"
+ },
+ "faces": {
+  "ps1": "right",
+  "ps2": "right",
+  "ps3": "back",
+  "pr1": "right",
+  "po1": "right",
+  "pt1": "right"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  45,
+  90,
+  135,
+  180
+ ],
+ "missing": [
+  "22.5",
+  "67.5",
+  "112.5",
+  "157.5"
+ ],
+ "pose_bearings": {
+  "po": [
+   [
+    -120.0,
+    "po1",
+    false
+   ],
+   [
+    120.0,
+    "po1",
+    true
+   ]
+  ],
+  "pr": [
+   [
+    -125.0,
+    "pr1",
+    false
+   ],
+   [
+    125.0,
+    "pr1",
+    true
+   ]
+  ],
+  "ps": [
+   [
+    -90.0,
+    "ps2",
+    false
+   ],
+   [
+    90.0,
+    "ps2",
+    true
+   ],
+   [
+    -135.0,
+    "ps1",
+    false
+   ],
+   [
+    135.0,
+    "ps1",
+    true
+   ],
+   [
+    180,
+    "ps3",
+    false
+   ]
+  ],
+  "pt": [
+   [
+    -120.0,
+    "pt1",
+    false
+   ],
+   [
+    120.0,
+    "pt1",
+    true
+   ]
+  ]
+ },
+ "walk_notes": [
+  "ps1-3 seated on a folding chair (~135, 90, 180): the Faneuil Hall audience from behind",
+  "leaflet (seated, round 3): po 120; pr 125; pt 120 (pr hold / read, po offer, pt take; reaches drawn to image-right, pt2 to image-left: mirror for the other side)"
+ ],
+ "hand": {
+  "pr1": [
+   [
+    196,
+    131
+   ],
+   [
+    235,
+    153
+   ]
+  ],
+  "po1": [
+   [
+    305,
+    106
+   ]
+  ],
+  "pt1": [
+   [
+    283,
+    188
+   ]
+  ]
+ },
+ "chair_x": {
+  "po1": 143.2,
+  "pr1": 140.3,
+  "ps1": 141.6,
+  "ps2": 99.8,
+  "ps3": 87.6,
+  "pt1": 141.4
+ },
+ "stand_h": 634
+}

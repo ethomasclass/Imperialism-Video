@@ -1,0 +1,112 @@
+{
+ "stand": "s035",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {},
+ "facing": 3,
+ "bearings": [
+  35.0,
+  90,
+  145.0
+ ],
+ "stand_cells": {
+  "35": "s035",
+  "90": "s090",
+  "145": "s145"
+ },
+ "missing": [
+  "0",
+  "22.5",
+  "67.5",
+  "112.5",
+  "157.5",
+  "180"
+ ],
+ "turn": [
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -145.0,
+   "s145",
+   false
+  ],
+  [
+   145.0,
+   "s145",
+   true
+  ]
+ ],
+ "pose_bearings": {},
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "s035": "right",
+  "s090": "right",
+  "s145": "right",
+  "ea4": "right",
+  "ea5": "right",
+  "ea6": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_notes": [
+  "T2 stands (35 / 90 / 145); round 4 E1 marching profile (rifle at the slope)",
+  "walks ea: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks)"
+ ],
+ "scale_log": {
+  "T2": 1.035,
+  "E1_r4": 1.176,
+  "_default": 1.106
+ },
+ "cell_scale": {
+  "ea1": 1.21864,
+  "ea2": 1.21864,
+  "ea3": 1.21864,
+  "s035": 1.03501,
+  "s090": 1.03501,
+  "s145": 1.03501
+ },
+ "headfix": {
+  "front": "s035",
+  "tgt": 680,
+  "before": 6.87,
+  "k": 1.0,
+  "k_src": {},
+  "after": 6.87,
+  "renorm": 1.0
+ },
+ "height_m": 1.7
+}

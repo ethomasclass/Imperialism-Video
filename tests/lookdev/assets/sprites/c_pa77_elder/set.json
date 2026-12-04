@@ -1,0 +1,124 @@
+{
+ "stand": "s030",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2"
+ },
+ "facing": 3,
+ "bearings": [
+  30.0,
+  90,
+  150.0
+ ],
+ "stand_cells": {
+  "30": "s030",
+  "90": "s090",
+  "150": "s150"
+ },
+ "missing": [
+  "0",
+  "45",
+  "67.5",
+  "112.5",
+  "135",
+  "180"
+ ],
+ "turn": [
+  [
+   -30.0,
+   "s030",
+   false
+  ],
+  [
+   30.0,
+   "s030",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -150.0,
+   "s150",
+   false
+  ],
+  [
+   150.0,
+   "s150",
+   true
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    -45.0,
+    "pa1",
+    false
+   ],
+   [
+    45.0,
+    "pa1",
+    true
+   ],
+   [
+    -90.0,
+    "pa2",
+    false
+   ],
+   [
+    90.0,
+    "pa2",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "pa1": "right",
+  "pa2": "right",
+  "s030": "right",
+  "s090": "right",
+  "s150": "right"
+ },
+ "walk": [
+  "s030"
+ ],
+ "walk_notes": [
+  "pa kneeling with the lantern (45, 90); stands s030 / s090 / s150 = round 4 PL, standing, lantern low in the near hand",
+  "the kneel cells head reads smaller than the PL stands (drawn so; left as is: ch12 uses pa2)",
+  "Flow top-ups: kneel at 0 / 135, a walk"
+ ],
+ "scale_log": {
+  "_default": 1.0
+ },
+ "cell_scale": {
+  "pa1": 0.8313,
+  "pa2": 0.8313,
+  "s030": 0.99707,
+  "s090": 0.99707,
+  "s150": 0.99707
+ },
+ "headfix": {
+  "front": "s030",
+  "tgt": 680,
+  "before": 6.27,
+  "k": 1.0,
+  "k_src": {
+   "PL_r4": 0.9
+  },
+  "after": 6.83,
+  "renorm": {
+   "0.9": 1.01644,
+   "1": 1.0
+  }
+ },
+ "height_m": 1.7
+}

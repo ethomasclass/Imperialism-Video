@@ -1,0 +1,64 @@
+{
+ "stand": "ps1",
+ "widen": {},
+ "note": "Ep 3 round 4 (ep3/tools/seated_addon.py): BT_r4 of c_nyc_gent_sit at 0.728 (seated 0.8 x the gent's standing 596px); a seated-only set like c_fh_gent_*",
+ "poses": {
+  "ps1": "ps1",
+  "ps2": "ps2",
+  "ps3": "ps3",
+  "seated": "ps"
+ },
+ "faces": {
+  "ps3": "back",
+  "ps1": "right",
+  "ps2": "right"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  45,
+  90,
+  135,
+  180
+ ],
+ "missing": [
+  "22.5",
+  "67.5",
+  "112.5",
+  "157.5"
+ ],
+ "pose_bearings": {
+  "ps": [
+   [
+    -90.0,
+    "ps2",
+    false
+   ],
+   [
+    90.0,
+    "ps2",
+    true
+   ],
+   [
+    -120.0,
+    "ps1",
+    false
+   ],
+   [
+    120.0,
+    "ps1",
+    true
+   ],
+   [
+    180,
+    "ps3",
+    false
+   ]
+  ]
+ },
+ "walk_notes": [
+  "seated only: the Faneuil Hall man in a straw boater and cream linen suit, hands on knees, folding chair: ps1 ~120, ps2 90, ps3 180",
+  "no stands or walks (the standing gallery uses nyc_gent); no hand points measured yet"
+ ],
+ "stand_h": 596
+}

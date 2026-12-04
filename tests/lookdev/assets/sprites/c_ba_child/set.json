@@ -1,0 +1,115 @@
+{
+ "stand": "ea1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 440px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4",
+  "seated": "pa"
+ },
+ "facing": 3,
+ "bearings": [],
+ "stand_cells": {},
+ "missing": [
+  "0",
+  "22.5",
+  "45",
+  "67.5",
+  "90",
+  "112.5",
+  "135",
+  "157.5",
+  "180"
+ ],
+ "turn": [],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -35.0,
+    "pa2",
+    false
+   ],
+   [
+    35.0,
+    "pa2",
+    true
+   ],
+   [
+    -140.0,
+    "pa3",
+    false
+   ],
+   [
+    140.0,
+    "pa3",
+    true
+   ],
+   [
+    180,
+    "pa4",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "back",
+  "ea4": "right",
+  "ea5": "right",
+  "ea6": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_notes": [
+  "only a profile walk: no stands (Flow top-up: T1-T3 at least)",
+  "far limbs recoloured from the mannequin grey",
+  "round 5: pa seated by the fire, knees up (0 / 35 / 140 / 180), poses.seated = pa",
+  "walks ea: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks)"
+ ],
+ "scale_log": {
+  "E1": 0.752,
+  "FIRE_r5": 0.959,
+  "_default": 0.855
+ },
+ "cell_scale": {
+  "ea1": 0.75214,
+  "ea2": 0.75214,
+  "ea3": 0.75214,
+  "pa1": 0.65967,
+  "pa2": 0.65967,
+  "pa3": 0.65967,
+  "pa4": 0.65967
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 440
+ },
+ "stand_h": 440,
+ "height_m": 1.1
+}

@@ -1,0 +1,56 @@
+{
+ "stand": "ea1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 440px standing; walk lists in cycle order",
+ "poses": {},
+ "facing": 3,
+ "bearings": [],
+ "stand_cells": {},
+ "missing": [
+  "0",
+  "22.5",
+  "45",
+  "67.5",
+  "90",
+  "112.5",
+  "135",
+  "157.5",
+  "180"
+ ],
+ "turn": [],
+ "pose_bearings": {},
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk_notes": [
+  "only a profile walk: no stands (Flow top-up: T1-T3 at least)",
+  "far limbs recoloured from the mannequin grey"
+ ],
+ "scale_log": {
+  "E1": 0.752,
+  "_default": 0.752
+ },
+ "cell_scale": {
+  "ea1": 0.75214,
+  "ea2": 0.75214,
+  "ea3": 0.75214
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 440
+ },
+ "stand_h": 440,
+ "height_m": 1.1
+}

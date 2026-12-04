@@ -1,0 +1,56 @@
+{
+ "stand": "fa2",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 640px standing; walk lists in cycle order",
+ "poses": {},
+ "facing": 3,
+ "bearings": [],
+ "stand_cells": {},
+ "missing": [
+  "0",
+  "22.5",
+  "45",
+  "67.5",
+  "90",
+  "112.5",
+  "135",
+  "157.5",
+  "180"
+ ],
+ "turn": [],
+ "pose_bearings": {},
+ "faces": {
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back"
+ },
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa2"
+ ],
+ "walk": [
+  "fa2"
+ ],
+ "walk_notes": [
+  "only a walk-away (180): woman + boy in one cell, the boy at her left; no stands, no other walks",
+  "walk back: 3 Flow frames played fa1 fa2 fa3 fa2 (no mirror: the boy would swap sides); legs change only a little",
+  "set.json stand_h is her body height (hair to sole); the bundle stands above it in the cell"
+ ],
+ "scale_log": {
+  "F1_r4": 0.991,
+  "_default": 0.991
+ },
+ "cell_scale": {
+  "fa1": 1.15108,
+  "fa2": 1.15108,
+  "fa3": 1.15108
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 640
+ },
+ "stand_h": 640,
+ "height_m": 1.6
+}

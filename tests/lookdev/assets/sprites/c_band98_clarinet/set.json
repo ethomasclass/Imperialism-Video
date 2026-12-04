@@ -1,0 +1,59 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 681px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   45,
+   "ta2",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   true
+  ],
+  [
+   135,
+   "tb1",
+   false
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "pa1": "front",
+  "ta1": "front",
+  "ta2": "right",
+  "tb1": "left",
+  "tb2": "back"
+ },
+ "facing": 2,
+ "walk": [
+  "ta2"
+ ],
+ "walk_notes": [
+  "playing loop ta1 <> pa1 on twos"
+ ],
+ "scale_log": {
+  "B3": 1.0,
+  "B5": 1.0,
+  "_default": 1.0
+ }
+}

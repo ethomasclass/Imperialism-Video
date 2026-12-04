@@ -1,0 +1,147 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 629px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pc4": "pc4"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "tb3",
+   false
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "right",
+  "pc1": "front",
+  "pc2": "right",
+  "pc3": "right",
+  "pc4": "back",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back",
+  "tb3": "left",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right"
+ },
+ "facing": 2,
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4"
+ ],
+ "walk_notes": [
+  "walk 3/4 front (wa): near leg forward at every contact - legs do NOT alternate (Flow redo: W far-leg contact + passing)",
+  "walk profile (ea): near leg forward at every contact - legs do NOT alternate (Flow redo: E far-leg contact + passing)",
+  "walk 3/4 back (ha): far leg forward at every contact, 3 frames - legs half-alternate (Flow: H near-leg contact)",
+  "walk front (ga3-4) and back (fa3-4): opposite-leg frames made by mirroring; G1 frame 3 and F1 frame 3 dropped (turned)",
+  "turnaround: Flow swapped A1/A2 halves (A1 = backs); tb3 is a true 3/4 front LEFT"
+ ],
+ "scale_log": {
+  "A1": 0.972,
+  "A2": 1.0,
+  "W1k": 1.002,
+  "W2i": 1.05,
+  "E1k": 1.024,
+  "E2i": 1.07,
+  "H1k": 1.035,
+  "H2i": 1.052,
+  "F1": 1.021,
+  "G1": 1.024,
+  "P3": 1.0,
+  "_default": 1.024
+ }
+}

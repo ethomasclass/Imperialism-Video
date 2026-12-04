@@ -1,0 +1,310 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa1n": "pa1n",
+  "pa2": "pa2",
+  "pa2n": "pa2n",
+  "pa3": "pa3",
+  "pa3n": "pa3n",
+  "pa4": "pa4",
+  "pa4n": "pa4n",
+  "pa5": "pa5",
+  "pa5n": "pa5n",
+  "pa6": "pa6",
+  "pa6n": "pa6n"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  35.0,
+  90,
+  125.0,
+  135,
+  160.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "35": "s035",
+  "90": "s090",
+  "125": "s125",
+  "135": "s135",
+  "160": "s160",
+  "180": "s180"
+ },
+ "missing": [
+  "22.5",
+  "67.5",
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -125.0,
+   "s125",
+   false
+  ],
+  [
+   125.0,
+   "s125",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -160.0,
+   "s160",
+   false
+  ],
+  [
+   160.0,
+   "s160",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -22.0,
+    "pa6",
+    false
+   ],
+   [
+    22.0,
+    "pa6",
+    true
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ],
+   [
+    -135.0,
+    "pa4",
+    false
+   ],
+   [
+    135.0,
+    "pa4",
+    true
+   ],
+   [
+    180,
+    "pa5",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "fa5": "back",
+  "fa6": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "pa1": "right",
+  "pa1n": "right",
+  "pa2": "right",
+  "pa2n": "right",
+  "pa3": "right",
+  "pa3n": "right",
+  "pa4": "right",
+  "pa4n": "right",
+  "pa5": "back",
+  "pa5n": "right",
+  "pa6": "right",
+  "pa6n": "right",
+  "s000": "front",
+  "s035": "right",
+  "s090": "right",
+  "s125": "right",
+  "s135": "right",
+  "s160": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4",
+  "fa5",
+  "fa6"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3"
+ ],
+ "walk_notes": [
+  "pa rope pull (pa*n = rope erased above the fists, fists in set.json)",
+  "ga: G1 #1, #3 + mirrors (#2 crouched, dropped); fa4-6 mirrored",
+  "wa / ea / ha: 3 Flow frames (leg_swap cannot split the breeches: far leg barely darker)"
+ ],
+ "scale_log": {
+  "T1": 1.025,
+  "T1b": 1.026,
+  "T2": 1.025,
+  "T3": 1.024,
+  "G1": 1.019,
+  "W1": 1.013,
+  "E1": 1.058,
+  "H1": 1.022,
+  "F1": 0.987,
+  "_default": 1.024
+ },
+ "cell_scale": {
+  "ea1": 1.05837,
+  "ea2": 1.05837,
+  "ea3": 1.05837,
+  "fa1": 0.98694,
+  "fa2": 0.98694,
+  "fa3": 0.98694,
+  "ga1": 1.01873,
+  "ga2": 1.01873,
+  "ha1": 1.02179,
+  "ha2": 1.02179,
+  "ha3": 1.02179,
+  "pa1": 1.0241,
+  "pa2": 1.0241,
+  "pa3": 1.0241,
+  "pa4": 1.0241,
+  "pa5": 1.0241,
+  "pa6": 1.0241,
+  "s000": 1.02487,
+  "s035": 1.02487,
+  "s090": 1.02487,
+  "s125": 1.02487,
+  "s135": 1.0241,
+  "s160": 1.0241,
+  "s180": 1.0241,
+  "wa1": 1.01341,
+  "wa2": 1.01341,
+  "wa3": 1.01341
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 7.29,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.29,
+  "renorm": 1.0
+ },
+ "height_m": 1.7,
+ "fist": {
+  "pa1": [
+   154,
+   48
+  ],
+  "pa2": [
+   271,
+   113
+  ],
+  "pa3": [
+   273,
+   126
+  ],
+  "pa4": [
+   270,
+   103
+  ],
+  "pa5": [
+   115,
+   89
+  ],
+  "pa6": [
+   262,
+   109
+  ]
+ }
+}

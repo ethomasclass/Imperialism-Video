@@ -1,0 +1,107 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 682px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pb3f": "pb3f"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "tb3",
+   false
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "left",
+  "pb1": "front",
+  "pb2": "right",
+  "pb3": "front",
+  "pc1": "front",
+  "pc2": "right",
+  "pc3": "back",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back",
+  "tb3": "left",
+  "pb3f": "front"
+ },
+ "facing": 2,
+ "walk": [
+  "ta2"
+ ],
+ "walk_notes": [
+  "no walks (he stands at the window); pb1 > pb2 > pb3 = the flag raise in 3 steps, then pc* held",
+  "pa4 reading 3/4 back LEFT; pc2/pc3 for the K4 reverse from inside the hall"
+ ],
+ "scale_log": {
+  "A1": 1.0,
+  "A2": 1.0,
+  "P1": 1.001,
+  "P2": 1.001,
+  "_default": 1.001
+ },
+ "flag_rect": {
+  "pb3f": [
+   -87,
+   11,
+   500,
+   275
+  ]
+ },
+ "flag_sun_uv": [
+  0.1298,
+  0.5
+ ],
+ "flag_fist_u": 0.1618
+}

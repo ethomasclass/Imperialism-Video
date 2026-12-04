@@ -1,0 +1,326 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 640px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pd1": "pd1",
+  "pd2": "pd2",
+  "pd3": "pd3",
+  "seated": "pa"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  20.0,
+  30.0,
+  90,
+  145.0,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "20": "s020",
+  "30": "s030",
+  "90": "s090",
+  "145": "s145",
+  "180": "s180"
+ },
+ "missing": [
+  "45",
+  "67.5",
+  "112.5",
+  "157.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -20.0,
+   "s020",
+   false
+  ],
+  [
+   20.0,
+   "s020",
+   true
+  ],
+  [
+   -30.0,
+   "s030",
+   false
+  ],
+  [
+   30.0,
+   "s030",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -145.0,
+   "s145",
+   false
+  ],
+  [
+   145.0,
+   "s145",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -40.0,
+    "pa2",
+    false
+   ],
+   [
+    40.0,
+    "pa2",
+    true
+   ],
+   [
+    -150.0,
+    "pa3",
+    false
+   ],
+   [
+    150.0,
+    "pa3",
+    true
+   ],
+   [
+    180,
+    "pa4",
+    false
+   ]
+  ],
+  "pb": [
+   [
+    -90.0,
+    "pb1",
+    false
+   ],
+   [
+    90.0,
+    "pb1",
+    true
+   ],
+   [
+    -90.0,
+    "pb2",
+    false
+   ],
+   [
+    90.0,
+    "pb2",
+    true
+   ],
+   [
+    -90.0,
+    "pb3",
+    false
+   ],
+   [
+    90.0,
+    "pb3",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    -42.0,
+    "pc1",
+    false
+   ],
+   [
+    42.0,
+    "pc1",
+    true
+   ],
+   [
+    -42.0,
+    "pc2",
+    false
+   ],
+   [
+    42.0,
+    "pc2",
+    true
+   ],
+   [
+    -42.0,
+    "pc3",
+    false
+   ],
+   [
+    42.0,
+    "pc3",
+    true
+   ]
+  ],
+  "pd": [
+   [
+    -90.0,
+    "pd1",
+    false
+   ],
+   [
+    90.0,
+    "pd1",
+    true
+   ],
+   [
+    -90.0,
+    "pd2",
+    false
+   ],
+   [
+    90.0,
+    "pd2",
+    true
+   ],
+   [
+    -90.0,
+    "pd3",
+    false
+   ],
+   [
+    90.0,
+    "pd3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "back",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "right",
+  "pc1": "right",
+  "pc2": "right",
+  "pc3": "right",
+  "pd1": "right",
+  "pd2": "right",
+  "pd3": "right",
+  "s000": "front",
+  "s020": "right",
+  "s030": "right",
+  "s090": "right",
+  "s145": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right",
+  "pb4": "right",
+  "pb5": "right",
+  "pb6": "right",
+  "pc4": "right",
+  "pc5": "right",
+  "pc6": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4"
+ ],
+ "walk_notes": [
+  "stands 0 / 20 / 30 / 90 (round 6 T1 / T2) + 145 / 180 (T3); no 45 / 67.5 / 112.5 / 135",
+  "round 5: pa seated at a fire with the child (0 / 40 / 150 / 180), poses.seated = pa; pb long-skirt walk 90 and pc 3/4 walk ~42 (6-frame p cycles, frames 4-6 repaint the other leg); pd slow walk carrying the sick child at 90 (3 frames)",
+  "walks pb / pc: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks) (far leg drawn barely darker: pb, pc Flow frames get the same shadow far leg)"
+ ],
+ "scale_log": {
+  "T3": 0.973,
+  "T1_r6": 0.9,
+  "T2_r6": 0.924,
+  "E1c": 1.006,
+  "W1b": 0.944,
+  "FIRE_r5": 1.293,
+  "W90_r5": 0.933,
+  "W45_r5": 1.009,
+  "SICK_r5": 1.017,
+  "_default": 0.973
+ },
+ "cell_scale": {
+  "ea1": 1.00629,
+  "ea2": 1.00629,
+  "ea3": 1.00629,
+  "pa1": 1.0,
+  "pa2": 1.0,
+  "pa3": 1.0,
+  "pa4": 1.0,
+  "pb1": 0.93294,
+  "pb2": 0.93294,
+  "pb3": 0.93294,
+  "pc1": 1.00946,
+  "pc2": 1.00946,
+  "pc3": 1.00946,
+  "pd1": 1.01749,
+  "pd2": 1.01749,
+  "pd3": 1.01749,
+  "s000": 0.90014,
+  "s020": 0.90014,
+  "s030": 0.90014,
+  "s090": 0.92352,
+  "s145": 0.97264,
+  "s180": 0.97264,
+  "wa1": 1.06312,
+  "wa2": 1.06312,
+  "wa3": 1.06312,
+  "wa4": 1.06312
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 640,
+  "before": 7.36,
+  "k": 0.81,
+  "k_src": {},
+  "after": 9.03,
+  "renorm": 1.02811
+ },
+ "height_m": 1.6
+}

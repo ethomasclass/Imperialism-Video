@@ -1,0 +1,155 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 690px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "tb3",
+   false
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "ea2": "right",
+  "ea3": "right",
+  "ea4": "right",
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "fa4": "back",
+  "fa5": "back",
+  "fa6": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ha3": "right",
+  "ha4": "right",
+  "ha5": "right",
+  "pa1": "back",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "back",
+  "pb2": "right",
+  "pb3": "right",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back",
+  "tb3": "left",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "ea1": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "ha1": "right",
+  "ha2": "right",
+  "ha6": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right"
+ },
+ "facing": 2,
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa4",
+  "fa5",
+  "fa6"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3",
+  "ha4",
+  "ha5",
+  "ha6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "walks ea / wa / ha: 6 frames each, 3 from Flow + 3 by leg_swap (far leg drawn darker in every frame)",
+  "walk back (fa4-6): F1 mirrored; walk front (ga): G1 #1/#3 turned 3/4 either way, ga4 = mirror(G1 #2)"
+ ],
+ "scale_log": {
+  "A1": 0.998,
+  "A2": 1.002,
+  "E1k": 1.012,
+  "E2i": 1.004,
+  "W1k": 1.012,
+  "W2i": 1.002,
+  "H1k": 1.004,
+  "H2i": 1.004,
+  "F1": 1.007,
+  "G1": 0.996,
+  "P1": 1.001,
+  "P2": 1.002,
+  "_default": 1.003
+ }
+}

@@ -13,3 +13,6 @@ renders_cut/
 
 # Ep 2 test and motion renders (1.7 GB) live on disk / the USB SSD, not in git (Nov 29, 2026)
 tests/ep2_preview/
+
+# Ep 3 test and motion renders live on disk / the USB SSD, not in git (Nov 29, 2026)
+tests/ep3_preview/

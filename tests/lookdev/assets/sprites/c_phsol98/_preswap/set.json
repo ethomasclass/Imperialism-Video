@@ -1,0 +1,118 @@
+{
+ "stand": "s020",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {},
+ "facing": 3,
+ "bearings": [
+  20.0,
+  150.0,
+  180
+ ],
+ "stand_cells": {
+  "20": "s020",
+  "150": "s150",
+  "180": "s180"
+ },
+ "missing": [
+  "0",
+  "45",
+  "67.5",
+  "90",
+  "112.5",
+  "135"
+ ],
+ "turn": [
+  [
+   -20.0,
+   "s020",
+   false
+  ],
+  [
+   20.0,
+   "s020",
+   true
+  ],
+  [
+   -150.0,
+   "s150",
+   false
+  ],
+  [
+   150.0,
+   "s150",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {},
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "s020": "right",
+  "s150": "right",
+  "s180": "back"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3",
+  "ha4",
+  "ha5",
+  "ha6"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_notes": [
+  "no T1-T3 yet: stands are the rifle-at-rest P1b figures (150, 180, 20)",
+  "walks ea / ha: 3 Flow + 3 leg_swap (profile phsol98: white trousers + bare shins, waist_min 0.5)"
+ ],
+ "scale_log": {
+  "E1": 1.062,
+  "H1": 1.058,
+  "_default": 1.06
+ },
+ "cell_scale": {
+  "ea1": 1.0625,
+  "ea2": 1.0625,
+  "ea3": 1.0625,
+  "ha1": 1.05754,
+  "ha2": 1.05754,
+  "ha3": 1.05754,
+  "s020": 1.06002,
+  "s150": 1.06002,
+  "s180": 1.06002
+ },
+ "headfix": {
+  "front": "s020",
+  "tgt": 680,
+  "before": 6.02,
+  "k": 0.865,
+  "k_src": {},
+  "after": 6.99,
+  "renorm": 1.02363
+ },
+ "height_m": 1.7
+}

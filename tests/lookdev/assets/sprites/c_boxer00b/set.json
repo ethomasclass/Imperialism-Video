@@ -1,0 +1,67 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {},
+ "facing": 3,
+ "bearings": [
+  0
+ ],
+ "stand_cells": {
+  "0": "s000"
+ },
+ "missing": [
+  "22.5",
+  "45",
+  "67.5",
+  "90",
+  "112.5",
+  "135",
+  "157.5",
+  "180"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ]
+ ],
+ "pose_bearings": {},
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "s000": "front"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2"
+ ],
+ "walk": [
+  "ea1",
+  "ea2"
+ ],
+ "walk_notes": [
+  "one stand (0); ea a 2-frame profile walk, sword on the shoulder, legs nearly the same in both: use as a still or far off",
+  "ea2 trousers recoloured to the near-black of ea1"
+ ],
+ "scale_log": {
+  "A1": 1.024,
+  "_default": 1.024
+ },
+ "cell_scale": {
+  "ea1": 1.03187,
+  "ea2": 1.03187,
+  "s000": 1.03187
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 7.77,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.77,
+  "renorm": 1.0
+ },
+ "height_m": 1.68
+}

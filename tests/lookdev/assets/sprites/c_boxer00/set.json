@@ -1,0 +1,155 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 680px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  25.0,
+  90
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "25": "s025",
+  "90": "s090"
+ },
+ "missing": [
+  "45",
+  "67.5",
+  "112.5",
+  "135",
+  "157.5",
+  "180"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -25.0,
+   "s025",
+   false
+  ],
+  [
+   25.0,
+   "s025",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    -30.0,
+    "pa1",
+    false
+   ],
+   [
+    30.0,
+    "pa1",
+    true
+   ],
+   [
+    -80.0,
+    "pa2",
+    false
+   ],
+   [
+    80.0,
+    "pa2",
+    true
+   ],
+   [
+    -80.0,
+    "pa3",
+    false
+   ],
+   [
+    80.0,
+    "pa3",
+    true
+   ],
+   [
+    -90.0,
+    "pa4",
+    false
+   ],
+   [
+    90.0,
+    "pa4",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "right",
+  "s000": "front",
+  "s025": "right",
+  "s090": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk_notes": [
+  "stands 0 / 25 / 90 only (A1); ea profile march, one half-cycle (contact, down, passing) looped: no opposite-leg frames",
+  "pa drill poses in drill order: pa1 horse stance (~30, head in profile), pa2 lunge thrust, pa3 spear raised, pa4 knee raised (90)",
+  "P1 f2 rejected; P1 cut from a hand-cleaned copy (f1 spear tip ran into f2)"
+ ],
+ "scale_log": {
+  "A1": 0.99,
+  "E1": 0.996,
+  "_default": 0.993
+ },
+ "cell_scale": {
+  "ea1": 1.02564,
+  "ea2": 1.02564,
+  "ea3": 1.02564,
+  "pa1": 1.02564,
+  "pa2": 1.02564,
+  "pa3": 1.02564,
+  "pa4": 1.02564,
+  "s000": 1.02564,
+  "s025": 1.02564,
+  "s090": 1.02564
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 680,
+  "before": 7.99,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.99,
+  "renorm": 1.0
+ },
+ "height_m": 1.7
+}

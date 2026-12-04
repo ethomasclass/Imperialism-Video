@@ -1,0 +1,86 @@
+{
+ "stand": "ta1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 673px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pa4": "pa4",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pb4": "pb4"
+ },
+ "turn": [
+  [
+   0,
+   "ta1",
+   false
+  ],
+  [
+   -45,
+   "ta2",
+   false
+  ],
+  [
+   -90,
+   "ta3",
+   false
+  ],
+  [
+   90,
+   "ta3",
+   true
+  ],
+  [
+   45,
+   "ta2",
+   true
+  ],
+  [
+   -135,
+   "tb1",
+   false
+  ],
+  [
+   135,
+   "tb1",
+   true
+  ],
+  [
+   180,
+   "tb2",
+   false
+  ]
+ ],
+ "faces": {
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pa4": "back",
+  "pb1": "front",
+  "pb2": "right",
+  "pb3": "back",
+  "pb4": "right",
+  "ta1": "front",
+  "ta2": "right",
+  "ta3": "right",
+  "tb1": "right",
+  "tb2": "back"
+ },
+ "facing": 2,
+ "walk": [
+  "ta2"
+ ],
+ "walk_notes": [
+  "no walks; ta1 / tb2 from the concept sheet ph98_C",
+  "pa* waving a handkerchief, pb1 applauding, pb2 hand on heart"
+ ],
+ "scale_log": {
+  "A1": 1.0,
+  "C": 1.006,
+  "P2": 1.003,
+  "_default": 1.003
+ }
+}
