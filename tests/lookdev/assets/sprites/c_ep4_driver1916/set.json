@@ -1,0 +1,77 @@
+{
+ "stand": "pa1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 760px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    -90.0,
+    "pa2",
+    false
+   ],
+   [
+    90.0,
+    "pa2",
+    true
+   ],
+   [
+    -120.0,
+    "pa1",
+    false
+   ],
+   [
+    120.0,
+    "pa1",
+    true
+   ],
+   [
+    180,
+    "pa3",
+    false
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "seated: 760 px = 1.36 m seat-to-cap plus legs; no stand cell; wheel and seat not drawn"
+ ],
+ "scale_log": {
+  "D_P1": 0.61,
+  "_default": 0.61
+ },
+ "cell_scale": {
+  "pa1": 0.61044,
+  "pa2": 0.61044,
+  "pa3": 0.61044
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 760,
+  "before": 0.0,
+  "k": 1.0,
+  "k_src": {},
+  "after": 0.0,
+  "renorm": 1.0
+ },
+ "stand_h": 760,
+ "height_m": 1.36,
+ "anchor": {
+  "pa1": 125.3,
+  "pa2": 85.6,
+  "pa3": 133.2
+ }
+}

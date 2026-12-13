@@ -1,0 +1,494 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pd1": "pd1",
+  "pd2": "pd2",
+  "pd3": "pd3",
+  "pe1": "pe1",
+  "pe2": "pe2",
+  "pe3": "pe3",
+  "pf1": "pf1",
+  "pf2": "pf2",
+  "pf3": "pf3",
+  "pg1": "pg1",
+  "pg2": "pg2",
+  "pg3": "pg3",
+  "seated": "pa"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  22.5,
+  45,
+  67.5,
+  90,
+  112.5,
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "22.5": "s022",
+  "45": "s045",
+  "67.5": "s067",
+  "90": "s090",
+  "112.5": "s112",
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -22.5,
+   "s022",
+   false
+  ],
+  [
+   22.5,
+   "s022",
+   true
+  ],
+  [
+   -45,
+   "s045",
+   false
+  ],
+  [
+   45,
+   "s045",
+   true
+  ],
+  [
+   -67.5,
+   "s067",
+   false
+  ],
+  [
+   67.5,
+   "s067",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -112.5,
+   "s112",
+   false
+  ],
+  [
+   112.5,
+   "s112",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pb": [
+   [
+    0,
+    "pb1",
+    false
+   ],
+   [
+    -45.0,
+    "pb2",
+    false
+   ],
+   [
+    45.0,
+    "pb2",
+    true
+   ],
+   [
+    -90.0,
+    "pb3",
+    false
+   ],
+   [
+    90.0,
+    "pb3",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    0,
+    "pc1",
+    false
+   ],
+   [
+    -45.0,
+    "pc2",
+    false
+   ],
+   [
+    45.0,
+    "pc2",
+    true
+   ],
+   [
+    -90.0,
+    "pc3",
+    false
+   ],
+   [
+    90.0,
+    "pc3",
+    true
+   ]
+  ],
+  "pd": [
+   [
+    0,
+    "pd1",
+    false
+   ],
+   [
+    -45.0,
+    "pd2",
+    false
+   ],
+   [
+    45.0,
+    "pd2",
+    true
+   ],
+   [
+    -90.0,
+    "pd3",
+    false
+   ],
+   [
+    90.0,
+    "pd3",
+    true
+   ]
+  ],
+  "pe": [
+   [
+    -110.0,
+    "pe2",
+    false
+   ],
+   [
+    110.0,
+    "pe2",
+    true
+   ],
+   [
+    -135.0,
+    "pe1",
+    false
+   ],
+   [
+    135.0,
+    "pe1",
+    true
+   ],
+   [
+    180,
+    "pe3",
+    false
+   ]
+  ],
+  "pf": [
+   [
+    -110.0,
+    "pf2",
+    false
+   ],
+   [
+    110.0,
+    "pf2",
+    true
+   ],
+   [
+    -135.0,
+    "pf1",
+    false
+   ],
+   [
+    135.0,
+    "pf1",
+    true
+   ],
+   [
+    180,
+    "pf3",
+    false
+   ]
+  ],
+  "pg": [
+   [
+    0,
+    "pg1",
+    false
+   ],
+   [
+    -45.0,
+    "pg2",
+    false
+   ],
+   [
+    45.0,
+    "pg2",
+    true
+   ],
+   [
+    -90.0,
+    "pg3",
+    false
+   ],
+   [
+    90.0,
+    "pg3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ga5": "front",
+  "ga6": "front",
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "front",
+  "pb2": "right",
+  "pb3": "right",
+  "pc1": "front",
+  "pc2": "right",
+  "pc3": "right",
+  "pd1": "front",
+  "pd2": "right",
+  "pd3": "right",
+  "pe1": "right",
+  "pe2": "right",
+  "pe3": "back",
+  "pf1": "right",
+  "pf2": "right",
+  "pf3": "back",
+  "pg1": "front",
+  "pg2": "right",
+  "pg3": "right",
+  "s000": "front",
+  "s022": "right",
+  "s045": "right",
+  "s067": "right",
+  "s090": "right",
+  "s112": "right",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right"
+ },
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4",
+  "ga5",
+  "ga6"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "man A, frock coat. Seated cells (pa pb pe pf) have no chair drawn: the scene puts a 3D chair in front",
+  "pa2: a tiny pen drawn at 45 (not painted out yet)",
+  "wa: 3 Flow + 3 leg_guide; ga4-6 mirrored",
+  "walks wa: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks) (far leg drawn barely darker: wa Flow frames get the same shadow far leg)"
+ ],
+ "scale_log": {
+  "T1": 0.749,
+  "T2": 0.755,
+  "T3": 0.752,
+  "G1": 0.766,
+  "W1": 0.759,
+  "P4": 0.748,
+  "P8": 0.748,
+  "_default": 0.752
+ },
+ "cell_scale": {
+  "ga1": 0.76616,
+  "ga2": 0.76616,
+  "ga3": 0.76616,
+  "pa1": 0.75235,
+  "pa2": 0.75235,
+  "pa3": 0.75235,
+  "pb1": 0.75235,
+  "pb2": 0.75235,
+  "pb3": 0.75235,
+  "pc1": 0.75235,
+  "pc2": 0.75235,
+  "pc3": 0.75235,
+  "pd1": 0.74766,
+  "pd2": 0.74766,
+  "pd3": 0.74766,
+  "pe1": 0.75235,
+  "pe2": 0.75235,
+  "pe3": 0.75235,
+  "pf1": 0.75235,
+  "pf2": 0.75235,
+  "pf3": 0.75235,
+  "pg1": 0.74825,
+  "pg2": 0.74825,
+  "pg3": 0.74825,
+  "s000": 0.74883,
+  "s022": 0.74883,
+  "s045": 0.74883,
+  "s067": 0.75531,
+  "s090": 0.75531,
+  "s112": 0.75531,
+  "s135": 0.75235,
+  "s157": 0.75235,
+  "s180": 0.75235,
+  "wa1": 0.75949,
+  "wa2": 0.75949,
+  "wa3": 0.75949
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 960,
+  "before": 7.85,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.85,
+  "renorm": 1.0
+ },
+ "height_m": 1.71,
+ "anchor": {
+  "ga1": 157.2,
+  "ga2": 161.7,
+  "ga3": 160.4,
+  "ga4": 159.8,
+  "ga5": 163.3,
+  "ga6": 164.6,
+  "pa1": 178.4,
+  "pa2": 142.4,
+  "pa3": 125.5,
+  "pb1": 186.4,
+  "pb2": 153.1,
+  "pb3": 125.4,
+  "pc1": 163.6,
+  "pc2": 148.3,
+  "pc3": 158.7,
+  "pd1": 145.1,
+  "pd2": 130.1,
+  "pd3": 128.8,
+  "pe1": 154.8,
+  "pe2": 111.1,
+  "pe3": 163.0,
+  "pf1": 147.9,
+  "pf2": 138.5,
+  "pf3": 178.7,
+  "pg1": 239.1,
+  "pg2": 176.2,
+  "pg3": 125.3,
+  "s000": 153.6,
+  "s022": 142.1,
+  "s045": 140.8,
+  "s067": 138.2,
+  "s090": 100.1,
+  "s112": 141.2,
+  "s135": 146.5,
+  "s157": 146.2,
+  "s180": 164.3,
+  "wa1": 181.9,
+  "wa2": 141.2,
+  "wa3": 139.2,
+  "wa4": 181.9,
+  "wa5": 141.2,
+  "wa6": 139.2
+ }
+}

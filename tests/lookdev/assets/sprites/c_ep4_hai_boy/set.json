@@ -1,0 +1,73 @@
+{
+ "stand": "pa1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    -150.0,
+    "pa3",
+    false
+   ],
+   [
+    150.0,
+    "pa3",
+    true
+   ],
+   [
+    -165.0,
+    "pa2",
+    false
+   ],
+   [
+    165.0,
+    "pa2",
+    true
+   ],
+   [
+    180,
+    "pa1",
+    false
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "boy from behind; pa1 -> pa2 -> pa3 = his head turning to his right"
+ ],
+ "scale_log": {
+  "P1": 0.79,
+  "P2": 0.939,
+  "_default": 0.865
+ },
+ "cell_scale": {
+  "pa1": 0.93933,
+  "pa2": 0.7898,
+  "pa3": 0.7898
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960
+ },
+ "stand_h": 960,
+ "height_m": 1.32,
+ "anchor": {
+  "pa1": 161.0,
+  "pa2": 150.7,
+  "pa3": 121.6
+ }
+}

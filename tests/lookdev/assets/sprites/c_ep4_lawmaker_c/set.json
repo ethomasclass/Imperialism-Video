@@ -1,0 +1,334 @@
+{
+ "stand": "s020",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pe1": "pe1",
+  "pe2": "pe2",
+  "pe3": "pe3",
+  "pf1": "pf1",
+  "pf2": "pf2",
+  "pf3": "pf3"
+ },
+ "facing": 3,
+ "bearings": [
+  20.0,
+  35.0,
+  40.0,
+  67.5,
+  90,
+  112.5,
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "20": "s020",
+  "35": "s035",
+  "40": "s040",
+  "67.5": "s067",
+  "90": "s090",
+  "112.5": "s112",
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [
+  "0"
+ ],
+ "turn": [
+  [
+   -20.0,
+   "s020",
+   false
+  ],
+  [
+   20.0,
+   "s020",
+   true
+  ],
+  [
+   -35.0,
+   "s035",
+   false
+  ],
+  [
+   35.0,
+   "s035",
+   true
+  ],
+  [
+   -40.0,
+   "s040",
+   false
+  ],
+  [
+   40.0,
+   "s040",
+   true
+  ],
+  [
+   -67.5,
+   "s067",
+   false
+  ],
+  [
+   67.5,
+   "s067",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -112.5,
+   "s112",
+   false
+  ],
+  [
+   112.5,
+   "s112",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    0,
+    "pc1",
+    false
+   ],
+   [
+    -45.0,
+    "pc2",
+    false
+   ],
+   [
+    45.0,
+    "pc2",
+    true
+   ],
+   [
+    -90.0,
+    "pc3",
+    false
+   ],
+   [
+    90.0,
+    "pc3",
+    true
+   ]
+  ],
+  "pe": [
+   [
+    -110.0,
+    "pe2",
+    false
+   ],
+   [
+    110.0,
+    "pe2",
+    true
+   ],
+   [
+    -135.0,
+    "pe1",
+    false
+   ],
+   [
+    135.0,
+    "pe1",
+    true
+   ],
+   [
+    180,
+    "pe3",
+    false
+   ]
+  ],
+  "pf": [
+   [
+    -110.0,
+    "pf2",
+    false
+   ],
+   [
+    110.0,
+    "pf2",
+    true
+   ],
+   [
+    -135.0,
+    "pf1",
+    false
+   ],
+   [
+    135.0,
+    "pf1",
+    true
+   ],
+   [
+    180,
+    "pf3",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pc1": "front",
+  "pc2": "right",
+  "pc3": "right",
+  "pe1": "right",
+  "pe2": "right",
+  "pe3": "back",
+  "pf1": "right",
+  "pf2": "right",
+  "pf3": "back",
+  "s020": "right",
+  "s035": "right",
+  "s040": "right",
+  "s067": "right",
+  "s090": "right",
+  "s112": "right",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back"
+ },
+ "walk": [
+  "s020"
+ ],
+ "walk_notes": [
+  "man C (black frock coat, grey beard, striped trousers); Flow note said ~6.0-6.5 heads; head_fix measure (s020) 7.4-7.8 vs man A 7.85: heads scaled to match A (k 0.94-0.97)",
+  "seated cells have no chair drawn; no walks (seated / rising / standing only)"
+ ],
+ "scale_log": {
+  "T1": 0.748,
+  "T2": 0.753,
+  "T3": 0.752,
+  "_default": 0.752
+ },
+ "cell_scale": {
+  "pa1": 0.75176,
+  "pa2": 0.75176,
+  "pa3": 0.75176,
+  "pc1": 0.75176,
+  "pc2": 0.75176,
+  "pc3": 0.75176,
+  "pe1": 0.75176,
+  "pe2": 0.75176,
+  "pe3": 0.75176,
+  "pf1": 0.75176,
+  "pf2": 0.75176,
+  "pf3": 0.75176,
+  "s020": 0.74766,
+  "s035": 0.74766,
+  "s040": 0.74766,
+  "s067": 0.75294,
+  "s090": 0.75294,
+  "s112": 0.75294,
+  "s135": 0.75176,
+  "s157": 0.75176,
+  "s180": 0.75176
+ },
+ "headfix": {
+  "front": "s020",
+  "tgt": 960,
+  "before": 7.78,
+  "k": 0.97,
+  "k_src": {},
+  "after": 8.47,
+  "renorm": 1.00418
+ },
+ "height_m": 1.71,
+ "anchor": {
+  "pa1": 182.3,
+  "pa2": 147.5,
+  "pa3": 127.8,
+  "pc1": 167.7,
+  "pc2": 153.2,
+  "pc3": 163.6,
+  "pe1": 162.3,
+  "pe2": 123.8,
+  "pe3": 168.9,
+  "pf1": 152.4,
+  "pf2": 142.4,
+  "pf3": 187.2,
+  "s020": 160.3,
+  "s035": 152.1,
+  "s040": 151.8,
+  "s067": 152.0,
+  "s090": 116.8,
+  "s112": 150.6,
+  "s135": 154.7,
+  "s157": 154.3,
+  "s180": 175.3
+ }
+}

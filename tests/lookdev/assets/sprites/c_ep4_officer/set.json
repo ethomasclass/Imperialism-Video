@@ -1,0 +1,307 @@
+{
+ "stand": "s135",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3"
+ },
+ "facing": 3,
+ "bearings": [
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [
+  "0",
+  "22.5",
+  "45",
+  "67.5",
+  "90",
+  "112.5"
+ ],
+ "turn": [
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    -135.0,
+    "pa1",
+    false
+   ],
+   [
+    135.0,
+    "pa1",
+    true
+   ],
+   [
+    -157.5,
+    "pa2",
+    false
+   ],
+   [
+    157.5,
+    "pa2",
+    true
+   ],
+   [
+    180,
+    "pa3",
+    false
+   ]
+  ],
+  "pb": [
+   [
+    -135.0,
+    "pb1",
+    false
+   ],
+   [
+    135.0,
+    "pb1",
+    true
+   ],
+   [
+    -157.5,
+    "pb2",
+    false
+   ],
+   [
+    157.5,
+    "pb2",
+    true
+   ],
+   [
+    180,
+    "pb3",
+    false
+   ]
+  ],
+  "pc": [
+   [
+    -135.0,
+    "pc1",
+    false
+   ],
+   [
+    135.0,
+    "pc1",
+    true
+   ],
+   [
+    -157.5,
+    "pc2",
+    false
+   ],
+   [
+    157.5,
+    "pc2",
+    true
+   ],
+   [
+    180,
+    "pc3",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "back",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "back",
+  "pc1": "right",
+  "pc2": "right",
+  "pc3": "back",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back"
+ },
+ "walk_away": [
+  "fa3",
+  "fa2",
+  "fa3m",
+  "fa2m"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3",
+  "ha2"
+ ],
+ "walk": null,
+ "walk_notes": [
+  "back views only (Butler): T3 135/157/180, F1g, H1g, P1-P3 (all 135-180)",
+  "walk_away 1-2-3-2 (F1g frames 1 and 3 are opposite contacts; mirroring would move the grip hand)",
+  "walk_away34 1-2-3-2: leg_guide tried (q_back) and rejected: blotchy trouser recolour, the grip hand turned dark"
+ ],
+ "scale_log": {
+  "T3": 0.706,
+  "F1g": 0.707,
+  "H1g": 0.706,
+  "P1": 0.705,
+  "P2": 0.706,
+  "P3": 0.706,
+  "_default": 0.706
+ },
+ "cell_scale": {
+  "fa1": 0.70744,
+  "fa2": 0.70744,
+  "fa3": 0.70744,
+  "ha1": 0.70588,
+  "ha2": 0.70588,
+  "ha3": 0.70588,
+  "pa1": 0.70536,
+  "pa2": 0.70536,
+  "pa3": 0.70536,
+  "pb1": 0.7064,
+  "pb2": 0.7064,
+  "pb3": 0.7064,
+  "pc1": 0.70588,
+  "pc2": 0.70588,
+  "pc3": 0.70588,
+  "s135": 0.70588,
+  "s157": 0.70588,
+  "s180": 0.70588
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960
+ },
+ "height_m": 1.7,
+ "hand": {
+  "fa1": [
+   [
+    313,
+    549
+   ]
+  ],
+  "fa2": [
+   [
+    305,
+    527
+   ]
+  ],
+  "fa3": [
+   [
+    304,
+    542
+   ]
+  ],
+  "ha1": [
+   [
+    325,
+    550
+   ]
+  ],
+  "ha2": [
+   [
+    330,
+    540
+   ]
+  ],
+  "ha3": [
+   [
+    319,
+    540
+   ]
+  ],
+  "pa1": [
+   [
+    302,
+    548
+   ]
+  ],
+  "pa2": [
+   [
+    297,
+    541
+   ]
+  ],
+  "pa3": [
+   [
+    304,
+    541
+   ]
+  ],
+  "fa2m": [
+   [
+    305,
+    527
+   ]
+  ],
+  "fa3m": [
+   [
+    304,
+    542
+   ]
+  ]
+ },
+ "anchor": {
+  "fa1": 158.9,
+  "fa2": 155.8,
+  "fa2m": 155.8,
+  "fa3": 161.6,
+  "fa3m": 161.6,
+  "ha1": 168.3,
+  "ha2": 169.6,
+  "ha3": 168.3,
+  "pa1": 146.6,
+  "pa2": 150.9,
+  "pa3": 161.4,
+  "pb1": 150.0,
+  "pb2": 153.8,
+  "pb3": 163.7,
+  "pc1": 190.9,
+  "pc2": 187.6,
+  "pc3": 187.6,
+  "s135": 146.7,
+  "s157": 151.6,
+  "s180": 161.3
+ }
+}

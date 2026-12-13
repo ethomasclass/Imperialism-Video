@@ -1,0 +1,105 @@
+{
+ "stand": "pa2",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -60.0,
+    "pa2",
+    false
+   ],
+   [
+    60.0,
+    "pa2",
+    true
+   ],
+   [
+    -75.0,
+    "pa3",
+    false
+   ],
+   [
+    75.0,
+    "pa3",
+    true
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "US Navy sailor in whites at the halyard (P1 only, no stand)",
+  "no rope drawn: 3D halyard from the fist"
+ ],
+ "scale_log": {
+  "P1": 0.872,
+  "_default": 0.872
+ },
+ "cell_scale": {
+  "pa1": 0.87233,
+  "pa2": 0.87233,
+  "pa3": 0.87233
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960
+ },
+ "stand_h": 960,
+ "height_m": 1.76,
+ "anchor": {
+  "pa1": 132.8,
+  "pa2": 227.3,
+  "pa3": 220.2
+ },
+ "fist": {
+  "pa1": [
+   [
+    105.2,
+    23.5
+   ],
+   [
+    189.5,
+    157.1
+   ]
+  ],
+  "pa2": [
+   [
+    319.1,
+    29.9
+   ],
+   [
+    423.6,
+    271.1
+   ]
+  ],
+  "pa3": [
+   [
+    395.6,
+    240.4
+   ],
+   [
+    411.9,
+    327.7
+   ]
+  ]
+ }
+}

@@ -27,3 +27,9 @@ and push. Claude pulls them into the episode, composites the transitions and ass
 ## Shot list
 `render/shots.json`. Shots marked `"untested": true` haven't rendered a frame in the cloud tests yet; they get checked
 there before the whole list is run.
+
+## Ep 4 ("America's Backyard", the series finale)
+The Ep 4 sets live in `ep4/blender/` with their runners in `ep4/tools/`. They are not in `render/shots.json` and the
+double-click launchers do not render them: each set has its own preview runner and a resumable `<set>_final.sh`, and
+`ep4/tools/finals_all.sh` runs them all, one Blender at a time through `C:\15minhistory_renders\ep4\BLENDER.lock`.
+Outputs go to `C:\15minhistory_renders\ep4\` (never into this repo). The map of every file is `ep4/README.md`.

@@ -1,0 +1,283 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3",
+  "fa1": "pb1",
+  "fb1": "pb3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  22.5,
+  45,
+  90,
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "22.5": "s022",
+  "45": "s045",
+  "90": "s090",
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [
+  "67.5",
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -22.5,
+   "s022",
+   false
+  ],
+  [
+   22.5,
+   "s022",
+   true
+  ],
+  [
+   -45,
+   "s045",
+   false
+  ],
+  [
+   45,
+   "s045",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pb": [
+   [
+    0,
+    "pb1",
+    false
+   ],
+   [
+    -30.0,
+    "pb2",
+    false
+   ],
+   [
+    30.0,
+    "pb2",
+    true
+   ],
+   [
+    -165.0,
+    "pb3",
+    false
+   ],
+   [
+    165.0,
+    "pb3",
+    true
+   ]
+  ]
+ },
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right",
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "front",
+  "pb2": "right",
+  "pb3": "right",
+  "s000": "front",
+  "s022": "right",
+  "s045": "right",
+  "s090": "right",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back",
+  "ea4": "right",
+  "ea5": "right",
+  "ea6": "right",
+  "fa1": "front",
+  "fb1": "right"
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3",
+  "ea4",
+  "ea5",
+  "ea6"
+ ],
+ "walk_notes": [
+  "conscript, barefoot, pale drill; ea: 3 Flow + 3 leg_guide (white jacket)",
+  "walks ea: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks)"
+ ],
+ "scale_log": {
+  "T1": 0.691,
+  "T2": 0.716,
+  "T3": 0.73,
+  "E1": 0.72,
+  "P2": 0.695,
+  "_default": 0.716
+ },
+ "cell_scale": {
+  "ea1": 0.71964,
+  "ea2": 0.71964,
+  "ea3": 0.71964,
+  "pa1": 0.71642,
+  "pa2": 0.71642,
+  "pa3": 0.71642,
+  "pb1": 0.6954,
+  "pb2": 0.6954,
+  "pb3": 0.6954,
+  "s000": 0.69114,
+  "s022": 0.69114,
+  "s045": 0.69114,
+  "s090": 0.71642,
+  "s135": 0.71642,
+  "s157": 0.72976,
+  "s180": 0.72976,
+  "fa1": 0.6954,
+  "fb1": 0.6954
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 960,
+  "before": 6.83,
+  "k": 1.0,
+  "k_src": {},
+  "after": 6.83,
+  "renorm": 1.0
+ },
+ "height_m": 1.67,
+ "anchor": {
+  "ea1": 261.8,
+  "ea2": 301.2,
+  "ea3": 267.9,
+  "ea4": 261.8,
+  "ea5": 301.2,
+  "ea6": 267.9,
+  "pa1": 291.9,
+  "pa2": 221.0,
+  "pa3": 200.5,
+  "pb1": 153.2,
+  "pb2": 163.6,
+  "pb3": 158.1,
+  "s000": 149.1,
+  "s022": 158.1,
+  "s045": 158.4,
+  "s090": 94.0,
+  "s135": 154.5,
+  "s157": 154.5,
+  "s180": 153.1,
+  "fa1": 153.2,
+  "fb1": 158.1
+ },
+ "body_px": {
+  "ea1": 959,
+  "ea2": 966,
+  "ea3": 960,
+  "ea4": 959,
+  "ea5": 966,
+  "ea6": 960,
+  "pa1": 1174,
+  "pa2": 1197,
+  "pa3": 1134,
+  "pb1": 962,
+  "pb2": 965,
+  "pb3": 957,
+  "s000": 956,
+  "s022": 960,
+  "s045": 960,
+  "s090": 967,
+  "s135": 952,
+  "s157": 960,
+  "s180": 960,
+  "fa1": 962,
+  "fb1": 957
+ }
+}

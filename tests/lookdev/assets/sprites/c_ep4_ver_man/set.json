@@ -1,0 +1,44 @@
+{
+ "stand": "pa1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    180,
+    "pa1",
+    false
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "one standing townsperson, one view"
+ ],
+ "scale_log": {
+  "P1": 0.763,
+  "_default": 0.763
+ },
+ "cell_scale": {
+  "pa1": 0.76312
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960
+ },
+ "stand_h": 960,
+ "height_m": 1.68,
+ "anchor": {
+  "pa1": 166.5
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  22.5,
+  45,
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "22.5": "s022",
+  "45": "s045",
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [
+  "67.5",
+  "90",
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -22.5,
+   "s022",
+   false
+  ],
+  [
+   22.5,
+   "s022",
+   true
+  ],
+  [
+   -45,
+   "s045",
+   false
+  ],
+  [
+   45,
+   "s045",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    -150.0,
+    "pa1",
+    false
+   ],
+   [
+    150.0,
+    "pa1",
+    true
+   ],
+   [
+    -165.0,
+    "pa3",
+    false
+   ],
+   [
+    165.0,
+    "pa3",
+    true
+   ],
+   [
+    180,
+    "pa2",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "pa1": "right",
+  "pa2": "back",
+  "pa3": "right",
+  "s000": "front",
+  "s022": "right",
+  "s045": "right",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back"
+ },
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa4",
+  "fa5"
+ ],
+ "walk": [
+  "s000"
+ ],
+ "walk_notes": [
+  "landing-force sailor (whites, leggings, rifle). No profile drawn",
+  "F1 lifts the same (left) foot in all three: landing_sprites.py makes fa4-fa6 with mirrored legs"
+ ],
+ "scale_log": {
+  "T1": 0.736,
+  "T3": 0.743,
+  "F1": 0.72,
+  "P1": 0.69,
+  "_default": 0.728
+ },
+ "cell_scale": {
+  "fa1": 0.71964,
+  "fa2": 0.71964,
+  "fa3": 0.71964,
+  "pa1": 0.69015,
+  "pa2": 0.69015,
+  "pa3": 0.69015,
+  "s000": 0.73563,
+  "s022": 0.73563,
+  "s045": 0.73563,
+  "s135": 0.74303,
+  "s157": 0.74303,
+  "s180": 0.74303
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 960,
+  "before": 7.93,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.93,
+  "renorm": 1.0
+ },
+ "height_m": 1.72,
+ "anchor": {
+  "fa1": 164.0,
+  "fa2": 164.2,
+  "fa3": 164.7,
+  "fa4": 164.0,
+  "fa5": 164.2,
+  "fa6": 164.7,
+  "pa1": 193.8,
+  "pa2": 249.7,
+  "pa3": 243.9,
+  "s000": 163.4,
+  "s022": 154.1,
+  "s045": 152.6,
+  "s135": 149.3,
+  "s157": 156.5,
+  "s180": 164.7
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "stand": "pa1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pb1": "pb1",
+  "pb2": "pb2",
+  "pb3": "pb3"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right",
+  "pb1": "right",
+  "pb2": "right",
+  "pb3": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    -45.0,
+    "pa1",
+    false
+   ],
+   [
+    45.0,
+    "pa1",
+    true
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -45.0,
+    "pa3",
+    false
+   ],
+   [
+    45.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pb": [
+   [
+    -90.0,
+    "pb1",
+    false
+   ],
+   [
+    90.0,
+    "pb1",
+    true
+   ],
+   [
+    -90.0,
+    "pb2",
+    false
+   ],
+   [
+    90.0,
+    "pb2",
+    true
+   ],
+   [
+    -90.0,
+    "pb3",
+    false
+   ],
+   [
+    90.0,
+    "pb3",
+    true
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "stoker 1898, shovel drawn (Dec 4 redo). No standing cell: the throw figure is the height reference",
+  "barefoot in the drawing: hide the feet behind coal / a floor plate lip"
+ ],
+ "scale_log": {
+  "P1a": 0.712,
+  "P1b": 0.727,
+  "_default": 0.719
+ },
+ "cell_scale": {
+  "pa1": 0.71164,
+  "pa2": 0.71164,
+  "pa3": 0.71164,
+  "pb1": 0.72672,
+  "pb2": 0.72672,
+  "pb3": 0.72672
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960,
+  "before": 0.0,
+  "k": 1.0,
+  "k_src": {},
+  "after": 0.0,
+  "renorm": 1.0
+ },
+ "stand_h": 960,
+ "height_m": 1.62,
+ "anchor": {
+  "pa1": 241.2,
+  "pa2": 188.0,
+  "pa3": 244.5,
+  "pb1": 250.1,
+  "pb2": 175.3,
+  "pb3": 326.0
+ }
+}

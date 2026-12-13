@@ -1,0 +1,67 @@
+{
+ "stand": "pa1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "back",
+  "pa2": "back",
+  "pa3": "back"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    180,
+    "pa1",
+    false
+   ],
+   [
+    180,
+    "pa2",
+    false
+   ],
+   [
+    180,
+    "pa3",
+    false
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "Roosevelt from behind ONLY (never a face). No stand cell: scenes scale by pa1 (1.93 m with the silk hat)"
+ ],
+ "scale_log": {
+  "P1": 0.726,
+  "_default": 0.726
+ },
+ "cell_scale": {
+  "pa1": 0.72562,
+  "pa2": 0.72562,
+  "pa3": 0.72562
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960,
+  "before": 0.0,
+  "k": 1.0,
+  "k_src": {},
+  "after": 0.0,
+  "renorm": 1.0
+ },
+ "stand_h": 960,
+ "height_m": 1.93,
+ "anchor": {
+  "pa1": 169.3,
+  "pa2": 189.2,
+  "pa3": 206.0
+ }
+}

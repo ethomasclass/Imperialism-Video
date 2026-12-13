@@ -1,0 +1,238 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  22.5,
+  45,
+  67.5,
+  90,
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "22.5": "s022",
+  "45": "s045",
+  "67.5": "s067",
+  "90": "s090",
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [
+  "112.5"
+ ],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -22.5,
+   "s022",
+   false
+  ],
+  [
+   22.5,
+   "s022",
+   true
+  ],
+  [
+   -45,
+   "s045",
+   false
+  ],
+  [
+   45,
+   "s045",
+   true
+  ],
+  [
+   -67.5,
+   "s067",
+   false
+  ],
+  [
+   67.5,
+   "s067",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    -150.0,
+    "pc1",
+    false
+   ],
+   [
+    150.0,
+    "pc1",
+    true
+   ],
+   [
+    -165.0,
+    "pc2",
+    false
+   ],
+   [
+    165.0,
+    "pc2",
+    true
+   ],
+   [
+    180,
+    "pc3",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pc1": "right",
+  "pc2": "right",
+  "pc3": "right",
+  "s000": "front",
+  "s022": "right",
+  "s045": "right",
+  "s067": "right",
+  "s090": "right",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back"
+ },
+ "walk": [
+  "s000"
+ ],
+ "walk_notes": [
+  "lookout 1898 (pea coat, flat cap). T2 drawn ~60 / 90 / ~135; T3 first figure (~150) dropped",
+  "no back view with binoculars (SET 1 spec Flow F1): s01_03 uses s157 / s180"
+ ],
+ "scale_log": {
+  "T1": 0.745,
+  "T2": 0.754,
+  "T3": 0.752,
+  "P2": 0.717,
+  "P3": 0.752,
+  "_default": 0.752
+ },
+ "cell_scale": {
+  "pa1": 0.71749,
+  "pa2": 0.71749,
+  "pa3": 0.71749,
+  "pc1": 0.75235,
+  "pc2": 0.75235,
+  "pc3": 0.75235,
+  "s000": 0.74476,
+  "s022": 0.74476,
+  "s045": 0.74476,
+  "s067": 0.75412,
+  "s090": 0.75412,
+  "s135": 0.75412,
+  "s157": 0.75206,
+  "s180": 0.75206
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 960,
+  "before": 7.52,
+  "k": 1.0,
+  "k_src": {},
+  "after": 7.52,
+  "renorm": 1.0
+ },
+ "height_m": 1.74,
+ "anchor": {
+  "pa1": 213.5,
+  "pa2": 152.4,
+  "pa3": 126.5,
+  "pc1": 216.7,
+  "pc2": 206.6,
+  "pc3": 232.4,
+  "s000": 157.7,
+  "s022": 145.4,
+  "s045": 143.7,
+  "s067": 141.9,
+  "s090": 86.7,
+  "s135": 144.2,
+  "s157": 148.3,
+  "s180": 165.5
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "stand": "pa2",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -60.0,
+    "pa2",
+    false
+   ],
+   [
+    60.0,
+    "pa2",
+    true
+   ],
+   [
+    -75.0,
+    "pa3",
+    false
+   ],
+   [
+    75.0,
+    "pa3",
+    true
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "Panamanian official in a tan suit at the halyard (P2 only, no stand)",
+  "no rope drawn: 3D halyard from the fist"
+ ],
+ "scale_log": {
+  "P2": 0.856,
+  "_default": 0.856
+ },
+ "cell_scale": {
+  "pa1": 0.85561,
+  "pa2": 0.85561,
+  "pa3": 0.85561
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960
+ },
+ "stand_h": 960,
+ "height_m": 1.75,
+ "anchor": {
+  "pa1": 182.9,
+  "pa2": 229.1,
+  "pa3": 223.5
+ },
+ "fist": {
+  "pa1": [
+   [
+    127.0,
+    22.0
+   ],
+   [
+    259.7,
+    108.4
+   ]
+  ],
+  "pa2": [
+   [
+    295.5,
+    67.8
+   ],
+   [
+    397.8,
+    245.5
+   ]
+  ],
+  "pa3": [
+   [
+    428.3,
+    203.2
+   ],
+   [
+    417.9,
+    285.7
+   ]
+  ]
+ }
+}

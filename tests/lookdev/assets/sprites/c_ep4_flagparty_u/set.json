@@ -1,0 +1,119 @@
+{
+ "stand": "pa2",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3"
+ },
+ "turn": [],
+ "faces": {
+  "pa1": "right",
+  "pa2": "right",
+  "pa3": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "pa": [
+   [
+    -90.0,
+    "pa1",
+    false
+   ],
+   [
+    90.0,
+    "pa1",
+    true
+   ],
+   [
+    -90.0,
+    "pa2",
+    false
+   ],
+   [
+    90.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ]
+ },
+ "walk": [
+  "pa1"
+ ],
+ "walk_notes": [
+  "the drawn rope is erased by set23_anchors.py; fists recorded"
+ ],
+ "scale_log": {
+  "U_P1": 0.654,
+  "_default": 0.654
+ },
+ "cell_scale": {
+  "pa1": 0.65395,
+  "pa2": 0.65395,
+  "pa3": 0.65395
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960,
+  "before": 0.0,
+  "k": 1.0,
+  "k_src": {},
+  "after": 0.0,
+  "renorm": 1.0
+ },
+ "stand_h": 960,
+ "height_m": 1.75,
+ "anchor": {
+  "pa1": 122.2,
+  "pa2": 103.4,
+  "pa3": 96.1
+ },
+ "body_px": {
+  "pa1": 827,
+  "pa2": 837,
+  "pa3": 838
+ },
+ "fist": {
+  "pa1": [
+   [
+    250.0,
+    106.0
+   ],
+   [
+    276.0,
+    219.0
+   ]
+  ],
+  "pa2": [
+   [
+    252.5,
+    233.5
+   ],
+   [
+    252.5,
+    379.0
+   ]
+  ],
+  "pa3": [
+   [
+    240.0,
+    367.5
+   ],
+   [
+    240.0,
+    482.0
+   ]
+  ]
+ }
+}

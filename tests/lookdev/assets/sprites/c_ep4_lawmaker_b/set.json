@@ -1,0 +1,407 @@
+{
+ "stand": "s000",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {
+  "pa1": "pa1",
+  "pa2": "pa2",
+  "pa3": "pa3",
+  "pc1": "pc1",
+  "pc2": "pc2",
+  "pc3": "pc3",
+  "pe1": "pe1",
+  "pe2": "pe2",
+  "pe3": "pe3",
+  "pg1": "pg1",
+  "pg2": "pg2",
+  "pg3": "pg3"
+ },
+ "facing": 3,
+ "bearings": [
+  0,
+  22.5,
+  45,
+  67.5,
+  90,
+  112.5,
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "0": "s000",
+  "22.5": "s022",
+  "45": "s045",
+  "67.5": "s067",
+  "90": "s090",
+  "112.5": "s112",
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [],
+ "turn": [
+  [
+   0,
+   "s000",
+   false
+  ],
+  [
+   -22.5,
+   "s022",
+   false
+  ],
+  [
+   22.5,
+   "s022",
+   true
+  ],
+  [
+   -45,
+   "s045",
+   false
+  ],
+  [
+   45,
+   "s045",
+   true
+  ],
+  [
+   -67.5,
+   "s067",
+   false
+  ],
+  [
+   67.5,
+   "s067",
+   true
+  ],
+  [
+   -90,
+   "s090",
+   false
+  ],
+  [
+   90,
+   "s090",
+   true
+  ],
+  [
+   -112.5,
+   "s112",
+   false
+  ],
+  [
+   112.5,
+   "s112",
+   true
+  ],
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {
+  "pa": [
+   [
+    0,
+    "pa1",
+    false
+   ],
+   [
+    -45.0,
+    "pa2",
+    false
+   ],
+   [
+    45.0,
+    "pa2",
+    true
+   ],
+   [
+    -90.0,
+    "pa3",
+    false
+   ],
+   [
+    90.0,
+    "pa3",
+    true
+   ]
+  ],
+  "pc": [
+   [
+    0,
+    "pc1",
+    false
+   ],
+   [
+    -45.0,
+    "pc2",
+    false
+   ],
+   [
+    45.0,
+    "pc2",
+    true
+   ],
+   [
+    -90.0,
+    "pc3",
+    false
+   ],
+   [
+    90.0,
+    "pc3",
+    true
+   ]
+  ],
+  "pe": [
+   [
+    -110.0,
+    "pe2",
+    false
+   ],
+   [
+    110.0,
+    "pe2",
+    true
+   ],
+   [
+    -135.0,
+    "pe1",
+    false
+   ],
+   [
+    135.0,
+    "pe1",
+    true
+   ],
+   [
+    180,
+    "pe3",
+    false
+   ]
+  ],
+  "pg": [
+   [
+    -135.0,
+    "pg1",
+    false
+   ],
+   [
+    135.0,
+    "pg1",
+    true
+   ],
+   [
+    -157.5,
+    "pg2",
+    false
+   ],
+   [
+    157.5,
+    "pg2",
+    true
+   ],
+   [
+    180,
+    "pg3",
+    false
+   ]
+  ]
+ },
+ "faces": {
+  "fa1": "back",
+  "fa2": "back",
+  "fa3": "back",
+  "ga1": "front",
+  "ga2": "front",
+  "ga3": "front",
+  "ga4": "front",
+  "ga5": "front",
+  "ga6": "front",
+  "ha1": "right",
+  "ha2": "right",
+  "ha3": "right",
+  "pa1": "front",
+  "pa2": "right",
+  "pa3": "right",
+  "pc1": "front",
+  "pc2": "right",
+  "pc3": "right",
+  "pe1": "right",
+  "pe2": "right",
+  "pe3": "back",
+  "pg1": "right",
+  "pg2": "right",
+  "pg3": "back",
+  "s000": "front",
+  "s022": "right",
+  "s045": "right",
+  "s067": "right",
+  "s090": "right",
+  "s112": "right",
+  "s135": "right",
+  "s157": "right",
+  "s180": "back",
+  "wa1": "right",
+  "wa2": "right",
+  "wa3": "right",
+  "wa4": "right",
+  "wa5": "right",
+  "wa6": "right"
+ },
+ "walk_away": [
+  "fa1",
+  "fa2",
+  "fa3",
+  "fa2"
+ ],
+ "walk_toward": [
+  "ga1",
+  "ga2",
+  "ga3",
+  "ga4",
+  "ga5",
+  "ga6"
+ ],
+ "walk_away34": [
+  "ha1",
+  "ha2",
+  "ha3",
+  "ha2"
+ ],
+ "walk": [
+  "wa1",
+  "wa2",
+  "wa3",
+  "wa4",
+  "wa5",
+  "wa6"
+ ],
+ "walk_notes": [
+  "man B, blue three-piece (no seated / rising cells: use A mirrored + tinted)",
+  "T2 s067 drawn nearer 50",
+  "wa / ha: 3 Flow + 3 leg_guide; ga4-6 mirrored; walk_away 1-2-3-2",
+  "walks wa: 6-frame cycles, the other leg by leg_guide (pose-guide / hand-seeded leg masks) (far leg drawn barely darker: wa Flow frames get the same shadow far leg)"
+ ],
+ "scale_log": {
+  "T1": 0.751,
+  "T2": 0.754,
+  "T3": 0.753,
+  "G1": 0.767,
+  "W1": 0.759,
+  "H1": 0.74,
+  "F1": 0.728,
+  "P5": 0.752,
+  "_default": 0.753
+ },
+ "cell_scale": {
+  "fa1": 0.72782,
+  "fa2": 0.72782,
+  "fa3": 0.72782,
+  "ga1": 0.76677,
+  "ga2": 0.76677,
+  "ga3": 0.76677,
+  "ha1": 0.74017,
+  "ha2": 0.74017,
+  "ha3": 0.74017,
+  "pa1": 0.75265,
+  "pa2": 0.75265,
+  "pa3": 0.75265,
+  "pc1": 0.75265,
+  "pc2": 0.75265,
+  "pc3": 0.75265,
+  "pe1": 0.75265,
+  "pe2": 0.75265,
+  "pe3": 0.75265,
+  "pg1": 0.75235,
+  "pg2": 0.75235,
+  "pg3": 0.75235,
+  "s000": 0.75059,
+  "s022": 0.75059,
+  "s045": 0.75059,
+  "s067": 0.75412,
+  "s090": 0.75412,
+  "s112": 0.75412,
+  "s135": 0.75294,
+  "s157": 0.75294,
+  "s180": 0.75294,
+  "wa1": 0.75889,
+  "wa2": 0.75889,
+  "wa3": 0.75889
+ },
+ "headfix": {
+  "front": "s000",
+  "tgt": 960,
+  "before": 8.0,
+  "k": 1.0,
+  "k_src": {},
+  "after": 8.0,
+  "renorm": 1.0
+ },
+ "height_m": 1.72,
+ "anchor": {
+  "fa1": 163.3,
+  "fa2": 162.2,
+  "fa3": 166.2,
+  "ga1": 157.2,
+  "ga2": 161.0,
+  "ga3": 159.3,
+  "ga4": 159.8,
+  "ga5": 163.0,
+  "ga6": 163.7,
+  "ha1": 161.5,
+  "ha2": 176.9,
+  "ha3": 140.4,
+  "pa1": 179.8,
+  "pa2": 143.5,
+  "pa3": 117.3,
+  "pc1": 164.3,
+  "pc2": 138.1,
+  "pc3": 104.5,
+  "pe1": 154.3,
+  "pe2": 104.7,
+  "pe3": 163.1,
+  "pg1": 165.1,
+  "pg2": 163.1,
+  "pg3": 182.3,
+  "s000": 153.7,
+  "s022": 138.7,
+  "s045": 141.9,
+  "s067": 154.9,
+  "s090": 85.7,
+  "s112": 141.4,
+  "s135": 147.3,
+  "s157": 147.0,
+  "s180": 165.9,
+  "wa1": 182.7,
+  "wa2": 141.2,
+  "wa3": 142.0,
+  "wa4": 182.7,
+  "wa5": 141.2,
+  "wa6": 142.0
+ }
+}

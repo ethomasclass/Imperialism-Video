@@ -1,0 +1,88 @@
+{
+ "stand": "s135",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 960px standing; walk lists in cycle order",
+ "poses": {},
+ "facing": 3,
+ "bearings": [
+  135,
+  157.5,
+  180
+ ],
+ "stand_cells": {
+  "135": "s135",
+  "157.5": "s157",
+  "180": "s180"
+ },
+ "missing": [
+  "0",
+  "22.5",
+  "45",
+  "67.5",
+  "90",
+  "112.5"
+ ],
+ "turn": [
+  [
+   -135,
+   "s135",
+   false
+  ],
+  [
+   135,
+   "s135",
+   true
+  ],
+  [
+   -157.5,
+   "s157",
+   false
+  ],
+  [
+   157.5,
+   "s157",
+   true
+  ],
+  [
+   180,
+   "s180",
+   false
+  ]
+ ],
+ "pose_bearings": {},
+ "faces": {
+  "s135": "right",
+  "s157": "right",
+  "s180": "back"
+ },
+ "walk": [
+  "s135"
+ ],
+ "walk_notes": [
+  "naval officer 1907, back views only; s180 has the right hand at the salute"
+ ],
+ "scale_log": {
+  "T3": 0.749,
+  "_default": 0.749
+ },
+ "cell_scale": {
+  "s135": 0.74883,
+  "s157": 0.74883,
+  "s180": 0.74883
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 960,
+  "before": 0.0,
+  "k": 1.0,
+  "k_src": {},
+  "after": 0.0,
+  "renorm": 1.0
+ },
+ "height_m": 1.76,
+ "anchor": {
+  "s135": 146.0,
+  "s157": 145.9,
+  "s180": 178.0
+ }
+}

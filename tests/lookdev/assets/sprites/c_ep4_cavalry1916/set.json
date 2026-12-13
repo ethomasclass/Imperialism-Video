@@ -1,0 +1,85 @@
+{
+ "stand": "ea1",
+ "widen": {},
+ "note": "Ep 3 Flow sheets cut by ep3/tools/cut_cards_ep3.py; heights normalised to 660px standing; walk lists in cycle order",
+ "poses": {},
+ "turn": [],
+ "faces": {
+  "ea1": "right",
+  "ea2": "right",
+  "ea3": "right"
+ },
+ "facing": 2,
+ "pose_bearings": {
+  "ea": [
+   [
+    -90.0,
+    "ea1",
+    false
+   ],
+   [
+    90.0,
+    "ea1",
+    true
+   ],
+   [
+    -90.0,
+    "ea2",
+    false
+   ],
+   [
+    90.0,
+    "ea2",
+    true
+   ],
+   [
+    -90.0,
+    "ea3",
+    false
+   ],
+   [
+    90.0,
+    "ea3",
+    true
+   ]
+  ]
+ },
+ "walk_side": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk": [
+  "ea1",
+  "ea2",
+  "ea3"
+ ],
+ "walk_notes": [
+  "horse and rider, hat top = 2.45 m; native resolution (no upscale); no stand cell"
+ ],
+ "scale_log": {
+  "E1": 1.014,
+  "_default": 1.014
+ },
+ "cell_scale": {
+  "ea1": 1.01382,
+  "ea2": 1.01382,
+  "ea3": 1.01382
+ },
+ "headfix": {
+  "front": null,
+  "tgt": 660,
+  "before": 0.0,
+  "k": 1.0,
+  "k_src": {},
+  "after": 0.0,
+  "renorm": 1.0
+ },
+ "stand_h": 660,
+ "height_m": 2.45,
+ "anchor": {
+  "ea1": 425.7,
+  "ea2": 449.9,
+  "ea3": 446.1
+ }
+}
